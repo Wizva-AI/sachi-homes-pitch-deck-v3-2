@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propsense Pitch Deck Plan — 4-Agent Synthesis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+      --bg: #faf7f5;
+      --surface: #ffffff;
+      --surface-dim: #f5f0ed;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.15);
+      --text: #1a1a1a;
+      --text-dim: #666666;
+      --text-muted: #999999;
+
+      --investor: #0891b2;
+      --investor-dim: rgba(8, 145, 178, 0.1);
+      --strategy: #059669;
+      --strategy-dim: rgba(5, 150, 105, 0.1);
+      --story: #d97706;
+      --story-dim: rgba(217, 119, 6, 0.1);
+      --structure: #7c3aed;
+      --structure-dim: rgba(124, 58, 237, 0.1);
+
+      --accent: #c2410c;
+      --accent-dim: rgba(194, 65, 12, 0.1);
+      --success: #059669;
+      --success-dim: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --warning-dim: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+      --danger-dim: rgba(220, 38, 38, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --surface: #1a1a1a;
+        --surface-dim: #141414;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.15);
+        --text: #f5f5f5;
+        --text-dim: #a3a3a3;
+        --text-muted: #737373;
+
+        --investor-dim: rgba(8, 145, 178, 0.15);
+        --strategy-dim: rgba(5, 150, 105, 0.15);
+        --story-dim: rgba(217, 119, 6, 0.15);
+        --structure-dim: rgba(124, 58, 237, 0.15);
+        --accent-dim: rgba(194, 65, 12, 0.15);
+        --success-dim: rgba(5, 150, 105, 0.15);
+        --warning-dim: rgba(217, 119, 6, 0.15);
+        --danger-dim: rgba(220, 38, 38, 0.15);
+      }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .hero__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .hero__subtitle {
+      font-size: 18px;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Agent Pills */
+    .agents {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .agent-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .agent-pill--investor { background: var(--investor-dim); color: var(--investor); }
+    .agent-pill--strategy { background: var(--strategy-dim); color: var(--strategy); }
+    .agent-pill--story { background: var(--story-dim); color: var(--story); }
+    .agent-pill--structure { background: var(--structure-dim); color: var(--structure); }
+
+    .agent-pill::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 64px;
+    }
+
+    .section__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section__num {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: white;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+
+    .section__title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 900px) {
+      .card-grid--2, .card-grid--3, .card-grid--4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .card--hero {
+      border-top: 3px solid var(--accent);
+      background: linear-gradient(180deg, var(--accent-dim) 0%, var(--surface) 100%);
+    }
+
+    .card--investor { border-left: 3px solid var(--investor); }
+    .card--strategy { border-left: 3px solid var(--strategy); }
+    .card--story { border-left: 3px solid var(--story); }
+    .card--structure { border-left: 3px solid var(--structure); }
+
+    .card__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .card__label--investor { color: var(--investor); }
+    .card__label--strategy { color: var(--strategy); }
+    .card__label--story { color: var(--story); }
+    .card__label--structure { color: var(--structure); }
+
+    .card__title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card__text {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    .card__list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .card__list li {
+      font-size: 14px;
+      color: var(--text-dim);
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .card__list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Slide Structure */
+    .slide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide-item {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 16px;
+      align-items: start;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .slide-item__num {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-dim);
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .slide-item--highlight .slide-item__num {
+      background: var(--accent);
+      color: white;
+    }
+
+    .slide-item__content {
+      min-width: 0;
+    }
+
+    .slide-item__title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .slide-item__purpose {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .slide-item__bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slide-item__bullet {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      background: var(--surface-dim);
+      border-radius: 100px;
+      color: var(--text-dim);
+    }
+
+    .slide-item__time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .slide-item {
+        grid-template-columns: 40px 1fr;
+      }
+      .slide-item__time {
+        grid-column: 2;
+        margin-top: 8px;
+      }
+    }
+
+    /* Consensus Box */
+    .consensus {
+      background: var(--success-dim);
+      border: 1px solid var(--success);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+
+    .consensus__title {
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .consensus__title::before {
+      content: '✓';
+      font-weight: 700;
+    }
+
+    .consensus__text {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* Warning Box */
+    .warning {
+      background: var(--warning-dim);
+      border: 1px solid var(--warning);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+
+    .warning__title {
+      font-weight: 600;
+      color: var(--warning);
+      margin-bottom: 12px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background: var(--surface-dim);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background: var(--surface-dim); }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .badge--cut { background: var(--danger-dim); color: var(--danger); }
+    .badge--keep { background: var(--success-dim); color: var(--success); }
+    .badge--merge { background: var(--warning-dim); color: var(--warning); }
+    .badge--add { background: var(--investor-dim); color: var(--investor); }
+
+    /* Quote */
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      margin: 24px 0;
+      background: var(--surface);
+      border-radius: 0 12px 12px 0;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-dim);
+    }
+
+    .quote cite {
+      display: block;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Killer Slide */
+    .killer-slide {
+      background: linear-gradient(135deg, var(--accent) 0%, #881337 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 32px 0;
+    }
+
+    .killer-slide__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.8;
+      margin-bottom: 16px;
+    }
+
+    .killer-slide__content {
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 2vw, 18px);
+      line-height: 2;
+    }
+
+    .killer-slide__highlight {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      display: block;
+      margin-top: 16px;
+    }
+
+    /* Actions */
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .action__num {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: white;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .action__text {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="hero">
+      <p class="hero__label">4-Agent Synthesis</p>
+      <h1 class="hero__title">Propsense.AI Pitch Deck Plan</h1>
+      <p class="hero__subtitle">Unified recommendations from Investor, Strategy, Storytelling, and Structure expert agents</p>
+      <div class="agents">
+        <span class="agent-pill agent-pill--investor">Investor Lens</span>
+        <span class="agent-pill agent-pill--strategy">Startup Strategy</span>
+        <span class="agent-pill agent-pill--story">Founder Storytelling</span>
+        <span class="agent-pill agent-pill--structure">Pitch Structure</span>
+      </div>
+    </header>
+
+    <!-- Section 1: Key Consensus -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">1</span>
+        <h2 class="section__title">Cross-Agent Consensus</h2>
+      </div>
+
+      <div class="consensus">
+        <p class="consensus__title">All 4 Agents Agree</p>
+        <p class="consensus__text">
+          <strong>Lead with "The Zerodha of Real Estate"</strong> for VC pitches (not MKBHD). Move the <strong>₹5Cr Line</strong> insight earlier — it's your strongest hook. <strong>Cut the Zerodha analogy slide</strong> (use verbally). Add <strong>customer testimonials</strong> and a <strong>personal founding story</strong>. Target <strong>10-12 slides</strong> for the core deck.
+        </p>
+      </div>
+
+      <div class="card-grid card-grid--4">
+        <div class="card card--investor">
+          <p class="card__label card__label--investor">Investor</p>
+          <p class="card__title">Thesis Clarity: 7.5/10</p>
+          <p class="card__text">Core thesis is solid. Value capture mechanism unclear — why won't users go direct to builder after getting advice?</p>
+        </div>
+        <div class="card card--strategy">
+          <p class="card__label card__label--strategy">Strategy</p>
+          <p class="card__title">Unit Economics: Strong</p>
+          <p class="card__text">₹200 CAC → ₹6L commission = 2000x return. Almost unbelievable — investors will scrutinize. Need to prove 30% close rate.</p>
+        </div>
+        <div class="card card--story">
+          <p class="card__label card__label--story">Story</p>
+          <p class="card__title">Emotion: 65% Authentic</p>
+          <p class="card__text">Deck is mechanically perfect but emotionally empty. No personal founding story. No customer voice. Team slide is forgettable.</p>
+        </div>
+        <div class="card card--structure">
+          <p class="card__label card__label--structure">Structure</p>
+          <p class="card__title">14 Slides → 11</p>
+          <p class="card__text">Current deck too long. Cut Zerodha analogy, competition, proof of demand. Merge economics into problem. Add explicit moat slide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Recommended Structure -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">2</span>
+        <h2 class="section__title">Recommended 11-Slide Structure</h2>
+      </div>
+
+      <div class="slide-list">
+        <div class="slide-item slide-item--highlight">
+          <div class="slide-item__num">1</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"The Zerodha of Real Estate"</p>
+            <p class="slide-item__purpose">Pattern interrupt. Make them lean in. Add 30-second personal founding story.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">Hero hook</span>
+              <span class="slide-item__bullet">One-line positioning</span>
+              <span class="slide-item__bullet">Founder's "why"</span>
+            </div>
+          </div>
+          <span class="slide-item__time">45 sec</span>
+        </div>
+
+        <div class="slide-item slide-item--highlight">
+          <div class="slide-item__num">2</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"The ₹5 Crore Line" — Why Honest Advisory Doesn't Exist</p>
+            <p class="slide-item__purpose">Your killer insight. Reframes from "brokers are corrupt" to "the math doesn't allow honesty."</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">₹15-25K salary economics</span>
+              <span class="slide-item__bullet">70% market has zero advisory</span>
+              <span class="slide-item__bullet">Merge portals problem here</span>
+            </div>
+          </div>
+          <span class="slide-item__time">90 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">3</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"Why Now: AI Changes the Economics"</p>
+            <p class="slide-item__purpose">Justify timing. Show this couldn't have worked before.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">₹28,000 → ₹35 (800×)</span>
+              <span class="slide-item__bullet">Data availability</span>
+              <span class="slide-item__bullet">WhatsApp dominance</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">4</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"Meet Sachi: Your AI Property Advisor"</p>
+            <p class="slide-item__purpose">Show the product. Make it tangible with interactive demo.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">WhatsApp interface</span>
+              <span class="slide-item__bullet">Structured insights</span>
+              <span class="slide-item__bullet">Pricing/Vastu/Builder comparison</span>
+            </div>
+          </div>
+          <span class="slide-item__time">90 sec</span>
+        </div>
+
+        <div class="slide-item slide-item--highlight">
+          <div class="slide-item__num">5</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"Traction: Early Proof + Customer Voice"</p>
+            <p class="slide-item__purpose">Move up from slide 10. Prove you're not theoretical. Add named testimonial.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">225 sessions, 198 leads</span>
+              <span class="slide-item__bullet">4 closed deals</span>
+              <span class="slide-item__bullet">1 customer quote with outcome</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">6</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"The Wedge: ₹3Cr+ East Bangalore"</p>
+            <p class="slide-item__purpose">Show focused GTM strategy. 60 properties deep > 600 shallow.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">Advisory-intent funnel</span>
+              <span class="slide-item__bullet">30% close rate target</span>
+              <span class="slide-item__bullet">₹6L+ per transaction</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">7</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"How We Make Money: Aligned Incentives"</p>
+            <p class="slide-item__purpose">Clear business model. Emphasize: "We are structurally incapable of giving bad advice."</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">₹200 CAC → ₹6L commission</span>
+              <span class="slide-item__bullet">Zero cost to say "don't buy"</span>
+              <span class="slide-item__bullet">Expansion path</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">8</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"Why We Win: The Moat We're Building"</p>
+            <p class="slide-item__purpose">New slide. Answer "what stops Google/99acres?"</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">Conversation intelligence (data flywheel)</span>
+              <span class="slide-item__bullet">Trust brand (compounding)</span>
+              <span class="slide-item__bullet">Lead resurrection</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">9</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"The Market: Wedge Math, Not TAM Fantasy"</p>
+            <p class="slide-item__purpose">Rework from generic circles. Show specific wedge economics.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">X transactions/year in East BLR</span>
+              <span class="slide-item__bullet">50 deals × ₹6L = ₹3Cr</span>
+              <span class="slide-item__bullet">Expansion potential</span>
+            </div>
+          </div>
+          <span class="slide-item__time">45 sec</span>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-item__num">10</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"The Team: Builders, Not Talkers"</p>
+            <p class="slide-item__purpose">Add backgrounds. Emphasize what you've built without funding.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">Team bios with credibility</span>
+              <span class="slide-item__bullet">Built without funding list</span>
+              <span class="slide-item__bullet">"Need capital to scale, not survive"</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+
+        <div class="slide-item slide-item--highlight">
+          <div class="slide-item__num">11</div>
+          <div class="slide-item__content">
+            <p class="slide-item__title">"The Ask: $750K Pre-Seed"</p>
+            <p class="slide-item__purpose">Clear milestones. End with vision quote.</p>
+            <div class="slide-item__bullets">
+              <span class="slide-item__bullet">Use of funds (50/30/20)</span>
+              <span class="slide-item__bullet">6/12/18 month milestones</span>
+              <span class="slide-item__bullet">"The first name people trust"</span>
+            </div>
+          </div>
+          <span class="slide-item__time">60 sec</span>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: 24px; color: var(--text-dim); font-size: 14px;">
+        <strong>Total: ~12 minutes</strong> → leaves 8 minutes for Q&A in a 20-minute meeting
+      </p>
+    </section>
+
+    <!-- Section 3: Slide Decisions -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">3</span>
+        <h2 class="section__title">Slide-by-Slide Decisions</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Current Slide</th>
+              <th>Decision</th>
+              <th>Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Hero "MKBHD of Real Estate"</td>
+              <td><span class="badge badge--merge">Rework</span></td>
+              <td>Change to "Zerodha of Real Estate" for VCs. Add personal founding story.</td>
+            </tr>
+            <tr>
+              <td>2. Portals Problem</td>
+              <td><span class="badge badge--merge">Merge</span></td>
+              <td>Combine into the ₹5Cr Line slide — redundant standalone.</td>
+            </tr>
+            <tr>
+              <td>3. The ₹5 Crore Line</td>
+              <td><span class="badge badge--keep">Keep</span></td>
+              <td>Your strongest insight. Move to slide 2 for maximum impact.</td>
+            </tr>
+            <tr>
+              <td>4. Why Now</td>
+              <td><span class="badge badge--keep">Keep</span></td>
+              <td>Strong timing story. Add: "First time in history this is possible."</td>
+            </tr>
+            <tr>
+              <td>5. Product Insights</td>
+              <td><span class="badge badge--keep">Keep</span></td>
+              <td>Interactive demo is compelling. Keep the WhatsApp preview.</td>
+            </tr>
+            <tr>
+              <td>6. Wedge + Funnel</td>
+              <td><span class="badge badge--keep">Keep</span></td>
+              <td>Good GTM clarity. Add customer quote here.</td>
+            </tr>
+            <tr>
+              <td>7. Competition Landscape</td>
+              <td><span class="badge badge--cut">Appendix</span></td>
+              <td>Rarely changes minds at pre-seed. Keep for Q&A backup.</td>
+            </tr>
+            <tr>
+              <td>8. Zerodha Analogy</td>
+              <td><span class="badge badge--cut">Cut</span></td>
+              <td>Use verbally only. Analogy doesn't fully hold (different wedge mechanics).</td>
+            </tr>
+            <tr>
+              <td>9. Proof of Demand</td>
+              <td><span class="badge badge--cut">Cut</span></td>
+              <td>Forum activity doesn't prove demand for YOUR product. Merge into Traction with Sachi-specific evidence.</td>
+            </tr>
+            <tr>
+              <td>10. Traction</td>
+              <td><span class="badge badge--keep">Move Up</span></td>
+              <td>Move to slide 5. Add named customer testimonial with outcome.</td>
+            </tr>
+            <tr>
+              <td>11. Business Model & Moat</td>
+              <td><span class="badge badge--merge">Split</span></td>
+              <td>Split into Business Model (slide 7) + explicit Moat slide (slide 8).</td>
+            </tr>
+            <tr>
+              <td>12. Market Size TAM/SAM/SOM</td>
+              <td><span class="badge badge--merge">Rework</span></td>
+              <td>Generic circles are cliché. Show wedge math instead.</td>
+            </tr>
+            <tr>
+              <td>13. Team</td>
+              <td><span class="badge badge--merge">Strengthen</span></td>
+              <td>Add backgrounds/credibility. "Built without funding" as centerpiece.</td>
+            </tr>
+            <tr>
+              <td>14. The Ask</td>
+              <td><span class="badge badge--keep">Keep</span></td>
+              <td>Clear ask. Add risk acknowledgment: "If 30% doesn't hold, we..."</td>
+            </tr>
+            <tr>
+              <td>NEW: Value Capture</td>
+              <td><span class="badge badge--add">Add</span></td>
+              <td>Explain WHY users transact through you vs going direct to builder.</td>
+            </tr>
+            <tr>
+              <td>NEW: Unit Economics</td>
+              <td><span class="badge badge--add">Appendix</span></td>
+              <td>Detailed CAC/LTV breakdown for "walk me through the math" questions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: The Killer Slide -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">4</span>
+        <h2 class="section__title">The Killer Slide (All Agents Recommend)</h2>
+      </div>
+
+      <div class="killer-slide">
+        <p class="killer-slide__label">Unit Economics Story</p>
+        <p class="killer-slide__content">
+          ₹200 CAC → ₹35 Sachi conversation → 30% site visit close rate → ₹6L commission
+          <span class="killer-slide__highlight">= 2000× return on customer acquisition<br>= The best unit economics in Indian proptech</span>
+        </p>
+      </div>
+
+      <div class="warning">
+        <p class="warning__title">⚠️ Critical Question to Address</p>
+        <p class="card__text">
+          <strong>Investor will ask:</strong> "If I trust Sachi's advice, why don't I just go to the builder directly and save the 2% commission?"<br><br>
+          <strong>You need a clear answer:</strong> Site visit coordination? Negotiation assistance? Home loan facilitation? Make this explicit in the deck.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 5: Missing Elements -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">5</span>
+        <h2 class="section__title">Missing Elements to Add</h2>
+      </div>
+
+      <div class="card-grid card-grid--2">
+        <div class="card card--hero">
+          <p class="card__title">Personal Founding Story</p>
+          <p class="card__text">30-second story answering "Why are YOU building this?" Options:</p>
+          <ul class="card__list">
+            <li>"My parents bought a flat in 2018. The builder delayed 3 years..."</li>
+            <li>"I've worked in AI for X years. The moment I realized it could give honest advice..."</li>
+            <li>"I'm not from real estate. That's the point..."</li>
+          </ul>
+        </div>
+
+        <div class="card card--hero">
+          <p class="card__title">Customer Testimonial</p>
+          <p class="card__text">One named quote with specific outcome:</p>
+          <ul class="card__list">
+            <li>"I compared 8 properties in 20 minutes. Saved ₹8L by choosing Sobha over Prestige." — Ananya M.</li>
+            <li>Before/after: "2 months, 25 site visits" → "10 minutes, 3 visits, closed in 2 weeks"</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <p class="card__title">Value Capture Mechanism</p>
+          <p class="card__text">Why users transact through you instead of going direct:</p>
+          <ul class="card__list">
+            <li>Site visit coordination (Sachi schedules, follows up)</li>
+            <li>Negotiation assistance (data-backed price negotiation)</li>
+            <li>Documentation/legal support</li>
+            <li>Home loan facilitation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <p class="card__title">Team Backgrounds</p>
+          <p class="card__text">One line per founder showing credibility:</p>
+          <ul class="card__list">
+            <li>SK: "Ex-[Company], built [X product]"</li>
+            <li>Atul: "Ex-[Company], scaled [X] to [Y]"</li>
+            <li>Sid: "Ex-[Company], built [AI system]"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Quotable Moments -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">6</span>
+        <h2 class="section__title">Quotable Moments to Deliver Verbally</h2>
+      </div>
+
+      <div class="quote">
+        "In real estate, everyone who talks to you has an incentive to make you buy. Sachi is the first voice with zero incentive to lie."
+        <cite>On the problem</cite>
+      </div>
+
+      <div class="quote">
+        "Advisory that needed ₹50,000 in human hours now costs ₹35. This is the first time in history honest advice can be profitable."
+        <cite>On the timing</cite>
+      </div>
+
+      <div class="quote">
+        "Four people. Revenue-generating. Thesis-ready. We don't need capital to survive — we need it to scale."
+        <cite>On the team</cite>
+      </div>
+
+      <div class="quote">
+        "We are structurally incapable of giving bad advice. We make money only when buyers close."
+        <cite>On aligned incentives</cite>
+      </div>
+    </section>
+
+    <!-- Section 7: Appendix Slides -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">7</span>
+        <h2 class="section__title">Appendix Slides to Prepare</h2>
+      </div>
+
+      <div class="card-grid card-grid--3">
+        <div class="card">
+          <p class="card__title">Competition Matrix</p>
+          <p class="card__text">For "How do you compare to 99acres/NoBroker?"</p>
+        </div>
+        <div class="card">
+          <p class="card__title">Detailed Unit Economics</p>
+          <p class="card__text">For "Walk me through the math"</p>
+        </div>
+        <div class="card">
+          <p class="card__title">Product Roadmap</p>
+          <p class="card__text">For "What's the 12-month plan?"</p>
+        </div>
+        <div class="card">
+          <p class="card__title">Zerodha Analogy Deep Dive</p>
+          <p class="card__text">If investor doesn't understand positioning</p>
+        </div>
+        <div class="card">
+          <p class="card__title">Financial Projections (3-year)</p>
+          <p class="card__text">For "What does this look like at scale?"</p>
+        </div>
+        <div class="card">
+          <p class="card__title">Go-to-Market Detailed Plan</p>
+          <p class="card__text">For "How exactly will you acquire users?"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Immediate Actions -->
+    <section class="section">
+      <div class="section__header">
+        <span class="section__num">8</span>
+        <h2 class="section__title">Immediate Actions</h2>
+      </div>
+
+      <div class="action-list">
+        <div class="action">
+          <span class="action__num">1</span>
+          <p class="action__text"><strong>Collect 3 customer testimonials</strong> — named quotes with specific outcomes (savings, time compressed, etc.)</p>
+        </div>
+        <div class="action">
+          <span class="action__num">2</span>
+          <p class="action__text"><strong>Write your 30-second founding story</strong> — personal, specific, vulnerable. Why YOU are obsessed with this problem.</p>
+        </div>
+        <div class="action">
+          <span class="action__num">3</span>
+          <p class="action__text"><strong>Add team backgrounds</strong> — one line per founder showing credibility and relevant experience.</p>
+        </div>
+        <div class="action">
+          <span class="action__num">4</span>
+          <p class="action__text"><strong>Answer the value capture question</strong> — document WHY users transact through you vs going direct.</p>
+        </div>
+        <div class="action">
+          <span class="action__num">5</span>
+          <p class="action__text"><strong>Restructure deck to 11 slides</strong> — follow the recommended order above, moving Traction up and cutting Zerodha analogy.</p>
+        </div>
+        <div class="action">
+          <span class="action__num">6</span>
+          <p class="action__text"><strong>Practice the 3 quotable moments</strong> — deliver them naturally, not read from slides.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Generated from 4-agent analysis • Investor Lens + Startup Strategy + Founder Storytelling + Pitch Structure</p>
+      <p style="margin-top: 8px;">Propsense.AI Pre-Seed Pitch Deck Plan • April 2026</p>
+    </footer>
+
+  </div>
+</body>
+</html>

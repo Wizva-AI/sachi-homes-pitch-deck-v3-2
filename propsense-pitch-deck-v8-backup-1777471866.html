@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propsense Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-body: 'Work Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #0a0f1f;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --accent: #FEAE0E;
+    --border: rgba(255, 255, 255, 0.12);
+    --blue: rgb(19, 100, 252);
+    --purple: rgb(71, 14, 253);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* Slides container */
+  .deck {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: clamp(32px, 5vh, 70px) clamp(48px, 8vw, 140px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .slide--hero {
+    align-items: center;
+    text-align: center;
+    background:
+      linear-gradient(135deg, rgba(19, 100, 252, 0.7) 0%, rgba(71, 14, 253, 0.7) 100%),
+      radial-gradient(ellipse at 50% 35%, rgba(254, 174, 14, 0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 75%, rgba(71, 14, 253, 0.2) 0%, transparent 35%),
+      radial-gradient(ellipse at 25% 65%, rgba(19, 100, 252, 0.2) 0%, transparent 35%);
+  }
+
+  /* Interior slides - unified 0.7 opacity */
+  .slide--content {
+    background: linear-gradient(135deg, rgba(19, 100, 252, 0.7) 0%, rgba(71, 14, 253, 0.7) 100%);
+  }
+
+  .slide--why-now {
+    background: linear-gradient(135deg, rgba(19, 100, 252, 0.7) 0%, rgba(71, 14, 253, 0.7) 100%);
+  }
+
+  /* Company logo - top left */
+  .company-logo {
+    position: absolute;
+    top: clamp(24px, 4vh, 48px);
+    left: clamp(32px, 5vw, 80px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .company-logo__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .company-logo__text {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: rgba(225, 235, 250, 0.9);
+  }
+
+  /* Slide number - top right */
+  .slide-number {
+    position: absolute;
+    top: clamp(24px, 4vh, 48px);
+    right: clamp(32px, 5vw, 80px);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  /* Footer */
+  .footer {
+    position: absolute;
+    bottom: clamp(24px, 4vh, 48px);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+
+  .footer__item {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Navigation dots */
+  .nav-dots {
+    position: fixed;
+    bottom: clamp(24px, 4vh, 48px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .nav-dot.active {
+    background: var(--accent);
+    transform: scale(1.2);
+  }
+
+  /* Navigation arrows */
+  .nav-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    color: var(--text);
+    font-size: 20px;
+  }
+
+  .nav-arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-arrow--prev {
+    left: 20px;
+  }
+
+  .nav-arrow--next {
+    right: 20px;
+  }
+
+  .nav-arrow.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* ===================== */
+  /* SLIDE 1: HERO STYLES  */
+  /* ===================== */
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(72px, 12vw, 140px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 0.9;
+    color: var(--accent);
+    text-shadow: 0 0 80px rgba(254, 174, 14, 0.5);
+  }
+
+  .hero-descriptor {
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-top: 8px;
+  }
+
+  .hero-subtext {
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .ditto-reference {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+  }
+
+  .ditto-reference__text {
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .ditto-reference__highlight {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tagline {
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--text-muted);
+    margin-top: 28px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+  }
+
+  /* ========================= */
+  /* SLIDE 2: BUYER PAIN STYLES */
+  /* ========================= */
+
+  .content {
+    max-width: 1000px;
+  }
+
+  .content--wide {
+    max-width: 1400px;
+    width: 100%;
+  }
+
+  .headline {
+    margin-bottom: clamp(48px, 7vh, 64px);
+  }
+
+  .headline--spacing {
+    margin-bottom: clamp(36px, 6vh, 56px);
+  }
+
+  .headline__prefix {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.2vw, 14px);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .headline__prefix--accent {
+    color: var(--accent);
+  }
+
+  .headline__main {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+  }
+
+  .headline__main--smaller {
+    font-size: clamp(32px, 4.5vw, 52px);
+    margin-bottom: 28px;
+  }
+
+  .headline__emphasis {
+    color: var(--accent);
+  }
+
+  .headline__subtext {
+    font-size: clamp(16px, 1.7vw, 20px);
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    max-width: 90%;
+  }
+
+  /* Pain points grid */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 3.5vw, 40px);
+    margin-bottom: clamp(48px, 7vh, 64px);
+    justify-content: center;
+  }
+
+  .pain-card {
+    padding: clamp(24px, 3vw, 32px);
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .pain-card__stat {
+    display: inline;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 800;
+    color: var(--text);
+    margin-right: 8px;
+  }
+
+  .pain-card__title {
+    display: inline;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .pain-card__title-row {
+    margin-bottom: 16px;
+  }
+
+  .pain-card__detail {
+    font-size: clamp(12px, 1.2vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin-bottom: 12px;
+    flex-grow: 1;
+  }
+
+  ul.pain-card__detail {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ul.pain-card__detail li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 4px;
+  }
+
+  ul.pain-card__detail li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .pain-card__source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .pain-card__source a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .pain-card__source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* Quote section */
+  .quote-section {
+    padding-top: clamp(24px, 4vh, 36px);
+    border-top: 1px solid var(--border);
+  }
+
+  .quote {
+    font-size: clamp(16px, 1.8vw, 20px);
+    font-weight: 500;
+    color: var(--text-dim);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .quote__highlight {
+    color: var(--accent);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .quote-source {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .quote-source a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .quote-source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* Structural insight callout (from v4-ditto) */
+  .structural-insight {
+    margin-top: clamp(32px, 5vh, 48px);
+    text-align: center;
+  }
+
+  .structural-insight__text {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .structural-insight__sub {
+    font-size: clamp(16px, 1.8vw, 22px);
+    color: var(--text);
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* ========================= */
+  /* SLIDE 3: PROBLEM STYLES   */
+  /* ========================= */
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .point {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .point__num {
+    font-family: var(--font-mono);
+    font-size: clamp(14px, 1.4vw, 16px);
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(254, 174, 14, 0.15);
+    width: clamp(32px, 4vw, 40px);
+    height: clamp(32px, 4vw, 40px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .point__content {
+    flex: 1;
+  }
+
+  .point__title {
+    font-size: clamp(17px, 1.8vw, 20px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+  }
+
+  .point__detail {
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .point__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+
+  .point__list li {
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: var(--text);
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .point__list li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .point__math {
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .conclusion {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .conclusion__stat {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .conclusion__number {
+    font-size: clamp(64px, 9vw, 100px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .conclusion__text {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .conclusion__subtext {
+    margin-top: 12px;
+    font-size: clamp(13px, 1.3vw, 15px);
+    color: var(--text-muted);
+  }
+
+  .conclusion__source {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .conclusion__source a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .conclusion__source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* ======================== */
+  /* SLIDE 4: WHY NOW STYLES  */
+  /* ======================== */
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 32px);
+  }
+
+  .pillar {
+    padding: clamp(22px, 2.8vw, 32px);
+    border-top: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .pillar__tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 6px 14px;
+    border-radius: 5px;
+    margin-bottom: 18px;
+  }
+
+  .pillar__title {
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .pillar__stat {
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .pillar__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+  }
+
+  .pillar__list li {
+    font-size: clamp(12px, 1.2vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .pillar__list li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .pillar__source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: auto;
+    text-align: left;
+  }
+
+  .pillar__source a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .pillar__source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* ======================== */
+  /* SLIDE 5: PRODUCT         */
+  /* ======================== */
+
+  .slide--product {
+    background: linear-gradient(135deg, rgba(19, 100, 252, 0.7) 0%, rgba(71, 14, 253, 0.7) 100%);
+  }
+
+  /* Knowledge depth grid */
+  .knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+    margin-bottom: clamp(32px, 5vh, 48px);
+  }
+
+  .knowledge-card {
+    padding: clamp(20px, 2.5vw, 28px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .knowledge-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 174, 14, 0.3);
+    transform: translateY(-4px);
+  }
+
+  .knowledge-card__icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(254, 174, 14, 0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .knowledge-card__title {
+    font-size: clamp(14px, 1.4vw, 17px);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .knowledge-card__detail {
+    font-size: clamp(12px, 1.1vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* Sachi punchline */
+  .sachi-punchline {
+    text-align: center;
+    padding: clamp(24px, 4vh, 36px);
+    background: rgba(254, 174, 14, 0.08);
+    border: 1px solid rgba(254, 174, 14, 0.25);
+    border-radius: 16px;
+  }
+
+  .sachi-punchline__text {
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .sachi-punchline__sub {
+    font-family: var(--font-mono);
+    font-size: clamp(13px, 1.3vw, 16px);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Trust proof section */
+  .trust-proof {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .trust-proof-item {
+    text-align: center;
+  }
+
+  .trust-proof-item__num {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .trust-proof-item__label {
+    font-size: clamp(11px, 1.1vw, 13px);
+    color: var(--text-muted);
+  }
+
+  /* Variant toggle button */
+  .variant-toggle {
+    position: absolute;
+    top: clamp(24px, 4vh, 48px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  .variant-toggle__btn {
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .variant-toggle__btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .variant-toggle__btn.active {
+    color: var(--bg);
+    background: var(--accent);
+  }
+
+  .variant-content {
+    display: none;
+  }
+
+  .variant-content.active {
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .knowledge-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .pain-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pain-grid,
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+    .knowledge-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .nav-arrow {
+      display: none;
+    }
+    .trust-proof {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .knowledge-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===================== */
+  /* SLIDE 8 VARIANT B - CHAT UI MOCKUP (from fundraising repo) */
+  /* ===================== */
+
+  @keyframes pp-msg-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pp-slide-r {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pp-spin {
+    to { transform: rotate(360deg); }
+  }
+  .pp-enter { animation: pp-msg-in 0.3s ease forwards; }
+  .pp-enter-r { animation: pp-slide-r 0.3s ease forwards; }
+
+  .chat-window {
+    aspect-ratio: 9/16;
+    height: 100%;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+    background: #F8FAFF;
+    border-radius: clamp(12px, 1.5vw, 20px);
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  .chat-window__header {
+    padding: clamp(8px, 1vw, 14px) clamp(12px, 1.5vw, 20px);
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .sachi-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #E1EBFA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sachi-avatar--small {
+    width: 24px;
+    height: 24px;
+  }
+
+  .chat-window__name {
+    font-size: clamp(12px, 1.2vw, 14px);
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .chat-window__status {
+    font-size: clamp(10px, 1vw, 12px);
+    color: #16a34a;
+    font-weight: 500;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chat-window__status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16a34a;
+  }
+
+  .chat-window__body {
+    flex: 1;
+    padding: clamp(12px, 1.5vw, 18px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1vw, 12px);
+    background: #F8FAFF;
+    overflow-y: hidden;
+  }
+
+  .chat-bubble {
+    max-width: 85%;
+    line-height: 1.4;
+  }
+
+  .chat-bubble--user {
+    align-self: flex-end;
+    background: #0E6EFE;
+    color: #fff;
+    padding: clamp(8px, 0.8vw, 12px) clamp(12px, 1.2vw, 16px);
+    border-radius: 16px 16px 4px 16px;
+    font-size: clamp(12px, 1.1vw, 14px);
+    box-shadow: 0 2px 8px rgba(14, 110, 254, 0.25);
+  }
+
+  .loading-steps {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 0.6vw, 10px);
+  }
+
+  .loading-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .loading-step__spinner {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    border-top-color: #0E6EFE;
+    animation: pp-spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .loading-step__check {
+    font-size: clamp(10px, 1vw, 12px);
+    color: #16a34a;
+    font-weight: 700;
+  }
+
+  .loading-step__text {
+    font-size: clamp(10px, 1vw, 12px);
+    font-weight: 500;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    padding: clamp(3px, 0.4vw, 5px) clamp(8px, 1vw, 12px);
+    transition: all 0.3s ease;
+  }
+
+  .loading-step__text--done {
+    font-weight: 600;
+    color: #16a34a;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+
+  .chat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .chat-card__image {
+    flex: 1;
+    border-radius: 10px;
+    object-fit: contain;
+    max-height: clamp(100px, 15vw, 180px);
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Use case chips */
+  .use-case-chips {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  .use-case-chip {
+    padding: clamp(12px, 1.2vw, 18px) clamp(16px, 1.6vw, 24px);
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(13px, 1.3vw, 16px);
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    line-height: 1.4;
+  }
+
+  .use-case-chip:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .use-case-chip--active {
+    border-color: var(--accent);
+    background: rgba(254, 174, 14, 0.13);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Bullet list styling for variant B */
+  .demo-bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .demo-bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .demo-bullet-list li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ======================================= */
+  /* V10 NORMALIZATION: REUSABLE CSS CLASSES */
+  /* ======================================= */
+
+  /* ---------- LAYOUT & CONTAINERS ---------- */
+  .content--centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 120px);
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .content--pad-80 { padding: 50px 80px 40px; }
+  .content--pad-72 { padding: 50px 72px 40px; }
+  .content--pad-96 { padding: 60px 96px 60px; }
+
+  .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .grid-2-col--wide { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+  .grid-2-col--sidebar { grid-template-columns: 290px 1fr; gap: 36px; align-items: start; }
+  .grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .section-header--left {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .eyebrow--sm { font-size: 11px; letter-spacing: 0.2em; }
+  .eyebrow--xs { font-size: 10px; letter-spacing: 0.18em; }
+  .eyebrow--muted { color: var(--text-muted); }
+
+  .section-title {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section-title--lg { font-size: clamp(48px, 5vw, 60px); }
+  .section-title--md { font-size: clamp(32px, 4vw, 48px); }
+  .section-title--sm { font-size: clamp(24px, 3vw, 38px); }
+  .section-title--white { color: var(--text); }
+
+  .section-sub {
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--text-dim);
+    letter-spacing: -0.005em;
+  }
+
+  /* ---------- CARDS & PANELS ---------- */
+  .card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+
+  .card--lg { padding: 28px 32px; border-radius: 14px; }
+  .card--sm { padding: 18px 20px; }
+
+  .card--accent {
+    background: rgba(254, 174, 14, 0.10);
+    border: 1px solid var(--accent);
+  }
+
+  .card--accent-light {
+    background: rgba(254, 174, 14, 0.08);
+    border: 1px solid rgba(254, 174, 14, 0.28);
+  }
+
+  .stat-column {
+    background: rgba(255, 255, 255, 0.04);
+    border: 0.5px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+  }
+
+  .milestone-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(4px);
+  }
+
+  .moat-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .moat-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+  .case-study-box {
+    background: rgba(254, 174, 14, 0.08);
+    border: 1px solid rgba(254, 174, 14, 0.28);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: minmax(220px, 30%) 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  /* ---------- TYPOGRAPHY ---------- */
+  .stat-xl {
+    font-size: clamp(72px, 11vw, 140px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 0.9;
+    color: var(--accent);
+    text-shadow: 0 0 80px rgba(254, 174, 14, 0.4);
+  }
+
+  .stat-lg { font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat-md { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat-sm { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+
+  .moat-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.018em;
+    color: var(--accent);
+  }
+
+  .card-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .card-label--accent { color: var(--accent); }
+
+  .body-lg { font-size: 18px; line-height: 1.5; color: var(--text-dim); }
+  .body-md { font-size: 15px; line-height: 1.5; color: var(--text-dim); }
+  .body-sm { font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+  .body-xs { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+
+  .tagline {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .tagline--lg { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; }
+
+  /* ---------- FUNNEL & FLOW ---------- */
+  .funnel-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 16px 0;
+  }
+
+  .funnel-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .funnel-box {
+    background: linear-gradient(180deg, rgba(254, 174, 14, 0.15) 0%, rgba(254, 174, 14, 0.30) 100%);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 24px;
+    min-width: 120px;
+  }
+
+  .funnel-box--filled {
+    background: var(--accent);
+    color: #1a1a2e;
+  }
+
+  .funnel-arrow {
+    color: var(--accent);
+    font-size: 20px;
+    margin: 0 6px;
+  }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 22px;
+  }
+
+  /* ---------- FUNDS BAR (Slide 14) ---------- */
+  .funds-bar {
+    display: flex;
+    height: 38px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    margin-bottom: 16px;
+  }
+
+  .funds-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .funds-segment--1 { background: var(--accent); color: var(--bg); flex: 35; }
+  .funds-segment--2 { background: #ffb547; color: var(--bg); flex: 25; opacity: 0.85; }
+  .funds-segment--3 { background: #6b9bff; color: var(--text); flex: 12; }
+  .funds-segment--4 { background: #3b6bff; color: var(--text); flex: 10; }
+  .funds-segment--5 { background: #2a4ad9; color: var(--text); flex: 8; }
+  .funds-segment--6 { background: rgba(255, 255, 255, 0.18); color: var(--text); flex: 10; }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 22px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .legend-dot--1 { background: var(--accent); }
+  .legend-dot--2 { background: #ffb547; opacity: 0.85; }
+  .legend-dot--3 { background: #6b9bff; }
+  .legend-dot--4 { background: #3b6bff; }
+  .legend-dot--5 { background: #2a4ad9; }
+  .legend-dot--6 { background: rgba(255, 255, 255, 0.32); }
+
+  /* ---------- PILLS & BADGES ---------- */
+  .pill {
+    background: rgba(254, 174, 14, 0.15);
+    border: 1px solid rgba(254, 174, 14, 0.3);
+    color: var(--accent);
+    font-size: clamp(13px, 1.4vw, 16px);
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 24px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .seed-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(245, 165, 36, 0.14);
+    border: 1px solid rgba(245, 165, 36, 0.4);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  /* ---------- CHANNEL ICONS (Slide 7) ---------- */
+  .channel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 16px;
+  }
+
+  .channel-icon--whatsapp {
+    background: rgba(37, 211, 102, 0.12);
+    border: 1px solid rgba(37, 211, 102, 0.25);
+  }
+
+  .data-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text);
+    background: rgba(30, 60, 114, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .signal-pill {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text);
+    background: rgba(50, 80, 130, 0.9);
+    border: 1px solid rgba(100, 180, 255, 0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ---------- STAT ITEMS ---------- */
+  .stat-item { margin-bottom: 16px; }
+  .stat-item:last-child { margin-bottom: 0; }
+
+  .stat-item__num {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .stat-item__num .accent { color: var(--accent); }
+  .stat-item__num .small { font-size: 18px; font-weight: 500; color: var(--text-dim); }
+
+  .stat-item__label {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .stat-column__takeaway {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* ---------- MILESTONE (Slide 14) ---------- */
+  .milestone__num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    margin-bottom: 6px;
+  }
+
+  .milestone__headline {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .milestone__headline .accent { color: var(--accent); }
+
+  .milestone__desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* ---------- FOOTER VARIANTS ---------- */
+  .footer--spaced {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+  }
+
+  .footer__left, .footer__right {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- UTILITIES ---------- */
+  .gap-12 { gap: 12px; }
+  .gap-16 { gap: 16px; }
+  .gap-24 { gap: 24px; }
+  .gap-32 { gap: 32px; }
+  .gap-48 { gap: 48px; }
+
+  .mb-8 { margin-bottom: 8px; }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mb-24 { margin-bottom: 24px; }
+  .mb-32 { margin-bottom: 32px; }
+
+  .mt-auto { margin-top: auto; }
+  .text-center { text-align: center; }
+  .flex-col { display: flex; flex-direction: column; }
+</style>
+</head>
+<body>
+  <!-- Hypothesis annotation sidebar -->
+  <script src="https://hypothes.is/embed.js" async></script>
+  <div class="deck">
+
+    <!-- ==================== -->
+    <!-- SLIDE 1: HERO        -->
+    <!-- ==================== -->
+    <div class="slide slide--hero active" data-slide="1">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-name">Sachi</h1>
+        <p class="hero-descriptor">The buyer-side AI advisor for new-home purchases.</p>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 2: BUYER PAIN (with variant toggle) -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="2">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">02</div>
+
+      <!-- Single variant: Emotional/Market-voice -->
+      <div class="variant-content active" data-variant-content="emotional">
+        <div class="content content--wide" style="text-align: center;">
+          <div class="headline" style="text-align: center; margin-bottom: 64px;">
+            <span class="headline__prefix headline__prefix--accent">New Home Buyer Problem</span>
+            <h1 class="headline__main">
+              <span class="headline__emphasis">Misled.</span>
+              <span class="headline__emphasis">Pressured.</span>
+              <span class="headline__emphasis">Burned.</span>
+            </h1>
+          </div>
+
+          <div class="pain-grid" style="margin-bottom: 56px;">
+            <div class="pain-card" style="padding: 28px 24px;">
+              <span class="headline__prefix headline__prefix--accent" style="font-size: 11px; margin-bottom: 12px; display: block;">Misled</span>
+              <p style="font-size: clamp(16px, 1.8vw, 20px); color: var(--text); font-weight: 500; line-height: 1.5; margin: 0;">Buyers can't tell what's real until after they've signed.</p>
+            </div>
+
+            <div class="pain-card" style="padding: 28px 24px;">
+              <span class="headline__prefix headline__prefix--accent" style="font-size: 11px; margin-bottom: 12px; display: block;">Pressured</span>
+              <p style="font-size: clamp(16px, 1.8vw, 20px); color: var(--text); font-weight: 500; line-height: 1.5; margin: 0;">Decisions are forced before there's time to think.</p>
+            </div>
+
+            <div class="pain-card" style="padding: 28px 24px;">
+              <span class="headline__prefix headline__prefix--accent" style="font-size: 11px; margin-bottom: 12px; display: block;">Burned</span>
+              <p style="font-size: clamp(16px, 1.8vw, 20px); color: var(--text); font-weight: 500; line-height: 1.5; margin: 0;">The mistakes only surface after the money is gone.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: clamp(24px, 4vh, 40px); text-align: center;">
+            <p style="font-size: clamp(24px, 3vw, 36px); font-weight: 800; color: var(--accent); letter-spacing: -0.5px;">Trust is broken.</p>
+            <p style="font-size: clamp(16px, 1.8vw, 22px); color: var(--text); font-weight: 500; margin-top: 8px;">No trust. So buyers do the research themselves and still get it wrong.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sources footer for Variant A -->
+      <div class="slide2-sources" style="position: absolute; bottom: clamp(60px, 8vh, 80px); left: 0; right: 0; text-align: center; padding: 0 clamp(32px, 5vw, 80px);">
+        <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); opacity: 0.6; line-height: 1.6;"><a href="https://www.localcircles.com/a/press/page/real-estate-home-buyers-survey-2023" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">~6 in 10 buyers misled on pricing, possession, or amenities.</a></p>
+        <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); opacity: 0.6; line-height: 1.6; margin-top: 4px;"><a href="https://www.ascionline.in/wp-content/uploads/2025/05/Digital-ASCI-Annual-Complaints-Report-2024-2025.pdf" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">Real estate: #2 most-flagged sector for misleading ads.</a></p>
+        <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); opacity: 0.6; line-height: 1.6; margin-top: 4px;"><a href="https://www.business-standard.com/industry/news/nearly-2-000-housing-projects-stalled-across-42-cities-propequity-124081500404_1.html" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">5 Lakh families stuck in stalled projects.</a></p>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 3: PROBLEM (with variant toggle) -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="3">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">03</div>
+
+      <!-- Single variant: Summary (3-box grid) -->
+      <div class="variant-content active" data-variant-content="summary">
+        <div class="content content--wide" style="padding-top: 0;">
+          <div class="headline" style="margin-bottom: 56px; text-align: center;">
+            <span class="headline__prefix headline__prefix--accent">The Structural Problem</span>
+            <h1 class="headline__main" style="color: var(--accent);">Why honest advice doesn't exist</h1>
+            <p class="headline__subtext" style="margin-top: 28px; color: var(--text); font-weight: 600; text-align: center; border-left: none; background: rgba(254, 174, 14, 0.1); border: 2px solid rgba(254, 174, 14, 0.35); border-radius: 12px; padding: 16px 24px; display: inline-block;"><a href="https://www.jll.co.in/en/trends-and-insights/research/reshaping-real-estate-professionals" target="_blank" style="color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--text);">80% of home sales happen through brokers.</a></p>
+          </div>
+
+          <div class="pain-grid">
+            <div class="pain-card">
+              <h3 class="pain-card__title" style="margin-bottom: 16px;">Portals sell leads, not advice</h3>
+              <p class="pain-card__detail">Revenue from builder listings + selling your contact to 5-10 brokers.</p>
+            </div>
+
+            <div class="pain-card">
+              <h3 class="pain-card__title" style="margin-bottom: 16px;">Brokers can't afford to advise</h3>
+              <p class="pain-card__detail">₹15-25K salary, 2 sales from 200 leads - no time for 30-min calls on maybes.</p>
+            </div>
+
+            <div class="pain-card">
+              <h3 class="pain-card__title" style="margin-bottom: 16px;">Brokers aren't equipped to advise</h3>
+              <p class="pain-card__detail">Only 10% are RERA-registered. Of those, 40% failed a basic competency test.</p>
+              <span class="pain-card__source"><a href="https://www.business-standard.com/economy/news/economic-survey-2024-25-live-updates-key-highlights-gdp-inflation-125013100303_1.html" target="_blank">Economic Survey 2024-25</a> · <a href="https://www.business-standard.com/industry/news/maharera-suspends-over-20-000-agents-for-failing-certificate-test-124052401219_1.html" target="_blank">MahaRERA 2024</a></span>
+            </div>
+          </div>
+
+          <div class="structural-insight">
+            <p class="structural-insight__text">Advisory at scale was impossible until now.</p>
+            <p class="structural-insight__sub">Too expensive. Too scattered. Too manual.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 4: WHY NOW (6 Variants) -->
+    <!-- ==================== -->
+    <div class="slide slide--why-now" data-slide="4">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">04</div>
+
+      <!-- Single variant: STACKED STAIRCASE -->
+      <div class="variant-content active" data-variant-content="staircase">
+        <div class="content content--wide" style="text-align: center;">
+          <div class="headline headline--spacing" style="text-align: center; margin-bottom: 48px;">
+            <span class="headline__prefix headline__prefix--accent">Timing</span>
+            <h1 class="headline__main headline__main--smaller" style="color: var(--accent);">Why Now: Three Shifts Create the Moment</h1>
+          </div>
+
+          <div style="display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 2.5vw, 28px);">
+            <!-- Step 1 -->
+            <div style="flex: 1; max-width: 380px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: clamp(24px, 3vh, 32px); border-top: 4px solid var(--accent); min-height: clamp(300px, 34vh, 360px); display: flex; flex-direction: column;">
+              <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); text-align: left;">Step 01</span>
+              <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--text); margin: 14px 0 18px; letter-spacing: -0.3px; text-align: left; line-height: 1.2;">India's Trusted Property Data Foundation Just Got Built</h3>
+              <ul style="list-style: none; padding: 0; margin: 0; flex-grow: 1; text-align: left;">
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>Unified RERA (Sept 4, 2025): <strong style="color: var(--text);">1.43L+ projects, 1.11 cr units</strong>, 35 States/UTs</li>
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>SC Nov 2025: machine-readable quarterly reports by end-2026</li>
+              </ul>
+              <p style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-align: left; margin-top: auto;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
+            </div>
+
+            <!-- Step 2 -->
+            <div style="flex: 1; max-width: 380px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: clamp(24px, 3vh, 32px); border-top: 4px solid var(--accent); min-height: clamp(340px, 38vh, 400px); display: flex; flex-direction: column;">
+              <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); text-align: left;">Step 02</span>
+              <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--text); margin: 14px 0 18px; letter-spacing: -0.3px; text-align: left; line-height: 1.2;">Indian Buyers Are Already AI-First</h3>
+              <ul style="list-style: none; padding: 0; margin: 0; flex-grow: 1; text-align: left;">
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span><strong style="color: var(--text);">India is the world's #1 AI assistant market.</strong> <a href="https://techcrunch.com/2026/02/24/india-ai-boom-pushes-firms-to-trade-near-term-revenue-for-users/" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">19% of global users - almost 2× the US.</a></li>
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span><strong style="color: var(--text);">GenAI adoption is compounding fast.</strong> <a href="https://techcrunch.com/2026/01/21/indias-app-downloads-rebounded-to-25-5-billion-in-2025-fueled-by-ai-assistants-and-microdrama-boom/" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">Downloads grew 207% in 2025</a>; <a href="https://www.statista.com/outlook/tmo/artificial-intelligence/generative-ai/india" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">market on 41% CAGR through 2030.</a></li>
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span><strong style="color: var(--text);">>60% of Indian buyers trust GenAI's answers - highest globally.</strong> <a href="https://www.bcg.com/publications/2026/consumers-trust-ai-to-buy-better-brands-must-adapt" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">64% already use it in their purchase journey.</a></li>
+              </ul>
+            </div>
+
+            <!-- Step 3 -->
+            <div style="flex: 1; max-width: 380px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: clamp(24px, 3vh, 32px); border-top: 4px solid var(--accent); min-height: clamp(340px, 38vh, 400px); display: flex; flex-direction: column;">
+              <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); text-align: left;">Step 03</span>
+              <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--text); margin: 14px 0 18px; letter-spacing: -0.3px; text-align: left; line-height: 1.2;">Advisor-Grade AI, Now Possible</h3>
+              <ul style="list-style: none; padding: 0; margin: 0; flex-grow: 1; text-align: left;">
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span><strong style="color: var(--text);">Reasoning is now a commodity.</strong> <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">LLM inference costs fell ~40× in 18 months.</a></li>
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span><strong style="color: var(--text);">Voice crossed the conversational threshold.</strong> <a href="https://www.sarvam.ai/products/conversational-agents" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">Production voice AI now runs at sub-500ms latency in 11 Indian languages - inside the human turn-taking window.</a></li>
+                <li style="font-size: 14px; color: var(--text-dim); padding-left: 18px; position: relative; margin-bottom: 14px; line-height: 1.6;"><span style="position: absolute; left: 0; color: var(--accent);">•</span><strong style="color: var(--text);">Agents finish jobs, not just answer questions.</strong> <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/" target="_blank" style="color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">Task horizons that AI agents complete unsupervised are doubling every 4 months.</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Culmination -->
+          <div style="margin-top: clamp(40px, 6vh, 56px); text-align: center;">
+            <p style="font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; color: var(--accent); letter-spacing: -0.5px; margin: 0;">This Year, AI Advice Beats Human Advisors And Brokers.</p>
+            <p style="font-size: clamp(14px, 1.6vw, 20px); font-weight: 500; color: var(--text); margin-top: 10px;">At 1/100th the cost, with infinite scale.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT 04: HERO STAT -->
+      <div class="variant-content" data-variant-content="herostat">
+        <div style="display: grid; grid-template-columns: 65fr 35fr; gap: clamp(32px, 4vw, 56px); align-items: center; max-width: 1300px; margin: 0 auto; padding: 0 clamp(24px, 4vw, 48px);">
+          <!-- LEFT: Hero Number -->
+          <div>
+            <h1 style="font-size: clamp(72px, 11vw, 140px); font-weight: 800; letter-spacing: -4px; line-height: 0.9; color: var(--accent); text-shadow: 0 0 80px rgba(254, 174, 14, 0.4); margin: 0;">₹1.4 Crore.</h1>
+            <p style="font-size: clamp(16px, 2vw, 22px); font-weight: 500; color: var(--text); line-height: 1.5; margin-top: 24px;">That's the full-year AI cost of giving every under-35 first-home buyer in India a 30-minute voice advisory session in their own language. In 2022, the same service would have been <strong style="color: var(--accent);">structurally impossible at any price.</strong></p>
+            <div style="margin-top: 24px; padding: 16px 20px; background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;">
+              <p style="font-family: var(--font-mono); font-size: clamp(12px, 1.2vw, 14px); color: var(--text-dim); line-height: 1.6; margin: 0;">~2.5L under-35 first-home buyers × 30-min voice × current prices = <strong style="color: var(--accent);">~₹1.4 cr/year</strong><br>Less than one sales director's compensation. Voice session: ~₹55–60.</p>
+              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">Anarock, JLL, Knight Frank 2025 + Epoch AI</p>
+            </div>
+          </div>
+
+          <!-- RIGHT: Supporting Cards -->
+          <div style="display: flex; flex-direction: column; gap: clamp(16px, 2vh, 24px);">
+            <div style="padding: clamp(18px, 2.2vh, 24px); background: rgba(255, 255, 255, 0.04); border-top: 3px solid var(--accent); border-radius: 8px;">
+              <span style="display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;">The Buyer</span>
+              <p style="font-size: clamp(14px, 1.5vw, 17px); font-weight: 600; color: var(--text); line-height: 1.4; margin: 0;">90–95% millennial+GenZ; 72% apply online; 81% distrust builder prices</p>
+              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">BASIC × Paytm 2025, ANAROCK H1 2025</p>
+            </div>
+            <div style="padding: clamp(18px, 2.2vh, 24px); background: rgba(255, 255, 255, 0.04); border-top: 3px solid var(--accent); border-radius: 8px;">
+              <span style="display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;">The Data</span>
+              <p style="font-size: clamp(14px, 1.5vw, 17px); font-weight: 600; color: var(--text); line-height: 1.4; margin: 0;">1.43L+ projects, 35 States/UTs unified Sept 4, 2025. SC: machine-readable by end-2026</p>
+              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT 05: CONTRARIAN BET -->
+      <div class="variant-content" data-variant-content="contrarian">
+        <div class="content content--wide" style="padding-top: 0;">
+          <div class="headline" style="margin-bottom: 40px; text-align: center;">
+            <span class="headline__prefix headline__prefix--accent">Timing</span>
+            <h1 class="headline__main headline__main--smaller">Proptech Is a Graveyard. This Is Why That's the Wrong Read in 2026.</h1>
+            <p style="margin-top: 20px; font-size: clamp(14px, 1.5vw, 17px); color: var(--text-dim); font-weight: 500;">The 2015 playbook - classifieds, leads, broker commissions - deserved to die. What's possible in 2026 is a different species.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: clamp(20px, 3vh, 28px);">
+            <!-- Skeptic 1 -->
+            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: 8px;">
+              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: 12px;">"Indian buyers don't pay for advice."</p>
+              <p style="font-size: clamp(14px, 1.5vw, 17px); color: var(--text); font-weight: 600; line-height: 1.5;">They didn't when the product was listings. Adjacent verticals prove they pay for trust: <strong style="color: var(--accent);">Zerodha</strong> (stocks), <strong style="color: var(--accent);">Policybazaar</strong> (insurance), <strong style="color: var(--accent);">Jar</strong> (35M users, profitable FY25)</p>
+              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">TechCrunch, Fi Money 2025</p>
+            </div>
+
+            <!-- Skeptic 2 -->
+            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: 8px;">
+              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: 12px;">"Proptech margins are broker-thin."</p>
+              <p style="font-size: clamp(14px, 1.5vw, 17px); color: var(--text); font-weight: 600; line-height: 1.5;">True when humans gave advice. At <strong style="color: var(--accent);">~₹60/voice session</strong>, advisory = software margins. Full-year cost to serve 1M buyers: <strong style="color: var(--accent);">~₹1.4 cr</strong>. EliseAI (US): $2.2B valuation, >$100M ARR.</p>
+              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">Epoch AI, SiliconAngle Aug 2025</p>
+            </div>
+
+            <!-- Skeptic 3 -->
+            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: 8px;">
+              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: 12px;">"RERA data is a mess no one will clean."</p>
+              <p style="font-size: clamp(14px, 1.5vw, 17px); color: var(--text); font-weight: 600; line-height: 1.5;">Was. As of Sept 4, 2025 MoHUA consolidated <strong style="color: var(--accent);">1.43L+ projects</strong> into unified portal. SC Nov 2025: machine-readable quarterly reports by end-2026.</p>
+              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT 06: CATEGORY CREATION -->
+      <div class="variant-content" data-variant-content="category">
+        <div class="content content--wide" style="text-align: center;">
+          <div class="headline headline--spacing" style="text-align: center;">
+            <span class="headline__prefix headline__prefix--accent">Timing</span>
+            <h1 class="headline__main headline__main--smaller">India's Trust-Layer Pattern. Homes Are Next.</h1>
+            <p style="margin-top: 20px; font-size: clamp(14px, 1.5vw, 17px); color: var(--text-dim); font-weight: 500;">Every consumer category in India that matters was built when technology made honesty cheaper than deception. <span style="color: var(--accent); font-weight: 700;">Homes are the last big one left.</span></p>
+          </div>
+
+          <!-- Timeline -->
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); margin-top: clamp(32px, 5vh, 48px);">
+            <!-- Zerodha -->
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center;">
+              <div style="width: 48px; height: 48px; margin: 0 auto 14px; background: rgba(19, 100, 252, 0.2); border: 2px solid rgba(19, 100, 252, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;">📈</div>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2010s · STOCKS</span>
+              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: 10px 0; letter-spacing: -0.3px;">Zerodha / Groww</h3>
+              <p style="font-size: 12px; color: var(--text-dim); line-height: 1.4;">Mobile + dematerialization killed the conflicted sub-broker</p>
+            </div>
+
+            <!-- Policybazaar -->
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center;">
+              <div style="width: 48px; height: 48px; margin: 0 auto 14px; background: rgba(71, 14, 253, 0.2); border: 2px solid rgba(71, 14, 253, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;">🛡️</div>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2014 · INSURANCE</span>
+              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: 10px 0; letter-spacing: -0.3px;">Policybazaar</h3>
+              <p style="font-size: 12px; color: var(--text-dim); line-height: 1.4;">Aggregated data exposed policy asymmetries</p>
+            </div>
+
+            <!-- Jar -->
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center;">
+              <div style="width: 48px; height: 48px; margin: 0 auto 14px; background: rgba(254, 174, 14, 0.15); border: 2px solid rgba(254, 174, 14, 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;">💰</div>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2021 · SAVINGS</span>
+              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: 10px 0; letter-spacing: -0.3px;">Jar</h3>
+              <p style="font-size: 12px; color: var(--text-dim); line-height: 1.4;">Digital gold trust through transparency + convenience</p>
+            </div>
+
+            <!-- Sachi (highlighted) -->
+            <div style="background: rgba(254, 174, 14, 0.08); border: 2px solid rgba(254, 174, 14, 0.4); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center; box-shadow: 0 0 32px rgba(254, 174, 14, 0.15); transform: scale(1.02);">
+              <div style="width: 56px; height: 56px; margin: 0 auto 14px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 0 20px rgba(254, 174, 14, 0.4);">🏡</div>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2026 · HOMES</span>
+              <h3 style="font-size: clamp(16px, 1.8vw, 20px); font-weight: 800; color: var(--accent); margin: 10px 0; letter-spacing: -0.3px;">Sachi</h3>
+              <p style="font-size: 12px; color: var(--text); line-height: 1.4; font-weight: 500;">LLMs + unified RERA kill the conflicted channel partner</p>
+            </div>
+          </div>
+
+          <!-- Bottom proof -->
+          <div style="margin-top: clamp(28px, 4vh, 40px); padding: clamp(18px, 2.5vh, 24px); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 32px); text-align: left;">
+              <div>
+                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Disclosure</span>
+                <p style="font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.5;">MoHUA unified portal (Sept 2025)</p>
+              </div>
+              <div>
+                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Advisory</span>
+                <p style="font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.5;">LLM inference ~200×/year cost decline</p>
+              </div>
+              <div>
+                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Behavioral</span>
+                <p style="font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.5;">90–95% millennial+GenZ buyers</p>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-dim); margin-top: 16px; text-align: center;"><strong style="color: var(--text);">Category comp:</strong> EliseAI (US) at <span style="color: var(--accent); font-weight: 700;">$2.2B</span>, 10% US apartment market</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 5: TEAM -->
+    <!-- ==================== -->
+    <div class="slide slide--product" data-slide="5">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">05</div>
+
+      <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px); text-align: center; margin: 0 auto; padding-top: 60px;">
+        <!-- Headline -->
+        <div class="headline headline--spacing" style="text-align: center; margin-bottom: 64px;">
+          <span class="headline__prefix headline__prefix--accent">Team</span>
+          <h1 style="font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: var(--accent); margin: 0;">Consumer Product + Deep-Tech DNA</h1>
+        </div>
+
+        <!-- Team Grid -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 40px); max-width: 1200px; width: 100%; align-items: stretch;">
+
+          <!-- Atul Anand (COO) -->
+          <div style="text-align: left; background: rgba(255,255,255,0.03); padding: 32px; border-radius: 16px; border: 1px solid rgba(254, 174, 14, 0.1);">
+            <div style="width: 180px; height: 180px; background: rgba(255,255,255,0.1); border-radius: 12px; margin: 0 auto 20px; overflow: hidden;">
+              <img src="logos/atul.png" alt="Atul Anand" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--text); margin-bottom: 20px; text-align: center;">Atul Anand (COO)</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; min-height: 120px;">
+              <li style="font-size: 14px; color: var(--text); font-weight: 700; padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>P&L ownership and proven experience scaling a B2C product from 0 to $4M ARR</li>
+              <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>IIT Kharagpur + ISB; 10+ yrs building/scaling B2C products</li>
+            </ul>
+            <div style="text-align: center; padding-top: 20px;">
+              <img src="logos/atul-companies.png" alt="IIT KGP, ISB, MediBuddy, Bharat Matrimony" style="max-width: 240px; height: auto; border-radius: 8px;">
+            </div>
+          </div>
+
+          <!-- Sreejith K (CEO) -->
+          <div style="text-align: left; background: rgba(255,255,255,0.03); padding: 32px; border-radius: 16px; border: 1px solid rgba(254, 174, 14, 0.1);">
+            <div style="width: 180px; height: 180px; background: rgba(255,255,255,0.1); border-radius: 12px; margin: 0 auto 20px; overflow: hidden;">
+              <img src="logos/sreejith.png" alt="Sreejith K" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--text); margin-bottom: 20px; text-align: center;">Sreejith K (CEO)</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; min-height: 120px;">
+              <li style="font-size: 14px; color: var(--text); font-weight: 700; padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>Product leader who led Agentic AI products at India's most valued AI+3D startup [Avataar.ai]</li>
+              <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>10 years expertise leading products @ scaled B2B & deep-tech startups</li>
+            </ul>
+            <div style="text-align: center; padding-top: 20px;">
+              <img src="logos/sreejith-companies.png" alt="Avataar, Akridata, Scapic, Exotel" style="max-width: 240px; height: auto; border-radius: 8px;">
+            </div>
+          </div>
+
+          <!-- Siddharth Pai (CTO) -->
+          <div style="text-align: left; background: rgba(255,255,255,0.03); padding: 32px; border-radius: 16px; border: 1px solid rgba(254, 174, 14, 0.1);">
+            <div style="width: 180px; height: 180px; background: rgba(255,255,255,0.1); border-radius: 12px; margin: 0 auto 20px; overflow: hidden;">
+              <img src="logos/siddharth.png" alt="Siddharth Pai" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--text); margin-bottom: 20px; text-align: center;">Siddharth Pai (CTO)</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; min-height: 120px;">
+              <li style="font-size: 14px; color: var(--text); font-weight: 700; padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>Technology Architect at WazirX</li>
+              <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>Core Voice Platform Engg @ Exotel</li>
+              <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>Founding Team at Scapic [Flipkart Acquired 3D Startup]</li>
+            </ul>
+            <div style="text-align: center; padding-top: 20px;">
+              <img src="logos/siddharth-companies.png" alt="WazirX, Coverfox, Scapic, Exotel" style="max-width: 240px; height: auto; border-radius: 8px;">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__left">Pre-Seed 2026</span>
+        <div class="footer__dots"></div>
+        <span class="footer__right">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- SLIDE 6: INTRODUCING SACHI -->
+    <!-- ==================== -->
+    <div class="slide slide--product" data-slide="6">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">06</div>
+
+      <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px); text-align: center; margin: 0 auto; max-width: 1000px;">
+
+        <!-- Prefix -->
+        <span style="font-family: var(--font-mono); font-size: clamp(12px, 1.2vw, 14px); font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px;">Introducing Sachi</span>
+
+        <!-- Block 1: Primary headline -->
+        <h1 style="font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -1px; line-height: 1.2; color: var(--text); max-width: 1200px; margin: 0;">
+          For the first time, every Indian new home buyer has <em style="font-style: italic; color: var(--accent);">someone on their side</em>.
+        </h1>
+
+        <!-- Block 2: Secondary -->
+        <p style="font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.5px; line-height: 1.4; color: var(--text-dim); max-width: 800px; margin: clamp(80px, 12vh, 120px) 0 0 0;">
+          The advisor families deserve
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 0 0;">
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Clear</span>
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Accessible</span>
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Pressure-free</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 0 0;">
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Data-backed</span>
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Unbiased</span>
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Commission rebate to buyer</span>
+          <span style="background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.3); color: var(--accent); font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; padding: 8px 20px; border-radius: 24px;">✓ Personalised</span>
+        </div>
+
+        <!-- Taglines -->
+        <div style="margin-top: clamp(80px, 12vh, 120px); text-align: center;">
+          <p style="font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; color: var(--accent); margin: 0;">Trust As The Product And Service.</p>
+          <p style="font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; color: var(--text); margin-top: 10px;">Fiduciary In Spirit.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 7: HOW SACHI WORKS (3-LAYER ARCHITECTURE) -->
+    <!-- ==================== -->
+    <div class="slide slide--product" data-slide="7">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">07</div>
+
+      <!-- VARIANT TOGGLE (hidden - keeping variants in code) -->
+      <!-- <div class="variant-toggle">
+        <button class="variant-toggle__btn active" data-variant="unified">A: Unified</button>
+        <button class="variant-toggle__btn" data-variant="demo">B: Product Demo</button>
+        <button class="variant-toggle__btn" data-variant="architecture">C: Architecture</button>
+      </div> -->
+
+      <!-- ==================== -->
+      <!-- VARIANT C: ARCHITECTURE (Original) -->
+      <!-- ==================== -->
+      <div class="variant-content" data-variant-content="architecture">
+        <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; position: relative;">
+
+          <!-- Eyebrow -->
+          <span class="eyebrow" style="margin-bottom: 12px;">HOW SACHI WORKS</span>
+
+          <!-- Slide Headline -->
+          <h1 class="section-title--sm" style="text-align: center; max-width: 1000px; margin: 0 0 clamp(32px, 5vh, 48px) 0; color: var(--text);">
+            One advisor. Every channel. Every signal. Every step of the way.
+          </h1>
+
+          <!-- HORIZONTAL FLOW CONTAINER -->
+          <div style="display: grid; grid-template-columns: 1fr 2.5fr 1.2fr; gap: clamp(24px, 3vw, 40px); width: 100%; max-width: 1200px; position: relative;">
+
+            <!-- LEFT BAND: CHANNELS -->
+            <div style="display: flex; flex-direction: column; gap: clamp(12px, 1.5vh, 16px); position: relative; z-index: 1;">
+              <span class="eyebrow--xs">ENTRY</span>
+
+              <!-- Channel Column -->
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- WhatsApp -->
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(37, 211, 102, 0.08); border: 1px solid rgba(37, 211, 102, 0.2); border-radius: 8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  <span style="font-size: 13px; font-weight: 500; color: var(--text);">WhatsApp</span>
+                </div>
+
+                <!-- Calls -->
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span style="font-size: 13px; font-weight: 500; color: var(--text);">Calls</span>
+                </div>
+
+                <!-- Web -->
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  <span style="font-size: 13px; font-weight: 500; color: var(--text);">Web</span>
+                </div>
+              </div>
+
+              <!-- Caption -->
+              <p class="body-xs" style="margin: clamp(4px, 1vh, 8px) 0 0 0; line-height: 1.3;">One memory. 11 Indian languages.</p>
+            </div>
+
+            <!-- CENTERPIECE: INTELLIGENCE (THE HERO) -->
+            <div style="display: flex; flex-direction: column; gap: clamp(12px, 2vh, 16px); position: relative; z-index: 1;">
+              <span class="eyebrow--xs">INTELLIGENCE</span>
+
+              <h2 style="font-size: clamp(16px, 1.8vw, 22px); font-weight: 700; color: var(--text); margin: 0; line-height: 1.3;">Trained on every signal that matters.</h2>
+
+              <!-- Node Graph - Brickfi Style with Organic Flow -->
+              <div style="position: relative; width: 100%; height: clamp(200px, 28vh, 280px); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: clamp(16px, 2vh, 24px);">
+
+                <!-- SVG Connecting Lines (Behind nodes) -->
+                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid meet">
+                  <!-- Curved paths from sources to middle column -->
+                  <path d="M95 30 Q180 30 200 55" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M95 30 Q180 80 200 95" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M95 75 Q160 75 200 75" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M95 75 Q160 110 200 115" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M95 120 Q150 120 200 95" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M95 120 Q150 140 200 135" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M95 165 Q140 165 200 155" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+
+                  <!-- Paths from middle column to signals -->
+                  <path d="M295 55 Q340 35 380 25" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 55 Q360 55 380 55" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 95 Q340 75 380 70" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 95 Q360 100 380 100" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 115 Q340 110 380 100" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 135 Q350 130 380 125" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 155 Q350 160 380 155" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+                  <path d="M295 155 Q370 175 380 175" stroke="rgba(100, 150, 255, 0.35)" stroke-width="1.5" fill="none"/>
+
+                  <!-- Cross connections for organic feel -->
+                  <path d="M295 75 Q350 45 380 40" stroke="rgba(100, 150, 255, 0.25)" stroke-width="1" fill="none"/>
+                  <path d="M295 95 Q360 130 380 140" stroke="rgba(100, 150, 255, 0.25)" stroke-width="1" fill="none"/>
+                </svg>
+
+                <!-- LEFT COLUMN: Sources (staggered positions) -->
+                <div style="position: absolute; left: 2%; top: 8%; display: flex; flex-direction: column; gap: clamp(8px, 1.5vh, 14px);">
+                  <span class="data-pill"><img src="logos/rera-logo.png" alt="RERA" style="width: 18px; height: 18px; border-radius: 50%;">RERA</span>
+                  <span class="data-pill"><img src="logos/namma-metro-logo.png" alt="Metro" style="width: 18px; height: 18px; border-radius: 50%;">Namma Metro</span>
+                  <span class="data-pill"><img src="logos/openstreetmap-logo.png" alt="OSM" style="width: 18px; height: 18px; border-radius: 50%;">OpenStreetMap</span>
+                  <span class="data-pill"><img src="logos/web-listings-logo.png" alt="Web" style="width: 18px; height: 18px; border-radius: 50%;">Web Listings</span>
+                </div>
+
+                <!-- MIDDLE COLUMN: Intermediate (offset to right, staggered) -->
+                <div style="position: absolute; left: 28%; top: 15%; display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 12px);">
+                  <span class="data-pill"><img src="logos/google-maps-logo.png" alt="Google Maps" style="width: 18px; height: 18px; border-radius: 50%;">Google Maps</span>
+                  <span class="data-pill"><img src="logos/bbmp-logo.png" alt="BBMP" style="width: 18px; height: 18px; border-radius: 50%;">BBMP</span>
+                  <span class="data-pill"><img src="logos/builder-filings-logo.png" alt="Builder" style="width: 18px; height: 18px; border-radius: 50%;">Builder Filings</span>
+                  <span class="data-pill">Pricing Data</span>
+                </div>
+
+                <!-- RIGHT COLUMN: Signals (14 total, spread across 3 sub-columns for density) -->
+                <div style="position: absolute; right: 32%; top: 3%; display: flex; flex-direction: column; gap: clamp(5px, 0.9vh, 8px);">
+                  <span class="signal-pill">Builder track record</span>
+                  <span class="signal-pill">Construction quality</span>
+                  <span class="signal-pill">Real possession date</span>
+                  <span class="signal-pill">Hidden costs</span>
+                  <span class="signal-pill">Price vs market</span>
+                </div>
+
+                <div style="position: absolute; right: 16%; top: 8%; display: flex; flex-direction: column; gap: clamp(5px, 0.9vh, 8px);">
+                  <span class="signal-pill">Legal clearances</span>
+                  <span class="signal-pill">Water & flood risk</span>
+                  <span class="signal-pill">Commute time</span>
+                  <span class="signal-pill">Schools nearby</span>
+                  <span class="signal-pill">Resale potential</span>
+                </div>
+
+                <div style="position: absolute; right: 1%; top: 5%; display: flex; flex-direction: column; gap: clamp(5px, 0.9vh, 8px);">
+                  <span class="signal-pill">Light & ventilation</span>
+                  <span class="signal-pill">Vastu compliance</span>
+                  <span class="signal-pill">Project density</span>
+                  <span class="signal-pill">Carpet efficiency</span>
+                </div>
+
+              </div>
+
+              <!-- Caption -->
+              <p class="eyebrow--xs" style="margin: 0; text-align: center; color: var(--text-muted);">150+ signals on every project</p>
+            </div>
+
+            <!-- RIGHT BAND: HANDOFF -->
+            <div style="display: flex; flex-direction: column; gap: clamp(12px, 1.5vh, 16px); position: relative; z-index: 1;">
+              <span class="eyebrow--xs">CLOSING MOMENTS</span>
+
+              <h3 style="font-size: clamp(15px, 1.6vw, 19px); font-weight: 700; color: var(--text); margin: 0; line-height: 1.3;">When it counts,<br>humans step in.</h3>
+
+              <!-- Clean Text List -->
+              <div style="border-left: 2px solid rgba(254, 174, 14, 0.3); padding-left: 12px; display: flex; flex-direction: column; gap: 8px;">
+                <p class="body-sm" style="margin: 0;">Site visits with full Sachi context</p>
+                <p class="body-sm" style="margin: 0;">Negotiation & paperwork support</p>
+                <p class="body-sm" style="margin: 0;">Buyer keeps Sachi too - never repeats themselves</p>
+              </div>
+
+              <!-- Closing Tagline -->
+              <p class="body-xs" style="font-style: italic; color: var(--accent); margin: clamp(4px, 1vh, 8px) 0 0 0;">Fiduciary in spirit.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== -->
+      <!-- VARIANT B: PRODUCT DEMO (Solution Slide from fundraising repo) -->
+      <!-- ==================== -->
+      <div class="variant-content" data-variant-content="demo">
+        <div class="content content--wide" style="display: flex; flex-direction: column; height: 100%; position: relative; padding: clamp(60px, 10vh, 100px) clamp(40px, 6vw, 80px) clamp(40px, 6vh, 60px);">
+
+          <!-- Two-column layout -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 64px); flex: 1; align-items: center;">
+
+            <!-- LEFT: Value Proposition -->
+            <div style="display: flex; flex-direction: column; gap: clamp(16px, 2.5vh, 28px);">
+
+              <!-- Badge -->
+              <div style="display: inline-flex; align-self: flex-start; background: #FEAE0E; color: #000; font-weight: 700; font-size: clamp(11px, 1.1vw, 14px); letter-spacing: 1.5px; padding: clamp(8px, 1vh, 12px) clamp(16px, 2vw, 24px); border-radius: 6px;">
+                SACHI - AI REAL ESTATE ADVISOR
+              </div>
+
+              <!-- Headline -->
+              <h1 style="font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; line-height: 1.15; color: var(--text); margin: 0;">
+                Everywhere AI advisor that guides home buyers, like a human expert
+              </h1>
+
+              <!-- Subhead -->
+              <p style="font-size: clamp(14px, 1.5vw, 20px); color: var(--text-dim); line-height: 1.5; margin: 0;">
+                One shared AI brain across WhatsApp, Calls, and Web
+              </p>
+
+              <!-- Bullet List -->
+              <ul class="demo-bullet-list" style="margin-top: clamp(8px, 1.5vh, 16px);">
+                <li>Chats naturally with buyers using text, images and video</li>
+                <li>Continuity across every channel buyers already use</li>
+                <li>Remembers everything, so buyers never have to re-explain</li>
+                <li>Understands family needs, budget, timelines and non-negotiables</li>
+              </ul>
+            </div>
+
+            <!-- RIGHT: Video Demo -->
+            <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+              <div style="width: 100%; max-width: 520px; border-radius: clamp(16px, 2vw, 24px); overflow: hidden; box-shadow: 0 12px 48px rgba(0,0,0,0.4);">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  style="width: 100%; height: auto; display: block;"
+                >
+                  <source src="sachi-demo.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer Tagline -->
+          <p style="font-size: clamp(14px, 1.5vw, 20px); font-weight: 600; color: var(--accent); text-align: center; margin-top: clamp(24px, 4vh, 40px);">
+            Guiding & solving discovery to shortlisting, not just answering questions
+          </p>
+
+        </div>
+      </div>
+
+      <!-- ==================== -->
+      <!-- VARIANT A: UNIFIED (New left column + same video right) -->
+      <!-- ==================== -->
+      <div class="variant-content active" data-variant-content="unified">
+        <div class="content content--wide" style="display: flex; flex-direction: column; height: 100%; position: relative; padding: clamp(60px, 10vh, 100px) clamp(40px, 6vw, 80px) clamp(40px, 6vh, 60px);">
+
+          <!-- Headline (full-width, centered) -->
+          <div style="text-align: center; margin: 25px 0 clamp(32px, 5vh, 48px) 0; position: relative; top: -35px;">
+            <span class="headline__prefix headline__prefix--accent">Product</span>
+            <h1 style="font-size: clamp(32px, 4.5vw, 52px); font-weight: 700; line-height: 1.1; letter-spacing: -2px; color: var(--accent); margin: 0;">
+              Built to actually guide, not just chat or sell.
+            </h1>
+          </div>
+
+          <!-- Two-column layout -->
+          <div style="display: grid; grid-template-columns: 60% 35%; gap: clamp(40px, 5vw, 64px); flex: 1; align-items: start;">
+
+            <!-- LEFT: Unified Content -->
+            <div style="display: flex; flex-direction: column; gap: 0; margin-top: 15px; position: relative; top: -40px;">
+
+              <!-- Sub-headline -->
+              <p style="font-size: clamp(13px, 1.3vw, 17px); color: var(--text-dim); line-height: 1.5; margin: 0 0 clamp(20px, 3vh, 32px) 0;">
+                Sachi is a buyer-side AI advisor that talks to buyers like a human expert, and brings in a real human when it matters most.
+              </p>
+
+              <!-- Block 1: Channels -->
+              <div style="margin-bottom: clamp(16px, 2.5vh, 28px); border-left: 3px solid rgba(254, 174, 14, 0.5); padding-left: 16px;">
+                <span style="font-family: var(--font-mono); font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                  EVERYWHERE BUYERS ARE
+                </span>
+                <!-- Channel icons row -->
+                <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px;">
+                  <!-- WhatsApp -->
+                  <div style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.25); border-radius: 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  </div>
+                  <!-- Phone -->
+                  <div style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </div>
+                  <!-- Web -->
+                  <div style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  </div>
+                                  </div>
+                <p style="font-size: clamp(11px, 1vw, 13px); color: var(--text-dim); margin: 12px 0 0 0;">One memory across every conversation.<br>11 Indian languages.</p>
+              </div>
+
+              <!-- Hairline divider -->
+              <div style="height: 1px; background: rgba(254, 174, 14, 0.15); margin-bottom: clamp(16px, 2.5vh, 28px);"></div>
+
+              <!-- Block 2: Intelligence -->
+              <div style="margin-bottom: clamp(16px, 2.5vh, 28px); border-left: 3px solid rgba(254, 174, 14, 0.5); padding-left: 16px;">
+                <span style="font-family: var(--font-mono); font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                  DATA & INSIGHTS
+                </span>
+                <p style="font-size: clamp(12px, 1.1vw, 14px); color: var(--text-dim); margin: 0 0 12px 0;">Trained on every project, every builder, every micro-market in India.</p>
+                <!-- Pill row -->
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                  <span style="font-size: clamp(10px, 0.9vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); padding: 5px 12px; border-radius: 20px;">Projects</span>
+                  <span style="font-size: clamp(10px, 0.9vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); padding: 5px 12px; border-radius: 20px;">Builders</span>
+                  <span style="font-size: clamp(10px, 0.9vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); padding: 5px 12px; border-radius: 20px;">Locations</span>
+                  <span style="font-size: clamp(10px, 0.9vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); padding: 5px 12px; border-radius: 20px;">+147 signals</span>
+                </div>
+                <a id="overlay-trigger-link" href="#" style="font-family: var(--font-mono); font-size: clamp(10px, 0.9vw, 12px); color: var(--text-muted); text-decoration: none; cursor: pointer;">See the full data graph →</a>
+              </div>
+
+              <!-- Hairline divider -->
+              <div style="height: 1px; background: rgba(254, 174, 14, 0.15); margin-bottom: clamp(16px, 2.5vh, 28px);"></div>
+
+              <!-- Block 3: Human Handoff -->
+              <div style="border-left: 3px solid rgba(254, 174, 14, 0.5); padding-left: 16px;">
+                <span style="font-family: var(--font-mono); font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                  THE HUMAN LAYER
+                </span>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <p style="font-size: clamp(12px, 1.1vw, 14px); color: var(--text-dim); margin: 0;">Humans handle site visits, negotiation & paperwork.</p>
+                  <p style="font-size: clamp(12px, 1.1vw, 14px); color: var(--text-dim); margin: 0;">Sachi stays with the buyer throughout.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT: Video Demo (same as Variant B - untouched) -->
+            <div style="display: flex; justify-content: center; align-items: flex-start; margin-top: 0px; position: relative; top: -50px;">
+              <div style="width: 100%; max-width: 365px; border-radius: clamp(12px, 1.5vw, 18px); overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.4);">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  style="width: 100%; height: auto; display: block;"
+                >
+                  <source src="sachi-demo.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Closing Tagline (centered beneath both columns) -->
+          <p style="font-size: clamp(18px, 2vw, 26px); font-weight: 800; color: var(--accent); text-align: center; position: relative; top: 10px;">Guiding Buyers From Exploration To Purchase.</p>
+
+        </div>
+      </div>
+
+      <!-- Data Graph Overlay -->
+      <div id="data-graph-overlay" style="display: none; position: fixed; inset: 0; background: rgba(10, 15, 31, 0.95); z-index: 1000; align-items: center; justify-content: center; padding: 40px;">
+        <div style="max-width: 1000px; width: 100%; background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: clamp(32px, 4vw, 48px); position: relative;">
+          <!-- Close button -->
+          <button id="overlay-close" style="position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; color: var(--text); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
+
+          <!-- Overlay content -->
+          <h2 style="font-size: clamp(22px, 2.5vw, 32px); font-weight: 700; color: var(--text); text-align: center; margin: 0 0 8px 0;">The data foundation under every Sachi answer.</h2>
+          <p style="font-size: clamp(13px, 1.2vw, 16px); color: var(--text-dim); text-align: center; margin: 0 0 32px 0;">Sachi reads the entire Indian property graph and turns it into advice.</p>
+
+          <!-- Two columns: Sources and Signals -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
+            <!-- Sources -->
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 16px;">SOURCES</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">RERA</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">BBMP</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Namma Metro</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Google Maps</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">OpenStreetMap</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Web Listings</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Builder Filings</span>
+              </div>
+            </div>
+            <!-- Signals -->
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 16px;">DERIVED SIGNALS</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Builder track record</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Construction quality</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Real possession date</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Hidden costs</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Price vs market</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Water & legal risk</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Commute & schools</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Resale potential</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Vastu compliance</span>
+                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Project density</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caption -->
+          <p style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 32px;">150+ signals on every project. Updated continuously.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 8: COMPETITIVE LANDSCAPE -->
+    <!-- ==================== -->
+    <div class="slide slide--product" data-slide="8">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">08</div>
+
+      <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: calc(100vh - 120px); padding: 80px 60px 40px;">
+        <!-- Title -->
+        <h1 class="section-title--md" style="margin-bottom: 32px; text-align: center;">Competitive Landscape</h1>
+
+        <!-- Quadrant Container -->
+        <div style="position: relative; width: 100%; max-width: 1000px; height: 65vh; margin: 0 auto; margin-left: 80px;">
+
+          <!-- Y-Axis (vertical line - centered at 50%) -->
+          <div style="position: absolute; left: 50%; top: 0; bottom: 40px; width: 2px; background: rgba(255,255,255,0.5); transform: translateX(-50%);"></div>
+
+          <!-- X-Axis (horizontal line - centered at 50%) -->
+          <div style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.5); transform: translateY(-50%);"></div>
+
+          <!-- Y-Axis Label (single, rotated, with connecting arrow) -->
+          <div style="position: absolute; left: -180px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; white-space: nowrap;">
+            <span style="font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: 0.5px;">Pushy Sales ―――→ Advisory</span>
+          </div>
+
+          <!-- X-Axis Label (single, with connecting arrow) -->
+          <div style="position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);">
+            <span style="font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: 0.5px;">Human-led ―――→ Scalable AI</span>
+          </div>
+
+          
+          <!-- Competitor chips (positioned by x,y % from bottom-left origin, converted to CSS top/left) -->
+          <!-- Note: CSS top is from top, so top = 100 - y%. CSS left = x% -->
+
+          <!-- PropSoch: left end, top: 20% -->
+          <div class="competitor-chip" style="position: absolute; left: 5%; top: 20%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/propsoch.png" alt="PropSoch" style="height: 22px; width: auto;">
+          </div>
+
+          <!-- Brickfi: just above X-axis -->
+          <div class="competitor-chip" style="position: absolute; left: 20%; top: 40%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/brickfi.png" alt="Brickfi" style="height: 22px; width: auto;">
+          </div>
+
+          <!-- NoBroker: right of center, same level as Square Yards -->
+          <div class="competitor-chip" style="position: absolute; left: 58%; top: 75%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/nobroker.png" alt="NoBroker" style="height: 22px; width: auto;">
+          </div>
+
+          <!-- Square Yards: centered on Y-axis, same level as NoBroker -->
+          <div class="competitor-chip" style="position: absolute; left: 50%; top: 75%; transform: translateX(-50%); background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/squareyards.png" alt="Square Yards" style="height: 22px; width: auto;">
+          </div>
+
+          <!-- Blox: (35, 28) → left: 35%, top: 72% -->
+          <div class="competitor-chip" style="position: absolute; left: 35%; top: 72%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/blox.png" alt="Blox" style="height: 22px; width: auto;">
+          </div>
+
+          <!-- PropTiger: left end -->
+          <div class="competitor-chip" style="position: absolute; left: 5%; top: 82%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/proptiger.png" alt="PropTiger" style="height: 22px; width: auto;">
+          </div>
+
+          <!-- Housiey: moved up closer to X axis -->
+          <div class="competitor-chip" style="position: absolute; left: 25%; top: 55%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/housiey.png" alt="Housiey" style="height: 22px; width: auto;">
+          </div>
+
+          
+          <!-- Top-Right: SACHI (highlighted) -->
+          <div style="position: absolute; right: 5%; top: 8%;">
+            <div style="background: rgba(254, 174, 14, 0.15); border: 2px solid var(--accent); padding: 16px 24px; border-radius: 12px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <svg width="28" height="28" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+                  <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+                </svg>
+                <span style="font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: -0.3px;">SACHI</span>
+              </div>
+              <p style="font-size: 11px; color: var(--text-dim); margin: 8px 0 0 0; text-align: center;">AI-led, human-assisted advisory</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__left">Pre-Seed 2026</span>
+        <div class="footer__dots"></div>
+        <span class="footer__right">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 9: WHY WE WIN  -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="9">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">09</div>
+
+      <div class="content content--wide" style="padding: 60px 96px 60px; display: flex; flex-direction: column; gap: 32px;">
+
+        <!-- Header -->
+        <div style="display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center;">
+          <div style="position: relative; top: -35px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 12px;">THE MOAT</span>
+            <h1 style="font-size: clamp(48px, 5vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -0.028em; color: var(--accent);">Why we will win.</h1>
+          </div>
+          <p style="font-size: 16px; line-height: 1.5; color: var(--text-dim); max-width: 920px; margin-top: 8px;">We are the only company <strong style="color: var(--text);">structurally positioned to build a moat in this category.</strong> Incumbents can't follow without breaking their P&L. New entrants start years behind.</p>
+        </div>
+
+        <!-- Moats List -->
+        <div style="display: flex; flex-direction: column; margin-top: 16px;">
+
+          <!-- Brand -->
+          <div style="display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 32px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.06);">
+            <div style="font-size: 24px; font-weight: 700; line-height: 1; letter-spacing: -0.018em; color: var(--accent);">Brand.</div>
+            <div style="font-size: 18px; line-height: 1.45; color: var(--text-dim);">The category has no trusted name today. <strong style="color: var(--text);">Whoever earns it first owns the next ten years of word-of-mouth</strong>, and we are the only ones structurally aligned to earn it.</div>
+          </div>
+
+          <!-- Scalable Advisory -->
+          <div style="display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 32px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.06);">
+            <div style="font-size: 24px; font-weight: 700; line-height: 1; letter-spacing: -0.018em; color: var(--accent);">Scalable Advisory.</div>
+            <div style="font-size: 18px; line-height: 1.45; color: var(--text-dim);">Knowledge no human advisor could hold. Cost no human advisor could match. <strong style="color: var(--text);">Together they make a scalable buyer-side flat-fee model possible for the first time.</strong></div>
+          </div>
+
+          <!-- Compounding AI -->
+          <div style="display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 32px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <div style="font-size: 24px; font-weight: 700; line-height: 1; letter-spacing: -0.018em; color: var(--accent);">Compounding AI.</div>
+            <div style="font-size: 18px; line-height: 1.45; color: var(--text-dim);">Every buyer conversation will make Sachi smarter. <strong style="color: var(--text);">The no's, the why-nots, the trade-offs, data nobody else collects.</strong></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__left">Pre-Seed 2026</span>
+        <div class="footer__dots"></div>
+        <span class="footer__right">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 10: MARKET SIZE -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="10">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">10</div>
+
+      <div class="content content--wide" style="padding-top: 40px;">
+
+        <!-- Header -->
+        <div class="section-header">
+          <span class="eyebrow">MARKET</span>
+          <h1 class="section-title section-title--md">India's housing market is 60% primary.</h1>
+          <p class="body-md" style="max-width: 800px;">New homes, sold before they're built — vs. ~10% in the US. <strong style="color: var(--text);">Buyers commit life savings to a property that doesn't exist yet.</strong></p>
+        </div>
+
+        <!-- Main grid -->
+        <div class="grid-2-col--sidebar">
+
+          <!-- Beachhead card -->
+          <aside class="card--accent-light" style="border-radius: 14px;">
+            <div class="eyebrow eyebrow--sm" style="margin-bottom: 18px;">
+              BEACHHEAD
+            </div>
+
+            <div style="color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.3px; margin-bottom: 8px;">
+              DEMAND
+            </div>
+            <div style="color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.3; margin-bottom: 6px;">
+              India 1 in Bengaluru
+            </div>
+            <div class="body-xs" style="margin-bottom: 12px;">
+              ~2.5M affluent households<br>
+              Tech-fluent · &#8377;1Cr+ buying power
+            </div>
+            <div style="color: var(--accent); font-size: 13px; font-weight: 600; line-height: 1.45; margin-bottom: 22px;">
+              &rarr; ~62K primary units/yr<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;~71% are ₹1Cr+ — our wedge
+            </div>
+
+            <div style="color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.3px; margin-bottom: 8px;">
+              SUPPLY
+            </div>
+            <div class="body-xs" style="margin-bottom: 22px;">
+              Category-A builders<br>
+              Premium &amp; luxury inventory
+            </div>
+
+            <div style="border-top: 0.5px solid rgba(255,255,255,0.18); padding-top: 14px; font-family: var(--font-mono); color: rgba(255, 255, 255, 0.75); font-size: 11px; letter-spacing: 0.8px;">
+              Bengaluru &rarr; Top 7 &rarr; National
+            </div>
+          </aside>
+
+          <!-- Funnel -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+
+            <!-- TAM Tier -->
+            <div style="background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 24px 26px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <div style="flex: 1; min-width: 0;">
+                <div style="color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.2px; font-weight: 500;">
+                  TAM
+                </div>
+                <div style="color: var(--text); font-size: 15px; opacity: 0.9; margin-top: 6px; line-height: 1.4;">
+                  Residential, top 60 cities · primary + secondary
+                </div>
+              </div>
+              <div style="text-align: right; margin-left: 16px;">
+                <div class="stat-md">
+                  $150B <span style="color: var(--text-muted); font-size: 13px; font-weight: 400;">GMV</span>
+                </div>
+                <div style="color: rgba(255,255,255,0.72); font-size: 13px; margin-top: 4px;">
+                  ~900K transactions / yr
+                </div>
+              </div>
+            </div>
+
+            <!-- SAM Tier -->
+            <div style="background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.20); border-radius: 12px; padding: 24px 26px; display: flex; justify-content: space-between; align-items: center; width: 92%; margin-left: 4%;">
+              <div style="flex: 1; min-width: 0;">
+                <div style="color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.2px; font-weight: 500;">
+                  SAM
+                </div>
+                <div style="color: var(--text); font-size: 15px; opacity: 0.9; margin-top: 6px; line-height: 1.4;">
+                  Primary residential, top 60 cities
+                </div>
+              </div>
+              <div style="text-align: right; margin-left: 16px;">
+                <div class="stat-md">
+                  $85B <span style="color: var(--text-muted); font-size: 13px; font-weight: 400;">GMV</span>
+                </div>
+                <div style="color: rgba(255,255,255,0.72); font-size: 13px; margin-top: 4px;">
+                  ~550K transactions / yr
+                </div>
+              </div>
+            </div>
+
+            <!-- SOM Tier -->
+            <div style="background: rgba(254, 174, 14, 0.10); border: 0.5px solid var(--accent); border-radius: 12px; padding: 24px 26px; display: flex; justify-content: space-between; align-items: center; width: 84%; margin-left: 8%;">
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <span style="color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.2px; font-weight: 500;">SOM</span>
+                  <span style="background: rgba(254, 174, 14, 0.18); color: var(--accent); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.3px; white-space: nowrap;">
+                    +14% YoY · only growing tier
+                  </span>
+                </div>
+                <div style="color: var(--text); font-size: 15px; opacity: 0.9; margin-top: 6px; line-height: 1.4;">
+                  Premium primary, top 7 cities · &#8377;1Cr+ tickets
+                </div>
+              </div>
+              <div style="text-align: right; margin-left: 16px;">
+                <div class="stat-md">
+                  $40B <span style="color: var(--text-muted); font-size: 13px; font-weight: 400;">GMV</span>
+                </div>
+                <div style="color: var(--accent); font-size: 13px; margin-top: 4px; font-weight: 600;">
+                  ~175K transactions / yr
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Footnote -->
+        <div style="font-family: var(--font-mono); color: var(--text-muted); font-size: 11px; letter-spacing: 0.4px; text-align: center; margin-top: 32px; line-height: 1.6;">
+          Sachi monetization: &#8377;1L flat fee per transaction &mdash; covered on the business-model slide.<br>
+          Sources: Knight Frank H2 2025 · Anarock CY25 · Blume Indus Valley 2025
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <span class="footer__left">Pre-Seed 2026</span>
+        <div class="footer__dots"></div>
+        <span class="footer__right">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- ====================== -->
+    <!-- SLIDE 11: GO-TO-MARKET -->
+    <!-- ====================== -->
+    <div class="slide slide--content" data-slide="11">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">11</div>
+
+      <div class="content content--wide" style="padding: 50px 80px 40px; display: flex; flex-direction: column; gap: 28px;">
+
+        <!-- Header -->
+        <div class="section-header" style="gap: 8px;">
+          <span class="eyebrow">GO-TO-MARKET</span>
+          <h1 class="section-title" style="font-size: clamp(32px, 3.5vw, 44px);">
+            Build the audience first. <span style="font-style: italic;">Monetize the trust later.</span>
+          </h1>
+          <p class="body-md" style="max-width: 700px;">
+            Bengaluru first. Buyer-first content engine feeds a free advisory funnel that compounds QoQ.
+          </p>
+          <p style="font-size: 20px; font-weight: 700; color: var(--text); margin-top: 12px; letter-spacing: -0.01em;">
+            Sachi is the influencer and the advisor. Same face. Same brain.
+          </p>
+        </div>
+
+        <!-- Horizontal Funnel -->
+        <div class="funnel-row" style="margin: 10px 0;">
+
+          <!-- Stage 1: Reach -->
+          <div class="funnel-stage">
+            <div class="funnel-box" style="padding: 16px 28px; min-width: 140px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text);">Reach</div>
+              <div style="font-size: 10px; color: var(--text-dim); margin-top: 4px;">Search · Video · Social</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 8px;">1M</div>
+          </div>
+
+          <div class="funnel-arrow" style="margin: 0 8px;">→</div>
+
+          <!-- Stage 2: Engage -->
+          <div class="funnel-stage">
+            <div class="funnel-box" style="padding: 16px 24px; min-width: 130px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text);">Engage</div>
+              <div style="font-size: 10px; color: var(--text-dim); margin-top: 4px;">Chat · Call · Advisory</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 8px;">50K</div>
+          </div>
+
+          <div class="funnel-arrow" style="margin: 0 8px;">→</div>
+
+          <!-- Stage 3: Advise -->
+          <div class="funnel-stage">
+            <div class="funnel-box" style="padding: 16px 20px; min-width: 120px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text);">Advise</div>
+              <div style="font-size: 10px; color: var(--text-dim); margin-top: 4px;">Shortlist · Tours</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 8px;">8K</div>
+          </div>
+
+          <div class="funnel-arrow" style="margin: 0 8px;">→</div>
+
+          <!-- Stage 4: Site Visit -->
+          <div class="funnel-stage">
+            <div class="funnel-box" style="padding: 16px 18px; min-width: 110px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text);">Site Visit</div>
+              <div style="font-size: 10px; color: var(--text-dim); margin-top: 4px;">Advisor present</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 8px;">800</div>
+          </div>
+
+          <div class="funnel-arrow" style="margin: 0 8px;">→</div>
+
+          <!-- Stage 5: Booking -->
+          <div class="funnel-stage">
+            <div class="funnel-box funnel-box--filled" style="padding: 16px 20px; min-width: 100px;">
+              <div style="font-size: 15px; font-weight: 700; color: #1a1a2e;">Booking</div>
+              <div style="font-size: 10px; color: rgba(26,26,46,0.7); margin-top: 4px;">Conversion</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 8px;">200</div>
+          </div>
+
+        </div>
+
+        <p style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-align: center; margin-top: -12px;">
+          Y1 Bengaluru · illustrative · ~25% of wedge SKU
+        </p>
+
+        <!-- WHY THIS WINS: 3 columns -->
+        <div style="margin-top: 16px;">
+          <h3 style="font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 20px;">WHY THIS WINS</h3>
+
+          <div class="grid-3-col" style="gap: 24px;">
+
+            <!-- Card 1 -->
+            <div class="card" style="padding: 20px 22px;">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <span class="card-label card-label--accent" style="font-size: 14px; margin-bottom: 0;">01</span>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--text);">Compounding distribution</h4>
+              </div>
+              <p class="body-sm">Every piece of content is a permanent asset. CAC bends down, not up.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" style="padding: 20px 22px;">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <span class="card-label card-label--accent" style="font-size: 14px; margin-bottom: 0;">02</span>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--text);">Own the question & answer</h4>
+              </div>
+              <p class="body-sm">Wherever buyers ask, Sachi is the answer — not an ad.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" style="padding: 20px 22px;">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <span class="card-label card-label--accent" style="font-size: 14px; margin-bottom: 0;">03</span>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--text);">Trust before contact</h4>
+              </div>
+              <p class="body-sm">Buyers arrive pre-trusting. Others spam to reach them.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom tagline -->
+        <div style="text-align: center; margin-top: 45px;">
+          <p class="tagline">Finshots clarity. MKBHD depth.</p>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- ====================== -->
+    <!-- SLIDE 12: BUSINESS MODEL -->
+    <!-- ====================== -->
+    <div class="slide slide--content" data-slide="12">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">12</div>
+
+      <div class="content content--wide" style="padding-top: 40px;">
+
+        <!-- Header -->
+        <div class="section-header" style="margin-bottom: 36px;">
+          <span class="eyebrow">BUSINESS MODEL</span>
+          <h1 class="section-title">Flat fee. Buyer rebate.</h1>
+          <p class="body-md" style="white-space: nowrap;">Builders pay standard commission. Sachi keeps ₹1L flat. <strong style="color: var(--text);">The rest goes back to the buyer.</strong></p>
+        </div>
+
+        <!-- 3-card flow with arrows -->
+        <div class="flow-row" style="margin-bottom: 42px;">
+
+          <!-- Card 1: Builder Pays -->
+          <div class="card" style="padding: 20px 24px; min-width: 220px; text-align: center;">
+            <div class="card-label">BUILDER PAYS</div>
+            <div class="stat-lg" style="color: var(--text); margin-bottom: 6px;">~2%</div>
+            <div class="body-xs">Standard channel<br>commission</div>
+          </div>
+
+          <!-- Arrow -->
+          <div class="flow-arrow">&rarr;</div>
+
+          <!-- Card 2: Sachi Keeps (Highlighted) -->
+          <div class="card card--accent" style="padding: 20px 24px; min-width: 220px; text-align: center;">
+            <div class="card-label card-label--accent">SACHI KEEPS</div>
+            <div class="stat-lg" style="margin-bottom: 6px;">₹1L flat</div>
+            <div class="body-xs" style="color: var(--text); font-weight: 500;">Advisory fee<br>per transaction</div>
+          </div>
+
+          <!-- Arrow -->
+          <div class="flow-arrow">&rarr;</div>
+
+          <!-- Card 3: Buyer Gets -->
+          <div class="card" style="padding: 20px 24px; min-width: 220px; text-align: center;">
+            <div class="card-label">BUYER GETS</div>
+            <div class="stat-lg" style="color: var(--text); margin-bottom: 6px;">The rest</div>
+            <div class="body-xs">Rebate on<br>closing</div>
+          </div>
+
+        </div>
+
+        <!-- Two-column grid: Example + Revenue Stack -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; max-width: 800px; margin-left: auto; margin-right: auto;">
+
+          <!-- Left: Example -->
+          <div class="card">
+            <div class="card-label card-label--accent">EXAMPLE — ₹1.5CR HOME</div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08);">
+                <span style="font-size: 13px; color: var(--text-dim);">Home price</span>
+                <span style="font-size: 15px; font-weight: 600; color: var(--text); font-family: var(--font-mono);">₹1.5Cr</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08);">
+                <span style="font-size: 13px; color: var(--text-dim);">Channel commission (~2%)</span>
+                <span style="font-size: 15px; font-weight: 600; color: var(--text); font-family: var(--font-mono);">₹3L</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08);">
+                <span style="font-size: 13px; color: var(--accent); font-weight: 500;">Sachi keeps (flat fee)</span>
+                <span style="font-size: 15px; font-weight: 700; color: var(--accent); font-family: var(--font-mono);">₹1L</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px;">
+                <span style="font-size: 14px; color: var(--text); font-weight: 600;">Buyer rebate</span>
+                <span style="font-size: 18px; font-weight: 700; color: var(--text); font-family: var(--font-mono);">₹2L</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Revenue Stack -->
+          <div class="card">
+            <div class="card-label card-label--accent">REVENUE STACK</div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Core advisory</div>
+                <div style="font-size: 13px; color: var(--text-dim);">₹1L per transaction</div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Home loan referral</div>
+                <div style="font-size: 13px; color: var(--text-dim);">0.25–0.5% of loan</div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Legal & DD Pack</div>
+                <div style="font-size: 13px; color: var(--text-dim);">Priced separately</div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Interiors referral</div>
+                <div style="font-size: 13px; color: var(--text-dim);">3–5% of project</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom tagline with stats -->
+        <div style="text-align: center; padding-top: 8px; position: relative; top: 20px;">
+          <p style="font-size: 17px; font-weight: 600; color: var(--accent); margin-bottom: 12px; letter-spacing: -0.01em;">No commission bias. Aligned by structure.</p>
+          <p style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); line-height: 1.6; letter-spacing: 0.3px;">
+            ~175K txns/yr in top-7 ₹1Cr+ × ₹1L = ~₹1,750Cr advisory pool · ~₹175Cr ARR at 10% share
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <span class="footer__left">Pre-Seed 2026</span>
+        <div class="footer__dots"></div>
+        <span class="footer__right">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 13: TRACTION   -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="13">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">13</div>
+
+      <div class="content content--wide" style="padding: 50px 72px 40px;">
+
+        <!-- Header -->
+        <div class="section-header section-header--left" style="margin-bottom: 28px; gap: 8px;">
+          <span class="eyebrow">TRACTION · ALPHA · 22 DAYS LIVE</span>
+          <h1 class="section-title" style="font-size: clamp(36px, 4vw, 44px); letter-spacing: -0.02em;">
+            Supply locked. Buyers <span style="font-style: italic;">engaged</span>. Revenue started.
+          </h1>
+          <p class="body-md" style="max-width: 720px;">
+            Three weeks of paid alpha across WhatsApp and Web. Inventory is compounding, conversation depth is real, and the first closes are in.
+          </p>
+        </div>
+
+        <!-- 3 Column Stats -->
+        <div class="grid-3-col" style="margin-bottom: 24px;">
+
+          <!-- Column 1: Supply -->
+          <div class="stat-column">
+            <div class="card-label card-label--accent">SUPPLY</div>
+
+            <div class="stat-item">
+              <div class="stat-item__num"><span class="accent">300+</span></div>
+              <div class="stat-item__label">Projects live and served — RERA, BBMP, builder data indexed in production.</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-item__num"><span class="accent">17</span> <span class="small">builders</span></div>
+              <div class="stat-item__label">Channel partnerships signed. Adding 1–2 per week.</div>
+            </div>
+
+            <div class="stat-column__takeaway">
+              Inventory locked. Distribution compounding.
+            </div>
+          </div>
+
+          <!-- Column 2: Product Depth -->
+          <div style="background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; min-height: 240px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 16px; text-transform: uppercase;">PRODUCT DEPTH</div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1;">35%</div>
+              <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px; line-height: 1.45;">Of paid WhatsApp sessions go past 7 messages — buyers are talking, not bouncing.</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1;">25 <span style="font-size: 16px; font-weight: 500; color: var(--text-dim);">msgs / session</span></div>
+              <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px; line-height: 1.45;">Peak engaged-session depth. Advisory conversations, not chatbot pings.</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1;">46%</div>
+              <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px; line-height: 1.45;">Of Web sessions invoke a deep-dive analysis tool.</div>
+            </div>
+
+            <div style="margin-top: auto; padding-top: 14px; border-top: 0.5px solid rgba(255,255,255,0.12); font-size: 12px; color: var(--text); font-style: italic;">
+              When buyers engage, they go deep.
+            </div>
+          </div>
+
+          <!-- Column 3: Revenue -->
+          <div style="background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; min-height: 240px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 16px; text-transform: uppercase;">REVENUE</div>
+
+            <div style="margin-bottom: 18px;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1;">4 <span style="font-size: 16px; font-weight: 500; color: var(--text-dim);">sales closed</span></div>
+              <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px; line-height: 1.45;">Revenue realization in progress.</div>
+            </div>
+
+            <div style="margin-bottom: 18px;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1;">4 <span style="font-size: 16px; font-weight: 500; color: var(--text-dim);">EOIs in pipeline</span></div>
+              <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px; line-height: 1.45;">Active expressions of interest converting next.</div>
+            </div>
+
+            <div style="margin-top: auto; padding-top: 14px; border-top: 0.5px solid rgba(255,255,255,0.12); font-size: 12px; color: var(--text); font-style: italic;">
+              Closed via concierge handoff. Advisor-attributed sales is the next milestone.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Case Study -->
+        <div style="background: rgba(254, 174, 14, 0.08); border: 1px solid rgba(254, 174, 14, 0.28); border-radius: 14px; padding: 20px 26px; display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; position: relative; top: 20px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 10px; text-transform: uppercase;">BUYER QUOTE · ADUGODI</div>
+            <div style="font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.35; font-style: italic;">"I am confused. Because I have a daughter for marriage and a son who is studying."</div>
+          </div>
+          <div style="font-size: 14px; line-height: 1.55; color: var(--text-dim);">
+            53-yr-old salaried buyer trusted Sachi with his family's financial future across multiple sessions. Sachi advised on whether to proceed, negotiated <strong style="color: var(--text); font-weight: 500;">₹1.35 Cr → ₹1.2 Cr</strong>, structured payment across PF + loan + savings.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 14: THE ASK    -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="14">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">15</div>
+
+      <div class="content content--wide" style="padding: 50px 80px 40px; display: flex; flex-direction: column; gap: 32px;">
+
+        <!-- Header -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center;">
+          <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px;">THE ASK</span>
+          <h1 style="font-size: clamp(36px, 4vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.028em; color: var(--accent); margin-bottom: 8px;">Raising $1M Pre-Seed.</h1>
+          <p style="font-size: 18px; line-height: 1.4; color: var(--text-dim); letter-spacing: -0.005em;">18 months · Bengaluru beachhead · ₹1L unit economics, proven.</p>
+        </div>
+
+        <!-- Two-column layout -->
+        <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; margin-top: 12px;">
+
+          <!-- LEFT: Use of Funds -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase;">Use of Funds</div>
+            <div style="font-size: 14px; color: var(--text-dim); margin-bottom: 4px;">
+              <span style="font-weight: 700; color: var(--text);">$1.0M</span> over 18 months · ~$55K/mo blended burn
+            </div>
+
+            <!-- Stacked horizontal bar -->
+            <div style="display: flex; height: 38px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.25); margin-bottom: 8px;">
+              <div style="flex: 35; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--bg);">35%</div>
+              <div style="flex: 25; background: #ffb547; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--bg); opacity: 0.85;">25%</div>
+              <div style="flex: 12; background: #6b9bff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text);">12%</div>
+              <div style="flex: 10; background: #3b6bff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text);">10%</div>
+              <div style="flex: 8; background: #2a4ad9; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text);">8%</div>
+              <div style="flex: 10; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text);">10%</div>
+            </div>
+
+            <!-- Legend -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px;">
+              <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.35;">
+                <div style="width: 11px; height: 11px; border-radius: 3px; background: var(--accent); margin-top: 4px; flex-shrink: 0;"></div>
+                <div>
+                  <span style="font-weight: 700; color: var(--text);">AI Advisor Build</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$350K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">Eng team, LLM/voice infra, RERA data</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.35;">
+                <div style="width: 11px; height: 11px; border-radius: 3px; background: #ffb547; opacity: 0.85; margin-top: 4px; flex-shrink: 0;"></div>
+                <div>
+                  <span style="font-weight: 700; color: var(--text);">Content Engine</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$250K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">Editorial pod of 4, production, creators</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.35;">
+                <div style="width: 11px; height: 11px; border-radius: 3px; background: #6b9bff; margin-top: 4px; flex-shrink: 0;"></div>
+                <div>
+                  <span style="font-weight: 700; color: var(--text);">Human Advisors</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$120K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">3 ex-RM hires + advisory ops</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.35;">
+                <div style="width: 11px; height: 11px; border-radius: 3px; background: #3b6bff; margin-top: 4px; flex-shrink: 0;"></div>
+                <div>
+                  <span style="font-weight: 700; color: var(--text);">Buyer Acquisition</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$100K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">Paid amplification, on-ground events</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.35;">
+                <div style="width: 11px; height: 11px; border-radius: 3px; background: #2a4ad9; margin-top: 4px; flex-shrink: 0;"></div>
+                <div>
+                  <span style="font-weight: 700; color: var(--text);">Ops & Compliance</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$80K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">RERA, escrow/rebate flow, legal</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.35;">
+                <div style="width: 11px; height: 11px; border-radius: 3px; background: rgba(255,255,255,0.32); margin-top: 4px; flex-shrink: 0;"></div>
+                <div>
+                  <span style="font-weight: 700; color: var(--text);">Reserve</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$100K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">2-month extension cushion</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Milestones -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase;">18-Month Milestones</div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; flex: 1;">
+              <!-- M01 -->
+              <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; backdrop-filter: blur(4px);">
+                <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 6px;">M01</div>
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 6px; color: var(--text);">
+                  <span style="color: var(--accent);">100</span> Bengaluru<br>transactions
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4; font-weight: 500;">₹1Cr advisory revenue</div>
+              </div>
+
+              <!-- M02 -->
+              <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; backdrop-filter: blur(4px);">
+                <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 6px;">M02</div>
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 6px; color: var(--text);">
+                  <span style="color: var(--accent);">1M</span> content<br>reach
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4; font-weight: 500;">Long-tail organic > paid by month 12</div>
+              </div>
+
+              <!-- M03 -->
+              <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; backdrop-filter: blur(4px);">
+                <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 6px;">M03</div>
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 6px; color: var(--text);">
+                  <span style="color: var(--accent);">All</span> Bengaluru<br>builders signed
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4; font-weight: 500;">Clean 2% commission flow live</div>
+              </div>
+
+              <!-- M04 -->
+              <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; backdrop-filter: blur(4px);">
+                <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 6px;">M04</div>
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 6px; color: var(--text);">
+                  <span style="color: var(--accent);">12</span>-person<br>founding team
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4; font-weight: 500;">3 founders + 4 eng + 4 content + 3 advisors + 2 ops</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer with Seed Trigger -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+          <div style="display: inline-flex; align-items: center; gap: 10px; background: rgba(245,165,36,0.14); border: 1px solid rgba(245,165,36,0.4); border-radius: 999px; padding: 9px 16px; font-size: 12px; font-weight: 600; color: var(--text-dim);">
+            <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase;">Seed Trigger · M15</span>
+            <span style="color: rgba(245,165,36,0.5); margin: 0 4px;">|</span>
+            <span>75+ transactions · 800K reach · 4+ builders → $4–6M Seed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__left">Pre-Seed 2026</span>
+        <div class="footer__dots"></div>
+        <span class="footer__right">sachi.homes</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Navigation dots -->
+  <div class="nav-dots">
+    <div class="nav-dot active" data-goto="1"></div>
+    <div class="nav-dot" data-goto="2"></div>
+    <div class="nav-dot" data-goto="3"></div>
+    <div class="nav-dot" data-goto="4"></div>
+    <div class="nav-dot" data-goto="5"></div>
+    <div class="nav-dot" data-goto="6"></div>
+    <div class="nav-dot" data-goto="7"></div>
+    <div class="nav-dot" data-goto="8"></div>
+    <div class="nav-dot" data-goto="9"></div>
+    <div class="nav-dot" data-goto="10"></div>
+    <div class="nav-dot" data-goto="11"></div>
+    <div class="nav-dot" data-goto="12"></div>
+    <div class="nav-dot" data-goto="13"></div>
+    <div class="nav-dot" data-goto="14"></div>
+  </div>
+
+  <!-- Navigation arrows -->
+  <div class="nav-arrow nav-arrow--prev disabled">&larr;</div>
+  <div class="nav-arrow nav-arrow--next">&rarr;</div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    const prevBtn = document.querySelector('.nav-arrow--prev');
+    const nextBtn = document.querySelector('.nav-arrow--next');
+    let currentSlide = 1;
+    const totalSlides = slides.length;
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+
+      // Update slides
+      slides.forEach(slide => slide.classList.remove('active'));
+      document.querySelector(`[data-slide="${n}"]`).classList.add('active');
+
+      // Update dots
+      dots.forEach(dot => dot.classList.remove('active'));
+      document.querySelector(`[data-goto="${n}"]`).classList.add('active');
+
+      // Update arrows
+      prevBtn.classList.toggle('disabled', n === 1);
+      nextBtn.classList.toggle('disabled', n === totalSlides);
+
+      currentSlide = n;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      }
+    });
+
+    // Click navigation
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(parseInt(dot.dataset.goto));
+      });
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        goToSlide(currentSlide + 1);
+      } else if (touchEndX - touchStartX > 50) {
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    // Variant toggles (scoped per slide)
+    document.querySelectorAll('.variant-toggle').forEach(toggle => {
+      const slide = toggle.closest('.slide');
+      const btns = toggle.querySelectorAll('.variant-toggle__btn');
+      const contents = slide.querySelectorAll('.variant-content');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const variant = btn.dataset.variant;
+
+          // Update buttons within this toggle
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          // Update content within this slide
+          contents.forEach(content => {
+            content.classList.toggle('active', content.dataset.variantContent === variant);
+          });
+        });
+      });
+    });
+
+    // Data Graph Overlay (Slide 08 Variant C)
+    const overlay = document.getElementById('data-graph-overlay');
+    const overlayTriggerPill = document.getElementById('overlay-trigger-pill');
+    const overlayTriggerLink = document.getElementById('overlay-trigger-link');
+    const overlayClose = document.getElementById('overlay-close');
+
+    function openOverlay() {
+      if (overlay) {
+        overlay.style.display = 'flex';
+      }
+    }
+
+    function closeOverlay() {
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+    }
+
+    if (overlayTriggerPill) {
+      overlayTriggerPill.addEventListener('click', openOverlay);
+    }
+    if (overlayTriggerLink) {
+      overlayTriggerLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openOverlay();
+      });
+    }
+    if (overlayClose) {
+      overlayClose.addEventListener('click', closeOverlay);
+    }
+    // Close on Esc key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay && overlay.style.display === 'flex') {
+        closeOverlay();
+      }
+    });
+    // Close on click outside
+    if (overlay) {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          closeOverlay();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

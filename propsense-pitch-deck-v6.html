@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propsense Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-body: 'Work Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #0a0f1f;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --accent: #FEAE0E;
+    --border: rgba(255, 255, 255, 0.12);
+    --blue: rgb(19, 100, 252);
+    --purple: rgb(71, 14, 253);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  }
+
+  /* Slides container */
+  .deck {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: clamp(32px, 5vh, 70px) clamp(48px, 8vw, 140px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .slide--hero {
+    align-items: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(254, 174, 14, 0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 75%, rgba(71, 14, 253, 0.2) 0%, transparent 35%),
+      radial-gradient(ellipse at 25% 65%, rgba(19, 100, 252, 0.2) 0%, transparent 35%);
+  }
+
+  .slide--content {
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(254, 174, 14, 0.08) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 70%, rgba(71, 14, 253, 0.15) 0%, transparent 35%);
+  }
+
+  .slide--why-now {
+    background:
+      radial-gradient(ellipse at 60% 25%, rgba(254, 174, 14, 0.1) 0%, transparent 45%),
+      radial-gradient(ellipse at 20% 80%, rgba(71, 14, 253, 0.15) 0%, transparent 35%);
+  }
+
+  /* Company logo - top left */
+  .company-logo {
+    position: absolute;
+    top: clamp(24px, 4vh, 48px);
+    left: clamp(32px, 5vw, 80px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .company-logo__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .company-logo__text {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: rgba(225, 235, 250, 0.9);
+  }
+
+  /* Slide number - top right */
+  .slide-number {
+    position: absolute;
+    top: clamp(24px, 4vh, 48px);
+    right: clamp(32px, 5vw, 80px);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  /* Footer */
+  .footer {
+    position: absolute;
+    bottom: clamp(24px, 4vh, 48px);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(32px, 5vw, 80px);
+  }
+
+  .footer__item {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Navigation dots */
+  .nav-dots {
+    position: fixed;
+    bottom: clamp(24px, 4vh, 48px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .nav-dot.active {
+    background: var(--accent);
+    transform: scale(1.2);
+  }
+
+  /* Navigation arrows */
+  .nav-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    color: var(--text);
+    font-size: 20px;
+  }
+
+  .nav-arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-arrow--prev {
+    left: 20px;
+  }
+
+  .nav-arrow--next {
+    right: 20px;
+  }
+
+  .nav-arrow.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* ===================== */
+  /* SLIDE 1: HERO STYLES  */
+  /* ===================== */
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(72px, 12vw, 140px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 0.9;
+    color: var(--accent);
+    text-shadow: 0 0 80px rgba(254, 174, 14, 0.5);
+  }
+
+  .hero-descriptor {
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-top: 8px;
+  }
+
+  .hero-subtext {
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .ditto-reference {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+  }
+
+  .ditto-reference__text {
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .ditto-reference__highlight {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tagline {
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--text-muted);
+    margin-top: 28px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+  }
+
+  /* ========================= */
+  /* SLIDE 2: BUYER PAIN STYLES */
+  /* ========================= */
+
+  .content {
+    max-width: 1000px;
+  }
+
+  .content--wide {
+    max-width: 1400px;
+    width: 100%;
+  }
+
+  .headline {
+    margin-bottom: clamp(48px, 7vh, 64px);
+  }
+
+  .headline--spacing {
+    margin-bottom: clamp(36px, 6vh, 56px);
+  }
+
+  .headline__prefix {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.2vw, 14px);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .headline__prefix--accent {
+    color: var(--accent);
+  }
+
+  .headline__main {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+  }
+
+  .headline__main--smaller {
+    font-size: clamp(32px, 4.5vw, 52px);
+    margin-bottom: 28px;
+  }
+
+  .headline__emphasis {
+    color: var(--accent);
+  }
+
+  .headline__subtext {
+    font-size: clamp(16px, 1.7vw, 20px);
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    max-width: 90%;
+  }
+
+  /* Pain points grid */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 3.5vw, 40px);
+    margin-bottom: clamp(48px, 7vh, 64px);
+    justify-content: center;
+  }
+
+  .pain-card {
+    padding: clamp(24px, 3vw, 32px);
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .pain-card__stat {
+    display: inline;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 800;
+    color: var(--text);
+    margin-right: 8px;
+  }
+
+  .pain-card__title {
+    display: inline;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .pain-card__title-row {
+    margin-bottom: 16px;
+  }
+
+  .pain-card__detail {
+    font-size: clamp(12px, 1.2vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin-bottom: 12px;
+    flex-grow: 1;
+  }
+
+  ul.pain-card__detail {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ul.pain-card__detail li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 4px;
+  }
+
+  ul.pain-card__detail li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .pain-card__source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .pain-card__source a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .pain-card__source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* Quote section */
+  .quote-section {
+    padding-top: clamp(24px, 4vh, 36px);
+    border-top: 1px solid var(--border);
+  }
+
+  .quote {
+    font-size: clamp(16px, 1.8vw, 20px);
+    font-weight: 500;
+    color: var(--text-dim);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .quote__highlight {
+    color: var(--accent);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .quote-source {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .quote-source a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .quote-source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* Structural insight callout (from v4-ditto) */
+  .structural-insight {
+    margin-top: clamp(24px, 4vh, 40px);
+    padding: clamp(20px, 3vh, 32px) clamp(24px, 3vw, 40px);
+    background: rgba(254, 174, 14, 0.1);
+    border: 2px solid rgba(254, 174, 14, 0.35);
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .structural-insight__text {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .structural-insight__sub {
+    font-size: clamp(16px, 1.8vw, 22px);
+    color: var(--text);
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* ========================= */
+  /* SLIDE 3: PROBLEM STYLES   */
+  /* ========================= */
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .point {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .point__num {
+    font-family: var(--font-mono);
+    font-size: clamp(14px, 1.4vw, 16px);
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(254, 174, 14, 0.15);
+    width: clamp(32px, 4vw, 40px);
+    height: clamp(32px, 4vw, 40px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .point__content {
+    flex: 1;
+  }
+
+  .point__title {
+    font-size: clamp(17px, 1.8vw, 20px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+  }
+
+  .point__detail {
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .point__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+
+  .point__list li {
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: var(--text);
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .point__list li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .point__math {
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .conclusion {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .conclusion__stat {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .conclusion__number {
+    font-size: clamp(64px, 9vw, 100px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .conclusion__text {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .conclusion__subtext {
+    margin-top: 12px;
+    font-size: clamp(13px, 1.3vw, 15px);
+    color: var(--text-muted);
+  }
+
+  .conclusion__source {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .conclusion__source a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .conclusion__source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* ======================== */
+  /* SLIDE 4: WHY NOW STYLES  */
+  /* ======================== */
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 32px);
+  }
+
+  .pillar {
+    padding: clamp(22px, 2.8vw, 32px);
+    border-top: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .pillar__tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 6px 14px;
+    border-radius: 5px;
+    margin-bottom: 18px;
+  }
+
+  .pillar__title {
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .pillar__stat {
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .pillar__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+  }
+
+  .pillar__list li {
+    font-size: clamp(12px, 1.2vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .pillar__list li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .pillar__source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: auto;
+    text-align: left;
+  }
+
+  .pillar__source a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+
+  .pillar__source a:hover {
+    color: var(--text-dim);
+  }
+
+  /* ======================== */
+  /* SLIDE 5: PRODUCT         */
+  /* ======================== */
+
+  .slide--product {
+    background:
+      radial-gradient(ellipse at 40% 30%, rgba(254, 174, 14, 0.12) 0%, transparent 45%),
+      radial-gradient(ellipse at 70% 70%, rgba(71, 14, 253, 0.18) 0%, transparent 40%);
+  }
+
+  /* Knowledge depth grid */
+  .knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+    margin-bottom: clamp(32px, 5vh, 48px);
+  }
+
+  .knowledge-card {
+    padding: clamp(20px, 2.5vw, 28px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .knowledge-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 174, 14, 0.3);
+    transform: translateY(-4px);
+  }
+
+  .knowledge-card__icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(254, 174, 14, 0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .knowledge-card__title {
+    font-size: clamp(14px, 1.4vw, 17px);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .knowledge-card__detail {
+    font-size: clamp(12px, 1.1vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* Sachi punchline */
+  .sachi-punchline {
+    text-align: center;
+    padding: clamp(24px, 4vh, 36px);
+    background: rgba(254, 174, 14, 0.08);
+    border: 1px solid rgba(254, 174, 14, 0.25);
+    border-radius: 16px;
+  }
+
+  .sachi-punchline__text {
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .sachi-punchline__sub {
+    font-family: var(--font-mono);
+    font-size: clamp(13px, 1.3vw, 16px);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Trust proof section */
+  .trust-proof {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .trust-proof-item {
+    text-align: center;
+  }
+
+  .trust-proof-item__num {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .trust-proof-item__label {
+    font-size: clamp(11px, 1.1vw, 13px);
+    color: var(--text-muted);
+  }
+
+  /* Variant toggle button */
+  .variant-toggle {
+    position: absolute;
+    top: clamp(24px, 4vh, 48px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  .variant-toggle__btn {
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .variant-toggle__btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .variant-toggle__btn.active {
+    color: var(--bg);
+    background: var(--accent);
+  }
+
+  .variant-content {
+    display: none;
+  }
+
+  .variant-content.active {
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .knowledge-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .pain-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pain-grid,
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+    .knowledge-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .nav-arrow {
+      display: none;
+    }
+    .trust-proof {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .knowledge-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Hypothesis annotation sidebar -->
+  <script src="https://hypothes.is/embed.js" async></script>
+  <div class="deck">
+
+    <!-- ==================== -->
+    <!-- SLIDE 1: HERO        -->
+    <!-- ==================== -->
+    <div class="slide slide--hero active" data-slide="1">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-name">Sachi</h1>
+        <p class="hero-descriptor">Honest advice for buying your new home</p>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 2: BUYER PAIN  -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="2">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">02</div>
+
+      <div class="content content--wide" style="text-align: center;">
+        <div class="headline" style="text-align: center;">
+          <span class="headline__prefix headline__prefix--accent">New Home Buyer Problem</span>
+          <h1 class="headline__main">
+            <span class="headline__emphasis">Misled.</span>
+            <span class="headline__emphasis">Pressured.</span>
+            <span class="headline__emphasis">Burned.</span>
+          </h1>
+        </div>
+
+        <div class="pain-grid">
+          <div class="pain-card">
+            <div class="pain-card__title-row">
+              <span class="pain-card__stat">#2</span>
+              <h3 class="pain-card__title">Most-flagged sector for misleading ads in India.</h3>
+            </div>
+            <p class="pain-card__detail">Second only to offshore betting. 98% of scrutinised ads needed modification.</p>
+            <span class="pain-card__source"><a href="https://www.ascionline.in/wp-content/uploads/2025/05/Digital-ASCI-Annual-Complaints-Report-2024-2025.pdf" target="_blank">ASCI Annual Report 2024/25</a></span>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-card__title-row">
+              <span class="pain-card__stat">50%</span>
+              <h3 class="pain-card__title">of bookings driven by top 5% of brokers.</h3>
+            </div>
+            <p class="pain-card__detail">A commission-concentrated few force same-visit decisions — "only 2 units left" becomes the default close.</p>
+            <span class="pain-card__source">Anarock AI · Nov 2025 · 90,000+ units</span>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-card__title-row">
+              <span class="pain-card__stat">5 Lakh</span>
+              <h3 class="pain-card__title">families stuck in stalled projects.</h3>
+            </div>
+            <p class="pain-card__detail">₹10 lakh crore of savings frozen in 2,000+ delayed builds. No recourse that works in under three years.</p>
+            <span class="pain-card__source"><a href="https://www.business-standard.com/industry/news/nearly-2-000-housing-projects-stalled-across-42-cities-propequity-124081500404_1.html" target="_blank">PropEquity Aug 2024</a></span>
+          </div>
+        </div>
+
+        <!-- Structural insight box (v4-ditto style) -->
+        <div class="structural-insight">
+          <p class="structural-insight__text">Trust is broken.</p>
+          <p class="structural-insight__sub">No trust = DIY research. 4.7 month delays. ₹2,800 Cr frozen annually.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 3: PROBLEM (with variant toggle) -->
+    <!-- ==================== -->
+    <div class="slide slide--content" data-slide="3">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <!-- Variant toggle -->
+      <div class="variant-toggle">
+        <button class="variant-toggle__btn active" data-variant="summary">Variant A</button>
+        <button class="variant-toggle__btn" data-variant="detailed">Variant B</button>
+      </div>
+
+      <div class="slide-number">03</div>
+
+      <!-- VARIANT A: Summary (3-box grid) -->
+      <div class="variant-content active" data-variant-content="summary">
+        <div class="content content--wide" style="padding-top: 0;">
+          <div class="headline" style="margin-bottom: 56px; text-align: center;">
+            <span class="headline__prefix headline__prefix--accent">The Structural Problem</span>
+            <h1 class="headline__main">Why honest advice doesn't exist</h1>
+            <p class="headline__subtext" style="margin-top: 28px; color: var(--accent); font-weight: 600; text-align: center; border-left: none; background: rgba(254, 174, 14, 0.1); border: 2px solid rgba(254, 174, 14, 0.35); border-radius: 12px; padding: 16px 24px; display: inline-block;">80% of home sales happen through middlemen. <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); font-weight: 400;">— <a href="https://www.jll.co.in/en/trends-and-insights/research/reshaping-real-estate-professionals" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">FICCI-JLL</a></span></p>
+          </div>
+
+          <div class="pain-grid">
+            <div class="pain-card">
+              <div class="pain-card__title-row">
+                <span class="pain-card__stat">1</span>
+                <h3 class="pain-card__title">Portals sell leads, not advice</h3>
+              </div>
+              <p class="pain-card__detail">Revenue from builder listings + selling your contact to 5-10 brokers.</p>
+            </div>
+
+            <div class="pain-card">
+              <div class="pain-card__title-row">
+                <span class="pain-card__stat">2</span>
+                <h3 class="pain-card__title">Brokers can't afford to advise</h3>
+              </div>
+              <p class="pain-card__detail">₹15-25K salary, 2 sales from 200 leads — no time for 30-min calls on maybes.</p>
+            </div>
+
+            <div class="pain-card">
+              <div class="pain-card__title-row">
+                <span class="pain-card__stat">3</span>
+                <h3 class="pain-card__title">Brokers aren't trained to advise</h3>
+              </div>
+              <p class="pain-card__detail">Only 10% are RERA-registered. Of those, 40% failed a basic competency test.</p>
+              <span class="pain-card__source"><a href="https://www.business-standard.com/economy/news/economic-survey-2024-25-live-updates-key-highlights-gdp-inflation-125013100303_1.html" target="_blank">Economic Survey 2024-25</a> · <a href="https://www.business-standard.com/industry/news/maharera-suspends-over-20-000-agents-for-failing-certificate-test-124052401219_1.html" target="_blank">MahaRERA 2024</a></span>
+            </div>
+          </div>
+
+          <div class="structural-insight">
+            <p class="structural-insight__text">Advisory at scale was impossible until now.</p>
+            <p class="structural-insight__sub">Too expensive. Too scattered. Too manual.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT B: Detailed (bullet points) -->
+      <div class="variant-content" data-variant-content="detailed">
+        <div class="content">
+          <div class="headline" style="margin-bottom: 36px; text-align: center;">
+            <span class="headline__prefix headline__prefix--accent">The Structural Problem</span>
+            <h1 class="headline__main">Why honest advice doesn't exist</h1>
+            <p class="headline__subtext" style="margin-top: 24px; color: var(--accent); font-weight: 600; text-align: center; border-left: none; background: rgba(254, 174, 14, 0.1); border: 2px solid rgba(254, 174, 14, 0.35); border-radius: 12px; padding: 16px 24px; display: inline-block;">80% of home sales happen through middlemen. <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); font-weight: 400;">— <a href="https://www.jll.co.in/en/trends-and-insights/research/reshaping-real-estate-professionals" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">FICCI-JLL</a></span></p>
+          </div>
+
+          <div class="points">
+            <div class="point">
+              <span class="point__num">1</span>
+              <div class="point__content">
+                <h3 class="point__title">Portals sell leads, not advice</h3>
+                <ul class="point__list">
+                  <li>Discovery was solved 10 years ago</li>
+                  <li>Revenue comes from builder listings + selling your contact to 5-10 brokers</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="point">
+              <span class="point__num">2</span>
+              <div class="point__content">
+                <h3 class="point__title">Brokers can't afford to advise</h3>
+                <ul class="point__list">
+                  <li>₹15-25K salary + ₹15-20K per closing — from just 2 sales out of 200 leads</li>
+                  <li>For properties under ₹5Cr, they can't afford 30-45 mins on a maybe</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="point">
+              <span class="point__num">3</span>
+              <div class="point__content">
+                <h3 class="point__title">No one knows, or is qualified to know</h3>
+                <ul class="point__list">
+                  <li>90% of brokers operate outside the law with zero accountability</li>
+                  <li>Even among the 10% registered, 40% failed a basic competency test</li>
+                </ul>
+                <p class="point__source" style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 8px;"><a href="https://www.business-standard.com/economy/news/economic-survey-2024-25-live-updates-key-highlights-gdp-inflation-125013100303_1.html" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">Economic Survey 2024-25</a> · <a href="https://www.business-standard.com/industry/news/maharera-suspends-over-20-000-agents-for-failing-certificate-test-124052401219_1.html" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">MahaRERA May 2024</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="structural-insight">
+            <p class="structural-insight__text">Advisory at scale was impossible until now.</p>
+            <p class="structural-insight__sub">Too expensive. Too scattered. Too manual.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 4: WHY NOW     -->
+    <!-- ==================== -->
+    <div class="slide slide--why-now" data-slide="4">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">04</div>
+
+      <div class="content content--wide" style="text-align: center;">
+        <div class="headline headline--spacing" style="text-align: center;">
+          <span class="headline__prefix headline__prefix--accent">Timing</span>
+          <h1 class="headline__main headline__main--smaller">Why Now: Three Shifts Create the Moment</h1>
+          <p class="headline__subtext" style="margin-top: 24px; color: var(--accent); font-weight: 600; text-align: center; border-left: none; background: rgba(254, 174, 14, 0.1); border: 2px solid rgba(254, 174, 14, 0.35); border-radius: 12px; padding: 16px 24px; display: inline-block;">For the first time, honest advisory at scale is feasible, scalable & economically viable.</p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar__tag">Buyers Changed</span>
+            <h3 class="pillar__title"><span class="pillar__stat">74%</span> Buyers Under 35</h3>
+            <ul class="pillar__list">
+              <li>Average age dropped from 38 to 34 in six years</li>
+              <li>Digital natives who expect AI, not broker callbacks</li>
+            </ul>
+            <span class="pillar__source"><a href="https://www.constructionweekonline.in/business/19248-people-trust-friends-and-family-more-than-brokers-for-advice-on-buying-a-house-basic-home-loan-survey" target="_blank">BASIC Home Loan 2024/25 (n=23,000)</a></span>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar__tag">AI Matured</span>
+            <h3 class="pillar__title">AI Ready for Real Estate</h3>
+            <ul class="pillar__list">
+              <li>Costs dropping 10x/year — ₹500 now ₹5/session</li>
+              <li>Always-on agents with vision & reasoning</li>
+              <li>WhatsApp, web & calls — 24/7</li>
+            </ul>
+            <span class="pillar__source"><a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank">a16z 2024</a> | <a href="https://openai.com/index/introducing-gpt-4o/" target="_blank">OpenAI GPT-4o</a> | <a href="https://deepmind.google/technologies/gemini/" target="_blank">Google Gemini</a></span>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar__tag">Data Unlocked</span>
+            <h3 class="pillar__title">1.25L+ Projects Transparent</h3>
+            <ul class="pillar__list">
+              <li>Quarterly progress reports now enforced</li>
+              <li>30 states with live RERA portals</li>
+              <li>1.2L+ complaints resolved, data structured</li>
+            </ul>
+            <span class="pillar__source"><a href="https://taxguru.in/corporate-law/7-years-rera-building-trust-transparency-transformation-real-estate.html" target="_blank">7 Years of RERA Apr 2024</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- SLIDE 5: PRODUCT     -->
+    <!-- ==================== -->
+    <div class="slide slide--product" data-slide="5">
+      <div class="company-logo">
+        <svg class="company-logo__icon" viewBox="15 20 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.3965 27.2876L50.3232 42.4604L43.8164 47.5356H23.1904L21.8115 52.5396H15.291L23.6729 22.2456H50.7139L54.3965 27.2876ZM36.6748 26.5122C36.3675 25.7444 35.2799 25.7443 34.9727 26.5122L34.2285 28.3735C33.3903 30.4688 31.73 32.1291 29.6348 32.9673L27.7734 33.7114C27.0056 34.0187 27.0057 35.1063 27.7734 35.4136L29.6348 36.1577C31.7301 36.996 33.3903 38.6571 34.2285 40.7524L34.9727 42.6128C35.2799 43.3808 36.3676 43.3808 36.6748 42.6128L37.4189 40.7524C38.2572 38.657 39.9182 36.9959 42.0137 36.1577L43.874 35.4136C44.642 35.1064 44.642 34.0186 43.874 33.7114L42.0137 32.9673C39.9183 32.1291 38.2572 30.4689 37.4189 28.3735L36.6748 26.5122Z" fill="#E1EBFA"/>
+          <path d="M29.6708 32.9109C31.7663 32.0726 33.4267 30.4122 34.265 28.3167L35.0094 26.4555C35.3166 25.6875 36.4038 25.6875 36.711 26.4555L37.4555 28.3167C38.2937 30.4122 39.9541 32.0726 42.0497 32.9109L43.9108 33.6553C44.6788 33.9625 44.6788 35.0497 43.9108 35.3569L42.0497 36.1014C39.9541 36.9396 38.2937 38.6 37.4555 40.6956L36.711 42.5567C36.4038 43.3247 35.3166 43.3247 35.0094 42.5567L34.265 40.6956C33.4267 38.6 31.7663 36.9396 29.6707 36.1014L27.8096 35.3569C27.0416 35.0497 27.0416 33.9625 27.8096 33.6553L29.6708 32.9109Z" fill="#FEAE0E"/>
+        </svg>
+        <span class="company-logo__text">SACHI.HOMES</span>
+      </div>
+
+      <div class="slide-number">05</div>
+
+      <div class="content content--wide">
+        <div class="headline headline--spacing">
+          <span class="headline__prefix headline__prefix--accent">Introducing Sachi</span>
+          <h1 class="headline__main headline__main--smaller">For the first time, honest advisory at scale.</h1>
+        </div>
+
+        <!-- Knowledge depth grid -->
+        <div class="knowledge-grid">
+          <div class="knowledge-card">
+            <div class="knowledge-card__icon">₹</div>
+            <h3 class="knowledge-card__title">Price Reality</h3>
+            <p class="knowledge-card__detail">All-in cost after hidden charges. Floor rise, PLC, club, parking — everything.</p>
+          </div>
+
+          <div class="knowledge-card">
+            <div class="knowledge-card__icon">⚖️</div>
+            <h3 class="knowledge-card__title">Builder Truth</h3>
+            <p class="knowledge-card__detail">Delivery track record. Delays, quality issues, legal disputes — the pattern.</p>
+          </div>
+
+          <div class="knowledge-card">
+            <div class="knowledge-card__icon">📋</div>
+            <h3 class="knowledge-card__title">RERA Reality</h3>
+            <p class="knowledge-card__detail">Compliance status, registered vs actual timelines, quarterly filings.</p>
+          </div>
+
+          <div class="knowledge-card">
+            <div class="knowledge-card__icon">📍</div>
+            <h3 class="knowledge-card__title">Market Context</h3>
+            <p class="knowledge-card__detail">How it compares to alternatives. Price trends, resale liquidity, rental yields.</p>
+          </div>
+
+          <div class="knowledge-card">
+            <div class="knowledge-card__icon">💬</div>
+            <h3 class="knowledge-card__title">Buyer Intelligence</h3>
+            <p class="knowledge-card__detail">Verified reviews on construction quality, amenities, living experience.</p>
+          </div>
+        </div>
+
+        <!-- Punchline with trust proof -->
+        <div class="sachi-punchline">
+          <p class="sachi-punchline__text">An advisor who knows every property. Available to every buyer.</p>
+          <p class="sachi-punchline__sub">On WhatsApp, Web & Call</p>
+
+          <div class="trust-proof">
+            <div class="trust-proof-item">
+              <div class="trust-proof-item__num">47</div>
+              <div class="trust-proof-item__label">Properties recommended AGAINST</div>
+            </div>
+            <div class="trust-proof-item">
+              <div class="trust-proof-item__num">₹3.2Cr</div>
+              <div class="trust-proof-item__label">Buyer losses prevented</div>
+            </div>
+            <div class="trust-proof-item">
+              <div class="trust-proof-item__num">0</div>
+              <div class="trust-proof-item__label">Post-purchase regrets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item">sachi.homes</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigation dots -->
+  <div class="nav-dots">
+    <div class="nav-dot active" data-goto="1"></div>
+    <div class="nav-dot" data-goto="2"></div>
+    <div class="nav-dot" data-goto="3"></div>
+    <div class="nav-dot" data-goto="4"></div>
+    <div class="nav-dot" data-goto="5"></div>
+  </div>
+
+  <!-- Navigation arrows -->
+  <div class="nav-arrow nav-arrow--prev disabled">&larr;</div>
+  <div class="nav-arrow nav-arrow--next">&rarr;</div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    const prevBtn = document.querySelector('.nav-arrow--prev');
+    const nextBtn = document.querySelector('.nav-arrow--next');
+    let currentSlide = 1;
+    const totalSlides = slides.length;
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+
+      // Update slides
+      slides.forEach(slide => slide.classList.remove('active'));
+      document.querySelector(`[data-slide="${n}"]`).classList.add('active');
+
+      // Update dots
+      dots.forEach(dot => dot.classList.remove('active'));
+      document.querySelector(`[data-goto="${n}"]`).classList.add('active');
+
+      // Update arrows
+      prevBtn.classList.toggle('disabled', n === 1);
+      nextBtn.classList.toggle('disabled', n === totalSlides);
+
+      currentSlide = n;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      }
+    });
+
+    // Click navigation
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(parseInt(dot.dataset.goto));
+      });
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        goToSlide(currentSlide + 1);
+      } else if (touchEndX - touchStartX > 50) {
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    // Variant toggle (Slide 3)
+    const variantBtns = document.querySelectorAll('.variant-toggle__btn');
+    const variantContents = document.querySelectorAll('.variant-content');
+
+    variantBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const variant = btn.dataset.variant;
+
+        // Update buttons
+        variantBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Update content
+        variantContents.forEach(content => {
+          content.classList.toggle('active', content.dataset.variantContent === variant);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

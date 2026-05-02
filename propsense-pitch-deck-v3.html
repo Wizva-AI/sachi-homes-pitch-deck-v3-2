@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SACHI — The MKBHD of Real Estate | Propsense.AI Pre-Seed Pitch</title>
+<!--
+  Propsense.AI Pre-Seed Pitch Deck v3
+  Balanced content from PPT (killer insights) + HTML (interactive demo, visuals)
+  Custom palette: Blue-to-purple gradient, Yellow (Sachi) accent
+  14 slides for pre-seed investor presentation
+  April 2026
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ THEME: Propsense Blue-Purple with Sachi Yellow ============ */
+  :root {
+    --font-body: 'Work Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --bg: #0a0f1f;
+    --surface: rgba(19, 100, 252, 0.08);
+    --surface2: rgba(71, 14, 253, 0.08);
+    --surface-elevated: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(255, 255, 255, 0.16);
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --accent: #FEAE0E;
+    --accent-dim: rgba(254, 174, 14, 0.15);
+    --blue: rgb(19, 100, 252);
+    --purple: rgb(71, 14, 253);
+    --green: #22c55e;
+    --green-dim: rgba(34, 197, 94, 0.15);
+    --red: #ef4444;
+    --red-dim: rgba(239, 68, 68, 0.15);
+    --code-bg: #0d1424;
+    --code-text: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    overflow: hidden;
+  }
+
+  /* ============ DECK ENGINE ============ */
+  .deck {
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide {
+    height: 100dvh;
+    scroll-snap-align: start;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 5vh, 70px) clamp(32px, 6vw, 100px);
+    isolation: isolate;
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .slide .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide.visible .reveal { opacity: 1; transform: none; }
+  .slide.visible .reveal:nth-child(1) { transition-delay: 0.1s; }
+  .slide.visible .reveal:nth-child(2) { transition-delay: 0.2s; }
+  .slide.visible .reveal:nth-child(3) { transition-delay: 0.3s; }
+  .slide.visible .reveal:nth-child(4) { transition-delay: 0.4s; }
+  .slide.visible .reveal:nth-child(5) { transition-delay: 0.5s; }
+  .slide.visible .reveal:nth-child(6) { transition-delay: 0.6s; }
+  .slide.visible .reveal:nth-child(7) { transition-delay: 0.7s; }
+  .slide.visible .reveal:nth-child(8) { transition-delay: 0.8s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .slide .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ============ NAV CHROME ============ */
+  .deck-progress {
+    position: fixed; top: 0; left: 0; height: 4px;
+    background: var(--accent); z-index: 100;
+    transition: width 0.3s ease; pointer-events: none;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .deck-dots {
+    position: fixed; right: clamp(8px, 1.5vw, 20px); top: 50%;
+    transform: translateY(-50%); display: flex; flex-direction: column;
+    gap: 6px; z-index: 100; padding: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+
+  .deck-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3); opacity: 1; border: none; padding: 0;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .deck-dot:hover { background: rgba(255, 255, 255, 0.6); }
+  .deck-dot.active { transform: scale(1.5); background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  .deck-counter {
+    position: fixed; bottom: clamp(8px, 1.5vh, 20px); right: clamp(8px, 1.5vw, 20px);
+    font-family: var(--font-mono); font-size: 11px; color: rgba(255, 255, 255, 0.5);
+    z-index: 100; font-variant-numeric: tabular-nums;
+  }
+
+  .deck-hints {
+    position: fixed; bottom: clamp(8px, 1.5vh, 20px); left: 50%;
+    transform: translateX(-50%); font-family: var(--font-mono);
+    font-size: 10px; color: rgba(255, 255, 255, 0.4); opacity: 1; z-index: 100;
+    transition: opacity 0.5s ease; white-space: nowrap;
+  }
+  .deck-hints.faded { opacity: 0; pointer-events: none; }
+
+  /* ============ SHARED SLIDE ELEMENTS ============ */
+  .slide__display {
+    font-size: clamp(40px, 8vw, 88px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .slide__heading {
+    font-size: clamp(24px, 4.5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .slide__body {
+    font-size: clamp(14px, 1.8vw, 20px);
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .slide__subtitle {
+    font-family: var(--font-mono);
+    font-size: clamp(11px, 1.3vw, 16px);
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+
+  .slide__label {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1vw, 12px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  /* ============ SLIDE TYPE: TITLE ============ */
+  .slide--title {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(254, 174, 14, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(71, 14, 253, 0.3) 0%, transparent 40%),
+      radial-gradient(ellipse at 20% 70%, rgba(19, 100, 252, 0.3) 0%, transparent 40%);
+  }
+
+  .slide--title .slide__display {
+    background: linear-gradient(135deg, var(--accent) 0%, #fff 50%, var(--accent) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sachi-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    background: rgba(254, 174, 14, 0.15);
+    border: 1px solid rgba(254, 174, 14, 0.3);
+    border-radius: 50px;
+    margin-bottom: 20px;
+  }
+
+  .sachi-brand__icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #000;
+  }
+
+  .sachi-brand__text {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  /* ============ PORTALS PROBLEM (from HTML) ============ */
+  .portals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+    margin-top: clamp(16px, 3vh, 32px);
+  }
+
+  .portal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(16px, 2.5vh, 28px);
+    text-align: center;
+  }
+
+  .portal-card__icon {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 12px;
+  }
+
+  .portal-card__title {
+    font-weight: 700;
+    font-size: clamp(14px, 1.6vw, 18px);
+    margin-bottom: 8px;
+  }
+
+  .portal-card__desc {
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .portal-card--problem {
+    border-top: 3px solid var(--red);
+  }
+
+  /* ============ COMPARISON CARDS ============ */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 2.5vw, 32px);
+    margin-top: clamp(16px, 2.5vh, 32px);
+  }
+
+  .comparison-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(16px, 2.5vh, 28px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .comparison-card--good { border-top: 3px solid var(--green); }
+  .comparison-card--bad { border-top: 3px solid var(--red); }
+
+  .comparison-card__title {
+    font-weight: 700;
+    font-size: clamp(16px, 2vw, 22px);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .comparison-card__list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .comparison-card__list li {
+    padding: 6px 0;
+    font-size: clamp(12px, 1.4vw, 16px);
+    color: var(--text-dim);
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .comparison-card__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-dim);
+  }
+
+  /* ============ BIG STAT ============ */
+  .big-stat {
+    text-align: center;
+    margin: clamp(16px, 3vh, 36px) 0;
+  }
+
+  .big-stat__number {
+    font-size: clamp(40px, 9vw, 100px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    background: linear-gradient(135deg, var(--accent) 0%, #fff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .big-stat__arrow {
+    font-size: clamp(28px, 5vw, 60px);
+    color: var(--accent);
+    margin: 0 clamp(6px, 1.5vw, 20px);
+  }
+
+  .big-stat__label {
+    font-size: clamp(12px, 1.5vw, 18px);
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  /* ============ PILLARS ============ */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+    margin-top: clamp(16px, 3vh, 32px);
+  }
+
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(14px, 2vh, 24px);
+    text-align: center;
+  }
+
+  .pillar__icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    background: var(--accent-dim);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .pillar__title {
+    font-weight: 700;
+    font-size: clamp(12px, 1.4vw, 16px);
+    margin-bottom: 6px;
+  }
+
+  .pillar__desc {
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* ============ PRODUCT DEMO (Interactive from HTML) ============ */
+  .demo-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    margin-top: clamp(12px, 2vh, 24px);
+  }
+
+  .demo-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .demo-question {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-dim);
+    font-size: clamp(11px, 1.2vw, 14px);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .demo-question:hover,
+  .demo-question.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .demo-chat {
+    background: linear-gradient(145deg, #1d53fd 0%, #332efe 60%, #470efd 100%);
+    border-radius: 16px;
+    padding: 16px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .demo-chat__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 12px;
+  }
+
+  .demo-chat__avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .demo-chat__name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .demo-chat__messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .demo-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: clamp(11px, 1.2vw, 13px);
+    line-height: 1.4;
+  }
+
+  .demo-msg--user {
+    background: rgba(255,255,255,0.15);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .demo-msg--sachi {
+    background: #fff;
+    color: #1a1a1a;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  /* ============ INSIGHT CARDS (from HTML - key differentiator) ============ */
+  .insight-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 2vw, 20px);
+    margin-top: clamp(16px, 2.5vh, 28px);
+  }
+
+  .insight-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: clamp(14px, 2vh, 24px);
+    text-align: center;
+  }
+
+  .insight-card__icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .insight-card__title {
+    font-weight: 700;
+    font-size: clamp(13px, 1.4vw, 16px);
+    margin-bottom: 6px;
+  }
+
+  .insight-card__desc {
+    font-size: clamp(10px, 1.1vw, 12px);
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .insight-card__badge {
+    display: inline-block;
+    background: var(--green-dim);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .insight-highlight {
+    text-align: center;
+    margin-top: clamp(16px, 2.5vh, 28px);
+    padding: 14px 24px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: clamp(13px, 1.5vw, 17px);
+  }
+
+  /* ============ STATS & FUNNEL ============ */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(10px, 1.5vw, 20px);
+    margin: clamp(12px, 2vh, 24px) 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(10px, 1.5vh, 20px);
+    text-align: center;
+  }
+
+  .stat-card__value {
+    font-size: clamp(20px, 3.5vw, 36px);
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-card__label {
+    font-size: clamp(9px, 1vw, 12px);
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .funnel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: clamp(12px, 2vh, 24px) 0;
+    flex-wrap: wrap;
+  }
+
+  .funnel-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: clamp(10px, 1.1vw, 13px);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .funnel-step--highlight {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .funnel-arrow {
+    color: var(--accent);
+    font-size: 16px;
+  }
+
+  .conversion-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .conversion-box {
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .conversion-box--industry {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+  }
+
+  .conversion-box--sachi {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+  }
+
+  .conversion-box__rate {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 800;
+  }
+
+  .conversion-box--sachi .conversion-box__rate {
+    color: var(--accent);
+  }
+
+  .conversion-box__label {
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* ============ ZERODHA ANALOGY ============ */
+  .analogy-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: clamp(16px, 2.5vh, 32px);
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .analogy-table th {
+    background: rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1vw, 12px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    text-align: left;
+    padding: clamp(10px, 1.5vh, 16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .analogy-table td {
+    padding: clamp(10px, 1.5vh, 16px);
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(12px, 1.4vw, 16px);
+    vertical-align: top;
+  }
+
+  .analogy-table tbody tr:last-child td { border-bottom: none; }
+
+  .analogy-table td:first-child {
+    font-weight: 600;
+    color: var(--accent);
+    width: 22%;
+  }
+
+  /* ============ COMPETITION LANDSCAPE (from HTML) ============ */
+  .competition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 2.5vw, 32px);
+    margin-top: clamp(16px, 2.5vh, 32px);
+  }
+
+  .competition-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(16px, 2.5vh, 28px);
+  }
+
+  .competition-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .competition-card__title {
+    font-weight: 700;
+    font-size: clamp(14px, 1.6vw, 18px);
+  }
+
+  .competition-card__badge {
+    font-size: clamp(9px, 1vw, 11px);
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .competition-card__badge--red {
+    background: var(--red-dim);
+    color: var(--red);
+  }
+
+  .competition-card__badge--yellow {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .competition-card__desc {
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .sachi-advantage {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: clamp(16px, 2.5vh, 28px);
+    margin-top: clamp(16px, 2.5vh, 32px);
+  }
+
+  .sachi-advantage__title {
+    font-weight: 700;
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sachi-advantage__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .sachi-advantage__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(11px, 1.2vw, 14px);
+  }
+
+  .sachi-advantage__item::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ============ PROOF OF DEMAND ============ */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 1.5vw, 20px);
+    margin: clamp(12px, 2vh, 24px) 0;
+  }
+
+  .proof-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(12px, 2vh, 22px);
+    text-align: center;
+  }
+
+  .proof-card__value {
+    font-size: clamp(20px, 3.5vw, 36px);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .proof-card__desc {
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--text-dim);
+    line-height: 1.3;
+  }
+
+  .quote-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent);
+    padding: 14px 20px;
+    font-style: italic;
+    font-size: clamp(12px, 1.4vw, 16px);
+    color: var(--text-dim);
+    margin-top: 20px;
+  }
+
+  .quote-box cite {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: clamp(10px, 1vw, 12px);
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* ============ TRACTION ============ */
+  .traction-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+    margin-top: clamp(16px, 2.5vh, 32px);
+  }
+
+  .traction-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(14px, 2vh, 24px);
+  }
+
+  .traction-col__header {
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 1.1vw, 12px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .traction-col__list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .traction-col__list li {
+    padding: 5px 0;
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--text-dim);
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .traction-col__list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  .traction-col--target .traction-col__list li::before {
+    content: '→';
+    color: var(--accent);
+  }
+
+  .traction-col--progress .traction-col__list li::before {
+    content: '◎';
+    color: var(--blue);
+  }
+
+  /* ============ MONETIZATION (from HTML) ============ */
+  .monetization-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: clamp(16px, 2.5vh, 32px);
+  }
+
+  .monetization-step {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: clamp(14px, 2vh, 24px);
+    text-align: center;
+    position: relative;
+  }
+
+  .monetization-step:first-child {
+    border-radius: 12px 0 0 12px;
+  }
+
+  .monetization-step:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+
+  .monetization-step::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 16px;
+    z-index: 1;
+  }
+
+  .monetization-step:last-child::after {
+    display: none;
+  }
+
+  .monetization-step__icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .monetization-step__title {
+    font-weight: 700;
+    font-size: clamp(12px, 1.3vw, 15px);
+    margin-bottom: 4px;
+  }
+
+  .monetization-step__desc {
+    font-size: clamp(10px, 1vw, 12px);
+    color: var(--text-dim);
+  }
+
+  .monetization-step__value {
+    font-weight: 800;
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  /* ============ MOAT & EXPANSION ============ */
+  .moat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(6px, 1vw, 12px);
+    margin: clamp(12px, 2vh, 24px) 0;
+  }
+
+  .moat-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(10px, 1.5vh, 18px);
+    text-align: center;
+  }
+
+  .moat-item__num {
+    font-size: clamp(16px, 2.5vw, 28px);
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.3;
+    margin-bottom: 4px;
+  }
+
+  .moat-item__title {
+    font-size: clamp(9px, 1vw, 12px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .expansion-path {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.5vw, 20px);
+    margin-top: clamp(16px, 2.5vh, 32px);
+    flex-wrap: wrap;
+  }
+
+  .expansion-tier {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(12px, 2vh, 22px);
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+    max-width: 240px;
+  }
+
+  .expansion-tier--current {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .expansion-tier__label {
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.9vw, 11px);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .expansion-tier__name {
+    font-weight: 700;
+    font-size: clamp(12px, 1.4vw, 16px);
+    margin-bottom: 4px;
+  }
+
+  .expansion-tier__value {
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--text-dim);
+  }
+
+  .expansion-arrow {
+    color: var(--accent);
+    font-size: 20px;
+  }
+
+  /* ============ MARKET SIZE ============ */
+  .tam-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: clamp(20px, 3vh, 40px) 0;
+    position: relative;
+  }
+
+  .tam-circle {
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    border: 2px solid;
+    text-align: center;
+  }
+
+  .tam-circle--tam {
+    width: clamp(240px, 40vw, 360px);
+    height: clamp(240px, 40vw, 360px);
+    background: rgba(71, 14, 253, 0.1);
+    border-color: rgba(71, 14, 253, 0.3);
+  }
+
+  .tam-circle--sam {
+    width: clamp(170px, 28vw, 260px);
+    height: clamp(170px, 28vw, 260px);
+    background: rgba(19, 100, 252, 0.15);
+    border-color: rgba(19, 100, 252, 0.4);
+  }
+
+  .tam-circle--som {
+    width: clamp(100px, 16vw, 160px);
+    height: clamp(100px, 16vw, 160px);
+    background: var(--accent-dim);
+    border-color: var(--accent);
+  }
+
+  .tam-circle__label {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1vw, 12px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .tam-circle--som .tam-circle__label { color: var(--accent); }
+
+  .tam-circle__value {
+    font-size: clamp(14px, 2vw, 24px);
+    font-weight: 800;
+  }
+
+  .tam-circle--som .tam-circle__value { color: var(--accent); }
+
+  .tam-circle__desc {
+    font-size: clamp(8px, 0.9vw, 11px);
+    color: var(--text-dim);
+    margin-top: 2px;
+    max-width: 80%;
+  }
+
+  /* ============ TEAM ============ */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(10px, 1.5vw, 20px);
+    margin: clamp(16px, 2.5vh, 32px) 0;
+  }
+
+  .team-member {
+    text-align: center;
+  }
+
+  .team-member__avatar {
+    width: clamp(50px, 8vw, 80px);
+    height: clamp(50px, 8vw, 80px);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 800;
+    border: 2px solid var(--accent);
+  }
+
+  .team-member__name {
+    font-weight: 700;
+    font-size: clamp(12px, 1.4vw, 16px);
+    margin-bottom: 4px;
+  }
+
+  .team-member__role {
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .team-member__desc {
+    font-size: clamp(9px, 1vw, 11px);
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .built-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: clamp(16px, 2.5vh, 32px);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .built-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: clamp(10px, 1.1vw, 13px);
+  }
+
+  .built-item__icon {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ============ THE ASK ============ */
+  .ask-amount {
+    text-align: center;
+    margin: clamp(12px, 2vh, 24px) 0;
+  }
+
+  .ask-amount__number {
+    font-size: clamp(40px, 8vw, 88px);
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .ask-amount__inr {
+    font-size: clamp(16px, 2.5vw, 28px);
+    color: var(--text-dim);
+    margin-left: 10px;
+  }
+
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 1.5vw, 20px);
+    margin: clamp(16px, 2.5vh, 32px) 0;
+  }
+
+  .milestone {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(12px, 2vh, 22px);
+    border-top: 3px solid var(--accent);
+  }
+
+  .milestone__time {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1vw, 11px);
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .milestone__list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .milestone__list li {
+    padding: 3px 0;
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--text-dim);
+    position: relative;
+    padding-left: 12px;
+  }
+
+  .milestone__list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .use-of-funds {
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: clamp(16px, 2.5vh, 32px);
+    flex-wrap: wrap;
+  }
+
+  .fund-item {
+    text-align: center;
+  }
+
+  .fund-item__pct {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .fund-item__label {
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .closing-vision {
+    text-align: center;
+    margin-top: clamp(20px, 3vh, 36px);
+    padding: clamp(16px, 2.5vh, 28px);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+  }
+
+  .closing-vision__text {
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  .contact-info {
+    text-align: center;
+    margin-top: clamp(12px, 2vh, 20px);
+    font-family: var(--font-mono);
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--text-dim);
+  }
+
+  .contact-info a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .insight-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    margin-top: 16px;
+    font-size: clamp(12px, 1.3vw, 15px);
+    font-style: italic;
+    color: var(--text-dim);
+  }
+
+  .stat-highlight {
+    display: inline-block;
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: clamp(13px, 1.6vw, 18px);
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-height: 700px) {
+    .slide { padding: clamp(20px, 3vh, 36px) clamp(28px, 5vw, 70px); }
+    .slide__display { font-size: clamp(32px, 7vw, 64px); }
+  }
+
+  @media (max-height: 600px) {
+    .big-stat__number { font-size: clamp(32px, 7vw, 72px); }
+  }
+
+  @media (max-height: 500px) {
+    .slide { padding: clamp(14px, 2.5vh, 22px) clamp(20px, 4vw, 44px); }
+    .deck-dots { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .comparison-grid { grid-template-columns: 1fr; }
+    .demo-layout { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    .traction-columns { grid-template-columns: 1fr; }
+    .moat-grid { grid-template-columns: repeat(3, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .milestones { grid-template-columns: 1fr; }
+    .competition-grid { grid-template-columns: 1fr; }
+    .insight-cards { grid-template-columns: repeat(2, 1fr); }
+    .portals-grid { grid-template-columns: 1fr; }
+    .sachi-advantage__list { grid-template-columns: 1fr; }
+    .monetization-flow { flex-direction: column; }
+    .monetization-step { border-radius: 8px !important; }
+    .monetization-step::after { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .funnel { flex-direction: column; }
+    .funnel-arrow { transform: rotate(90deg); }
+    .expansion-path { flex-direction: column; }
+    .expansion-arrow { transform: rotate(90deg); }
+    .moat-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-grid { grid-template-columns: 1fr; }
+    .built-list { grid-template-columns: 1fr; }
+    .insight-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- SLIDE 1: HERO -->
+  <section class="slide slide--title">
+    <div class="sachi-brand reveal">
+      <div class="sachi-brand__icon">S</div>
+      <span class="sachi-brand__text">SACHI</span>
+    </div>
+    <h1 class="slide__display reveal">The MKBHD of Real Estate</h1>
+    <div class="reveal" style="margin-top:clamp(16px,2.5vh,28px);">
+      <p class="slide__subtitle" style="max-width:650px;margin:0 auto;">Honest, AI-powered property advisory — previously only for ₹5Cr+ buyers. Now accessible to everyone.</p>
+    </div>
+    <div class="reveal" style="margin-top:clamp(24px,4vh,44px);">
+      <p class="slide__label" style="margin-bottom:0;">PROPSENSE.AI &nbsp;|&nbsp; Pre-Seed &nbsp;|&nbsp; April 2026</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PORTALS PROBLEM (from HTML) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 70% 30%, rgba(239, 68, 68, 0.1) 0%, transparent 50%);">
+    <p class="slide__label reveal">The Market Today</p>
+    <h2 class="slide__heading reveal">Portals Don't Solve the Real Problem</h2>
+    <p class="slide__body reveal" style="margin-top:8px;max-width:700px;">Real estate portals give you listings. But buyers don't need more listings — they need honest advice on which one to choose.</p>
+
+    <div class="portals-grid reveal">
+      <div class="portal-card portal-card--problem">
+        <div class="portal-card__icon">🏠</div>
+        <div class="portal-card__title">99acres / MagicBricks</div>
+        <div class="portal-card__desc">Pay-to-play listings. Whoever pays most gets top placement. No honest comparison.</div>
+      </div>
+      <div class="portal-card portal-card--problem">
+        <div class="portal-card__icon">🔄</div>
+        <div class="portal-card__title">NoBroker</div>
+        <div class="portal-card__desc">Removed broker fees but added their own. Still no honest advisory — just cheaper leads.</div>
+      </div>
+      <div class="portal-card portal-card--problem">
+        <div class="portal-card__icon">📱</div>
+        <div class="portal-card__title">Housing.com</div>
+        <div class="portal-card__desc">Better UX, same model. Builders pay for visibility. Zero incentive for honest advice.</div>
+      </div>
+    </div>
+
+    <div class="insight-box reveal">
+      <strong>The gap:</strong> No platform has an incentive to say "don't buy this property" — because they all make money when you do.
+    </div>
+  </section>
+
+  <!-- SLIDE 3: THE ₹5 CRORE LINE (from PPT - killer insight) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 30% 70%, rgba(254, 174, 14, 0.1) 0%, transparent 50%);">
+    <p class="slide__label reveal">The Core Problem</p>
+    <h2 class="slide__heading reveal">The ₹5 Crore Line</h2>
+    <p class="slide__body reveal" style="margin-top:8px;max-width:700px;">Honest property advisory doesn't exist below ₹5Cr — not because advisors are dishonest, but because the math doesn't allow it.</p>
+
+    <div class="comparison-grid reveal">
+      <div class="comparison-card comparison-card--good">
+        <div class="comparison-card__title">
+          <span style="color:var(--green);">✓</span> Above ₹5 Crore
+        </div>
+        <ul class="comparison-card__list">
+          <li>Dedicated human advisors</li>
+          <li>Honest comparisons across builders</li>
+          <li>"This builder delays. That one doesn't."</li>
+          <li>₹10L+ commission covers the cost</li>
+        </ul>
+      </div>
+      <div class="comparison-card comparison-card--bad">
+        <div class="comparison-card__title">
+          <span style="color:var(--red);">✗</span> Below ₹5 Crore
+        </div>
+        <ul class="comparison-card__list">
+          <li>Brokers push highest-commission properties</li>
+          <li>No honest advice. No comparison. Just sales.</li>
+          <li>₹15K–₹25K salary — they MUST push deals</li>
+          <li>Zero incentive to say "don't buy"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;">
+      <div class="stat-highlight">70% of Bangalore market has zero advisory</div>
+      <div class="insight-box" style="margin-top:0;flex:1;min-width:280px;">₹3–5Cr buyers get the worst deal: complex purchase, zero advisory. It's arithmetic, not corruption.</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WHY NOW (from PPT) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 60% 25%, rgba(254, 174, 14, 0.1) 0%, transparent 50%);">
+    <p class="slide__label reveal">Timing</p>
+    <h2 class="slide__heading reveal">Why Now: AI Changes the Economics</h2>
+
+    <div class="big-stat reveal">
+      <span class="big-stat__number">₹28,000</span>
+      <span class="big-stat__arrow">→</span>
+      <span class="big-stat__number">₹35</span>
+      <p class="big-stat__label">Cost per client served. 800× cheaper. ₹0 marginal cost to say "don't buy"</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar__icon">🤖</div>
+        <div class="pillar__title">AI Cost Threshold</div>
+        <div class="pillar__desc">GPT-4 level at 1/10th 2024 cost. Advisory that needed ₹50K in human hours now costs ₹50.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar__icon">📊</div>
+        <div class="pillar__title">Data Finally Available</div>
+        <div class="pillar__desc">RERA, digitized records, builder ratings — infrastructure for honest comparison now exists.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar__icon">💬</div>
+        <div class="pillar__title">WhatsApp = Zero Friction</div>
+        <div class="pillar__desc">500M+ Indian users. 100% adoption in target segment. No app download needed.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PRODUCT - STRUCTURED INSIGHTS (from HTML - key differentiator) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 20% 60%, rgba(19, 100, 252, 0.12) 0%, transparent 50%);">
+    <p class="slide__label reveal">Solution</p>
+    <h2 class="slide__heading reveal">Sachi Provides Insights. Not Just Answers.</h2>
+    <p class="slide__body reveal" style="margin-top:6px;">Every response is a structured insight — pricing breakdowns, builder comparisons, vastu analysis — not generic text replies.</p>
+
+    <div class="insight-cards reveal">
+      <div class="insight-card">
+        <div class="insight-card__icon">💰</div>
+        <div class="insight-card__title">Pricing Analysis</div>
+        <div class="insight-card__desc">Market rate comparison, price trends, negotiation room for any property</div>
+        <div class="insight-card__badge">Analysing market rates</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-card__icon">⚖️</div>
+        <div class="insight-card__title">Builder Comparison</div>
+        <div class="insight-card__desc">Side-by-side with pros AND cons — including delivery delays and quality issues</div>
+        <div class="insight-card__badge">3 properties compared</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-card__icon">🏛️</div>
+        <div class="insight-card__title">Vastu & Location</div>
+        <div class="insight-card__desc">Floor plans, vastu compliance, noise levels, commute times — things brokers don't discuss</div>
+        <div class="insight-card__badge">12 factors analyzed</div>
+      </div>
+    </div>
+
+    <div class="demo-layout reveal">
+      <div class="demo-questions">
+        <button class="demo-question active">Pricing details for Prestige Raintree Park</button>
+        <button class="demo-question">Is this 2BHK in Purva Atmosphere Vastu compliant?</button>
+        <button class="demo-question">Compare Sobha Royal Pavilion vs Brigade Cornerstone</button>
+        <button class="demo-question">Which builders have delivery delays in Whitefield?</button>
+      </div>
+      <div class="demo-chat">
+        <div class="demo-chat__header">
+          <div class="demo-chat__avatar">S</div>
+          <div class="demo-chat__name">Sachi</div>
+        </div>
+        <div class="demo-chat__messages">
+          <div class="demo-msg demo-msg--user">Pricing details for Prestige Raintree Park</div>
+          <div class="demo-msg demo-msg--sachi">
+            <strong>Prestige Raintree Park</strong> — Whitefield<br><br>
+            <strong>Current pricing:</strong><br>
+            • 3BHK (1850 sqft): ₹2.1-2.3 Cr<br>
+            • Market avg for area: ₹11,800/sqft<br>
+            • Prestige premium: +8% over market<br><br>
+            <strong>Negotiation room:</strong> 3-5% possible on ready inventory<br><br>
+            <strong>⚠️ Note:</strong> OC expected Q3 2026. Factor in rent for 6 months.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-highlight reveal">This is what a ₹5Cr buyer gets from a human advisor. Sachi does it in 10 minutes — for ₹35.</div>
+  </section>
+
+  <!-- SLIDE 6: WEDGE + FUNNEL (from PPT) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 75% 65%, rgba(71, 14, 253, 0.12) 0%, transparent 50%);">
+    <p class="slide__label reveal">Go-to-Market</p>
+    <h2 class="slide__heading reveal">The Wedge: ₹3Cr+ East Bangalore</h2>
+
+    <div class="stats-row reveal">
+      <div class="stat-card">
+        <div class="stat-card__value">~60</div>
+        <div class="stat-card__label">Properties deep knowledge</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">₹6L+</div>
+        <div class="stat-card__label">Commission per deal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">5</div>
+        <div class="stat-card__label">Deals = ₹30L revenue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">100%</div>
+        <div class="stat-card__label">AI-comfortable segment</div>
+      </div>
+    </div>
+
+    <div class="funnel reveal">
+      <div class="funnel-step">Advisory-intent lead<br><small style="color:var(--text-dim);">₹150–250</small></div>
+      <span class="funnel-arrow">→</span>
+      <div class="funnel-step">Sachi conversation</div>
+      <span class="funnel-arrow">→</span>
+      <div class="funnel-step">Honest comparison</div>
+      <span class="funnel-arrow">→</span>
+      <div class="funnel-step">Qualified site visit<br><small style="color:var(--text-dim);">70% pre-convinced</small></div>
+      <span class="funnel-arrow">→</span>
+      <div class="funnel-step funnel-step--highlight">Transaction<br><small style="color:var(--accent);">₹6L+ commission</small></div>
+    </div>
+
+    <div class="conversion-compare reveal">
+      <div class="conversion-box conversion-box--industry">
+        <div class="conversion-box__rate">10%</div>
+        <div class="conversion-box__label">Industry close rate</div>
+      </div>
+      <div class="conversion-box conversion-box--sachi">
+        <div class="conversion-box__rate">30%</div>
+        <div class="conversion-box__label">Sachi target (3×)</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="text-align:center;margin-top:14px;font-style:italic;color:var(--text-dim);font-size:clamp(12px,1.4vw,16px);">"We don't push properties. We earn trust. Trust converts."</p>
+  </section>
+
+  <!-- SLIDE 7: COMPETITION LANDSCAPE (from HTML) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 40% 80%, rgba(254, 174, 14, 0.08) 0%, transparent 50%);">
+    <p class="slide__label reveal">Competition</p>
+    <h2 class="slide__heading reveal">Why Existing Players Can't Do This</h2>
+
+    <div class="competition-grid reveal">
+      <div class="competition-card">
+        <div class="competition-card__header">
+          <div class="competition-card__title">99acres / MagicBricks</div>
+          <span class="competition-card__badge competition-card__badge--red">Conflict</span>
+        </div>
+        <div class="competition-card__desc">Revenue from builders = can't give honest advice. Saying "don't buy from X builder" kills their income.</div>
+      </div>
+      <div class="competition-card">
+        <div class="competition-card__header">
+          <div class="competition-card__title">NoBroker</div>
+          <span class="competition-card__badge competition-card__badge--red">Conflict</span>
+        </div>
+        <div class="competition-card__desc">Commission-based model. Same incentive problem as brokers — push deals, not honest advice.</div>
+      </div>
+      <div class="competition-card">
+        <div class="competition-card__header">
+          <div class="competition-card__title">Traditional Brokers</div>
+          <span class="competition-card__badge competition-card__badge--red">Economics</span>
+        </div>
+        <div class="competition-card__desc">₹15-25K salary means they MUST close deals to survive. Can't afford to give free honest advice.</div>
+      </div>
+      <div class="competition-card">
+        <div class="competition-card__header">
+          <div class="competition-card__title">ChatGPT / Generic AI</div>
+          <span class="competition-card__badge competition-card__badge--yellow">No depth</span>
+        </div>
+        <div class="competition-card__desc">Generic answers. No micro-market data, no builder history, no negotiation insights.</div>
+      </div>
+    </div>
+
+    <div class="sachi-advantage reveal">
+      <div class="sachi-advantage__title">
+        <span style="font-size:24px;">🎯</span> Sachi's Position
+      </div>
+      <div class="sachi-advantage__list">
+        <div class="sachi-advantage__item">Aligned incentives — earn on transactions, not listings</div>
+        <div class="sachi-advantage__item">Deep micro-market data — 60 properties known inside-out</div>
+        <div class="sachi-advantage__item">Zero cost to say "don't buy" — AI economics allow honesty</div>
+        <div class="sachi-advantage__item">Trust compounds — word-of-mouth, not paid acquisition</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: ZERODHA ANALOGY (from PPT) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 50% 30%, rgba(254, 174, 14, 0.1) 0%, transparent 50%);">
+    <p class="slide__label reveal">Pattern Match</p>
+    <h2 class="slide__heading reveal">The Zerodha of Real Estate</h2>
+    <p class="slide__body reveal" style="margin-top:6px;">Trust-based disruption of commission-driven markets. Proven in India.</p>
+
+    <table class="analogy-table reveal">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Zerodha (Stock Broking)</th>
+          <th>Sachi (Real Estate)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Problem</td>
+          <td>Brokers churn accounts for commissions</td>
+          <td>Brokers push highest-commission properties</td>
+        </tr>
+        <tr>
+          <td>Trust Mechanic</td>
+          <td>Free education (Varsity) → trust → accounts</td>
+          <td>Free advisory (Sachi) → trust → transactions</td>
+        </tr>
+        <tr>
+          <td>Result</td>
+          <td>$1B revenue, 12M users, zero ad spend</td>
+          <td>₹6L/deal, trust-driven organic growth</td>
+        </tr>
+        <tr>
+          <td>Category</td>
+          <td>Didn't find the market — created it</td>
+          <td>Not cheaper leads — a new lead type</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="insight-box reveal">
+      Stock broking, travel, insurance have all been disrupted by transparency. Real estate is next.
+    </div>
+  </section>
+
+  <!-- SLIDE 9: PROOF OF DEMAND (from PPT) -->
+  <section class="slide" style="background: radial-gradient(ellipse at 65% 75%, rgba(19, 100, 252, 0.12) 0%, transparent 50%);">
+    <p class="slide__label reveal">Market Pull</p>
+    <h2 class="slide__heading reveal">People Are Already Doing Sachi's Job — By Hand</h2>
+
+    <div class="proof-grid reveal">
+      <div class="proof-card">
+        <div class="proof-card__value">37,300+</div>
+        <div class="proof-card__desc">members in r/IndianRealEstate seeking advice</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__value">175+</div>
+        <div class="proof-card__desc">pages of buyer discussions on Team-BHP</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__value">₹8 Cr</div>
+        <div class="proof-card__desc">Housing.com paid for IREF forum</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__value">2 months</div>
+        <div class="proof-card__desc">average research journey per buyer</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__value">₹1.2 Cr</div>
+        <div class="proof-card__desc">lost by one buyer to bad builder</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__value">₹20 L</div>
+        <div class="proof-card__desc">overpaid without honest comparison</div>
+      </div>
+    </div>
+
+    <div class="quote-box reveal">
+      "I went through 20–25 projects over 2 months before booking."
+      <cite>— CommonFloor user</cite>
+    </div>
+
+    <p class="reveal" style="text-align:center;margin-top:14px;color:var(--accent);font-weight:600;font-size:clamp(13px,1.5vw,17px);">This 2-month journey is what Sachi compresses into 10 minutes.</p>
+  </section>
+
+  <!-- SLIDE 10: TRACTION -->
+  <section class="slide" style="background: radial-gradient(ellipse at 25% 40%, rgba(254, 174, 14, 0.08) 0%, transparent 50%);">
+    <p class="slide__label reveal">Progress</p>
+    <h2 class="slide__heading reveal">Proving the Thesis: AMJ 2026</h2>
+
+    <div class="traction-columns reveal">
+      <div class="traction-col">
+        <div class="traction-col__header">✓ Done</div>
+        <ul class="traction-col__list">
+          <li>Sachi live on Web + WhatsApp</li>
+          <li>225 sessions, 198 leads</li>
+          <li>308 properties in knowledge base</li>
+          <li>CP revenue: 4 closed deals</li>
+        </ul>
+      </div>
+      <div class="traction-col traction-col--progress">
+        <div class="traction-col__header">◎ In Progress (May–June)</div>
+        <ul class="traction-col__list">
+          <li>A/B test: 200 leads, Sachi vs broker</li>
+          <li>Advisory-intent campaign launch</li>
+          <li>Stage-based WhatsApp outbound</li>
+          <li>PostHog + BigQuery analytics</li>
+        </ul>
+      </div>
+      <div class="traction-col traction-col--target">
+        <div class="traction-col__header">→ Target: June 30</div>
+        <ul class="traction-col__list">
+          <li>Sachi visits close at 30% vs 10%</li>
+          <li>5 Sachi-sourced deals = ₹30L</li>
+          <li>Advisory-intent leads at ₹150–250</li>
+          <li>3× conversion proof for deck</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: MONETIZATION (from HTML) + MOAT & EXPANSION -->
+  <section class="slide" style="background: radial-gradient(ellipse at 70% 25%, rgba(71, 14, 253, 0.12) 0%, transparent 50%);">
+    <p class="slide__label reveal">Business Model & Moat</p>
+    <h2 class="slide__heading reveal">Revenue Flow + Defensibility</h2>
+
+    <div class="monetization-flow reveal">
+      <div class="monetization-step">
+        <div class="monetization-step__icon">🎯</div>
+        <div class="monetization-step__title">Advisory-Intent Lead</div>
+        <div class="monetization-step__desc">Google/Meta ads</div>
+        <div class="monetization-step__value">₹150-250</div>
+      </div>
+      <div class="monetization-step">
+        <div class="monetization-step__icon">💬</div>
+        <div class="monetization-step__title">Sachi Conversation</div>
+        <div class="monetization-step__desc">Honest comparison</div>
+        <div class="monetization-step__value">₹35 cost</div>
+      </div>
+      <div class="monetization-step">
+        <div class="monetization-step__icon">🏠</div>
+        <div class="monetization-step__title">Qualified Site Visit</div>
+        <div class="monetization-step__desc">70% pre-convinced</div>
+        <div class="monetization-step__value">30% close</div>
+      </div>
+      <div class="monetization-step">
+        <div class="monetization-step__icon">💰</div>
+        <div class="monetization-step__title">Transaction</div>
+        <div class="monetization-step__desc">Builder commission</div>
+        <div class="monetization-step__value">₹6L+</div>
+      </div>
+    </div>
+
+    <div class="moat-grid reveal">
+      <div class="moat-item">
+        <div class="moat-item__num">1</div>
+        <div class="moat-item__title">Data Depth per Micro-Market</div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-item__num">2</div>
+        <div class="moat-item__title">Conversation Intelligence</div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-item__num">3</div>
+        <div class="moat-item__title">Trust Brand</div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-item__num">4</div>
+        <div class="moat-item__title">Lead Resurrection</div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-item__num">5</div>
+        <div class="moat-item__title">Builder Pull</div>
+      </div>
+    </div>
+
+    <div class="expansion-path reveal">
+      <div class="expansion-tier expansion-tier--current">
+        <div class="expansion-tier__label">Now</div>
+        <div class="expansion-tier__name">₹3Cr+ East BLR</div>
+        <div class="expansion-tier__value">~60 props · ₹40Cr</div>
+      </div>
+      <span class="expansion-arrow">→</span>
+      <div class="expansion-tier">
+        <div class="expansion-tier__label">Tier 2</div>
+        <div class="expansion-tier__name">₹3Cr+ All BLR</div>
+        <div class="expansion-tier__value">~500 props · ₹300Cr</div>
+      </div>
+      <span class="expansion-arrow">→</span>
+      <div class="expansion-tier">
+        <div class="expansion-tier__label">Tier 3</div>
+        <div class="expansion-tier__name">₹1.5Cr+ 8 Cities</div>
+        <div class="expansion-tier__value">10K+ props · ₹10,000Cr</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: MARKET SIZE -->
+  <section class="slide" style="background: radial-gradient(ellipse at 50% 50%, rgba(19, 100, 252, 0.1) 0%, transparent 60%);">
+    <p class="slide__label reveal">Market</p>
+    <h2 class="slide__heading reveal" style="text-align:center;">TAM / SAM / SOM</h2>
+
+    <div class="tam-visual reveal" style="height:clamp(260px,45vh,380px);">
+      <div class="tam-circle tam-circle--tam">
+        <div class="tam-circle__label">TAM</div>
+        <div class="tam-circle__value">₹50L Cr</div>
+        <div class="tam-circle__desc">Indian residential real estate</div>
+      </div>
+      <div class="tam-circle tam-circle--sam">
+        <div class="tam-circle__label">SAM</div>
+        <div class="tam-circle__value">₹10,000 Cr</div>
+        <div class="tam-circle__desc">Premium top 8 cities</div>
+      </div>
+      <div class="tam-circle tam-circle--som">
+        <div class="tam-circle__label">SOM</div>
+        <div class="tam-circle__value">₹40 Cr</div>
+        <div class="tam-circle__desc">East BLR @ 2%</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="text-align:center;margin-top:20px;font-weight:600;color:var(--accent);font-size:clamp(16px,2vw,22px);">"Wedge in. Prove it. Expand."</p>
+  </section>
+
+  <!-- SLIDE 13: TEAM -->
+  <section class="slide" style="background: radial-gradient(ellipse at 30% 65%, rgba(254, 174, 14, 0.08) 0%, transparent 50%);">
+    <p class="slide__label reveal">Team</p>
+    <h2 class="slide__heading reveal" style="text-align:center;">Why This Team, Why Now</h2>
+
+    <div class="team-grid reveal">
+      <div class="team-member">
+        <div class="team-member__avatar">SK</div>
+        <div class="team-member__name">Sreejith</div>
+        <div class="team-member__role">CEO, Product</div>
+        <div class="team-member__desc">Product strategy, AI design</div>
+      </div>
+      <div class="team-member">
+        <div class="team-member__avatar">A</div>
+        <div class="team-member__name">Atul</div>
+        <div class="team-member__role">COO, Growth</div>
+        <div class="team-member__desc">Marketing, finance, sales</div>
+      </div>
+      <div class="team-member">
+        <div class="team-member__avatar">S</div>
+        <div class="team-member__name">Sid</div>
+        <div class="team-member__role">CTO, Engineering</div>
+        <div class="team-member__desc">Full-stack, AI/ML</div>
+      </div>
+      <div class="team-member">
+        <div class="team-member__avatar">VR</div>
+        <div class="team-member__name">Vishnu Raj</div>
+        <div class="team-member__role">Operations</div>
+        <div class="team-member__desc">CP sales, buyer relations</div>
+      </div>
+    </div>
+
+    <p class="slide__body reveal" style="text-align:center;font-weight:600;">What we've built without funding:</p>
+
+    <div class="built-list reveal">
+      <div class="built-item"><span class="built-item__icon">✓</span> Full AI product (Web + WhatsApp)</div>
+      <div class="built-item"><span class="built-item__icon">✓</span> 308-property knowledge base</div>
+      <div class="built-item"><span class="built-item__icon">✓</span> Revenue-generating CP (4 deals)</div>
+      <div class="built-item"><span class="built-item__icon">✓</span> Complete GTM + A/B framework</div>
+    </div>
+
+    <p class="reveal" style="text-align:center;margin-top:16px;font-style:italic;color:var(--accent);font-size:clamp(12px,1.4vw,16px);">"4 people. Revenue-generating. Thesis-ready. Need capital to scale, not to survive."</p>
+  </section>
+
+  <!-- SLIDE 14: THE ASK -->
+  <section class="slide" style="background: radial-gradient(ellipse at 50% 30%, rgba(254, 174, 14, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 75%, rgba(71, 14, 253, 0.2) 0%, transparent 40%);">
+    <p class="slide__label reveal">The Ask</p>
+    <h2 class="slide__heading reveal" style="text-align:center;">Raising Pre-Seed</h2>
+
+    <div class="ask-amount reveal">
+      <span class="ask-amount__number">$750K</span>
+      <span class="ask-amount__inr">(₹6.3Cr)</span>
+    </div>
+
+    <div class="milestones reveal">
+      <div class="milestone">
+        <div class="milestone__time">6 Months</div>
+        <ul class="milestone__list">
+          <li>Prove 3× conversion (A/B data)</li>
+          <li>15+ deals at ₹6L+</li>
+          <li>Advisory leads at ₹150–250</li>
+          <li>3 premium corridors</li>
+        </ul>
+      </div>
+      <div class="milestone">
+        <div class="milestone__time">12 Months</div>
+        <ul class="milestone__list">
+          <li>Replicable playbook 3+ corridors</li>
+          <li>50+ deals, ₹3Cr+ revenue</li>
+          <li>Seed-ready with data</li>
+          <li>National thesis proven</li>
+        </ul>
+      </div>
+      <div class="milestone">
+        <div class="milestone__time">18 Months</div>
+        <ul class="milestone__list">
+          <li>Launch 2nd city (Hyd/Pune)</li>
+          <li>100+ active properties</li>
+          <li>Seed round: $3–5M</li>
+          <li>Category leader</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="use-of-funds reveal">
+      <div class="fund-item">
+        <div class="fund-item__pct">50%</div>
+        <div class="fund-item__label">Engineering</div>
+      </div>
+      <div class="fund-item">
+        <div class="fund-item__pct">30%</div>
+        <div class="fund-item__label">Growth</div>
+      </div>
+      <div class="fund-item">
+        <div class="fund-item__pct">20%</div>
+        <div class="fund-item__label">Operations</div>
+      </div>
+    </div>
+
+    <div class="closing-vision reveal">
+      <p class="closing-vision__text">"We're building the first name people trust when buying a home."</p>
+    </div>
+
+    <div class="contact-info reveal">
+      <a href="mailto:sreejith.product@gmail.com">sreejith.product@gmail.com</a> &nbsp;|&nbsp; <a href="https://propsense.ai">propsense.ai</a>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<script>
+  // SlideEngine
+  function SlideEngine(){
+    this.deck=document.querySelector('.deck');
+    this.slides=[].slice.call(document.querySelectorAll('.slide'));
+    this.current=0;
+    this.total=this.slides.length;
+    this.buildChrome();
+    this.bindEvents();
+    this.observe();
+    this.update();
+  }
+  SlideEngine.prototype.buildChrome=function(){
+    var bar=document.createElement('div');bar.className='deck-progress';document.body.appendChild(bar);this.bar=bar;
+    var dots=document.createElement('div');dots.className='deck-dots';var self=this;
+    this.slides.forEach(function(_,i){var d=document.createElement('button');d.className='deck-dot';d.title='Slide '+(i+1);d.onclick=function(){self.goTo(i);};dots.appendChild(d);});
+    document.body.appendChild(dots);this.dots=[].slice.call(dots.children);
+    var ctr=document.createElement('div');ctr.className='deck-counter';document.body.appendChild(ctr);this.counter=ctr;
+    var hints=document.createElement('div');hints.className='deck-hints';hints.textContent='← → or scroll to navigate';document.body.appendChild(hints);this.hints=hints;
+    this.hintTimer=setTimeout(function(){hints.classList.add('faded');},4000);
+  };
+  SlideEngine.prototype.bindEvents=function(){
+    var self=this;
+    document.addEventListener('keydown',function(e){
+      if(e.target.closest('input,textarea,[contenteditable]'))return;
+      if(['ArrowDown','ArrowRight',' ','PageDown'].indexOf(e.key)>-1){e.preventDefault();self.next();}
+      else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();self.prev();}
+      else if(e.key==='Home'){e.preventDefault();self.goTo(0);}
+      else if(e.key==='End'){e.preventDefault();self.goTo(self.total-1);}
+      self.fadeHints();
+    });
+    var tY;
+    this.deck.addEventListener('touchstart',function(e){tY=e.touches[0].clientY;},{passive:true});
+    this.deck.addEventListener('touchend',function(e){var dy=tY-e.changedTouches[0].clientY;if(Math.abs(dy)>50){dy>0?self.next():self.prev();}});
+  };
+  SlideEngine.prototype.observe=function(){
+    var self=this;
+    var obs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');self.current=self.slides.indexOf(entry.target);self.update();}});},{threshold:0.5});
+    this.slides.forEach(function(s){obs.observe(s);});
+  };
+  SlideEngine.prototype.goTo=function(i){this.slides[Math.max(0,Math.min(i,this.total-1))].scrollIntoView({behavior:'smooth'});};
+  SlideEngine.prototype.next=function(){if(this.current<this.total-1)this.goTo(this.current+1);};
+  SlideEngine.prototype.prev=function(){if(this.current>0)this.goTo(this.current-1);};
+  SlideEngine.prototype.update=function(){
+    this.bar.style.width=((this.current+1)/this.total*100)+'%';
+    var c=this.current;this.dots.forEach(function(d,i){d.classList.toggle('active',i===c);});
+    this.counter.textContent=(this.current+1)+' / '+this.total;
+  };
+  SlideEngine.prototype.fadeHints=function(){clearTimeout(this.hintTimer);this.hints.classList.add('faded');};
+
+  // Demo question interactivity
+  document.querySelectorAll('.demo-question').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.demo-question').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    new SlideEngine();
+  });
+</script>
+
+</body>
+</html>
