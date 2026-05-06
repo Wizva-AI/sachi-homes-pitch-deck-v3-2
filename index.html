@@ -2928,107 +2928,73 @@
 
       <div class="slide-number">13</div>
 
-      <div class="content content--wide" style="padding-top: 40px;">
+      <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 60px;">
 
         <!-- Header -->
-        <div class="section-header" style="margin-bottom: 36px;">
-          <span class="eyebrow">BUSINESS MODEL</span>
-          <h1 class="section-title">Flat fee. Buyer rebate.</h1>
-          <p class="body-md" style="white-space: nowrap;">Builders pay standard commission. Sachi keeps ₹1L flat. <strong style="color: var(--text);">The rest goes back to the buyer.</strong></p>
+        <div style="text-align: left; margin-bottom: 64px; width: 100%; margin-top: -40px;">
+          <span class="headline__prefix headline__prefix--accent">Business Model</span>
+          <h1 style="font-size: 38px; line-height: 1.15; font-weight: 500; letter-spacing: -0.5px; color: #fff; margin-top: 16px;">We make the same fee whichever home a buyer purchases.</h1>
         </div>
 
-        <!-- 3-card flow with arrows -->
-        <div class="flow-row" style="margin-bottom: 42px;">
+        <!-- Intro line -->
+        <p style="text-align: center; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.75); max-width: 620px; margin: 0 auto 36px;">Builder pays the channel commission they already pay. Sachi keeps a flat fee per buyer. The rest goes back to the buyer.</p>
+
+        <!-- Three-card flow with grid -->
+        <div style="display: grid; grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: stretch; gap: 0; max-width: 960px; width: 100%; margin: 0 auto 32px;">
 
           <!-- Card 1: Builder Pays -->
-          <div class="card" style="padding: 20px 24px; min-width: 220px; text-align: center;">
-            <div class="card-label">BUILDER PAYS</div>
-            <div class="stat-lg" style="color: var(--text); margin-bottom: 6px;">~2%</div>
-            <div class="body-xs">Standard channel<br>commission</div>
+          <div style="background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 28px 24px; text-align: center;">
+            <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px;">Builder Pays</p>
+            <p style="font-size: 36px; font-weight: 500; color: var(--accent); margin-bottom: 10px;">~2%</p>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4;">What they already pay the channel</p>
           </div>
 
           <!-- Arrow -->
-          <div class="flow-arrow">&rarr;</div>
+          <div style="display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 20px;">→</div>
 
-          <!-- Card 2: Sachi Keeps (Highlighted) -->
-          <div class="card card--accent" style="padding: 20px 24px; min-width: 220px; text-align: center;">
-            <div class="card-label card-label--accent">SACHI KEEPS</div>
-            <div class="stat-lg" style="margin-bottom: 6px;">₹1L flat</div>
-            <div class="body-xs" style="color: var(--text); font-weight: 500;">Advisory fee<br>per transaction</div>
+          <!-- Card 2: Sachi Keeps -->
+          <div style="background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 28px 24px; text-align: center;">
+            <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px;">Sachi Keeps</p>
+            <p style="font-size: 30px; font-weight: 500; color: var(--accent); line-height: 1.1; margin-bottom: 10px;">Flat slab fee</p>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4;">Locked at intake by buyer's budget</p>
           </div>
 
           <!-- Arrow -->
-          <div class="flow-arrow">&rarr;</div>
+          <div style="display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 20px;">→</div>
 
-          <!-- Card 3: Buyer Gets -->
-          <div class="card" style="padding: 20px 24px; min-width: 220px; text-align: center;">
-            <div class="card-label">BUYER GETS</div>
-            <div class="stat-lg" style="color: var(--text); margin-bottom: 6px;">The rest</div>
-            <div class="body-xs">Rebate on<br>closing</div>
+          <!-- Card 3: Buyer Gets (amber border) -->
+          <div style="background: rgba(255,255,255,0.06); border: 1.5px solid var(--accent); border-radius: 14px; padding: 28px 24px; text-align: center;">
+            <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px;">Buyer Gets</p>
+            <p style="font-size: 36px; font-weight: 500; color: var(--accent); margin-bottom: 10px;">The rest</p>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4;">Rebated at closing</p>
           </div>
 
         </div>
 
-        <!-- Two-column grid: Example + Revenue Stack -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; max-width: 800px; margin-left: auto; margin-right: auto;">
+        <!-- Summary line (accent colored) -->
+        <p style="text-align: center; font-size: 15px; color: var(--accent); font-weight: 500; margin: 0 0 36px;">Fee invariant within tier. Zero upsell incentive, by structure.</p>
 
-          <!-- Left: Example -->
-          <div class="card">
-            <div class="card-label card-label--accent">EXAMPLE — ₹1.5CR HOME</div>
-
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08);">
-                <span style="font-size: 13px; color: var(--text-dim);">Home price</span>
-                <span style="font-size: 15px; font-weight: 600; color: var(--text); font-family: var(--font-mono);">₹1.5Cr</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08);">
-                <span style="font-size: 13px; color: var(--text-dim);">Channel commission (~2%)</span>
-                <span style="font-size: 15px; font-weight: 600; color: var(--text); font-family: var(--font-mono);">₹3L</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.08);">
-                <span style="font-size: 13px; color: var(--accent); font-weight: 500;">Sachi keeps (flat fee)</span>
-                <span style="font-size: 15px; font-weight: 700; color: var(--accent); font-family: var(--font-mono);">₹1L</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px;">
-                <span style="font-size: 14px; color: var(--text); font-weight: 600;">Buyer rebate</span>
-                <span style="font-size: 18px; font-weight: 700; color: var(--text); font-family: var(--font-mono);">₹2L</span>
-              </div>
+        <!-- Single worked example with 3-column grid -->
+        <div style="background: rgba(0,0,0,0.18); border: 0.5px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 24px 32px; max-width: 620px; width: 100%; margin: 0 auto;">
+          <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 16px; text-align: center;">Example: ₹2Cr Close</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; text-align: center;">
+            <div>
+              <p style="font-size: 24px; font-weight: 500; color: #fff; margin-bottom: 4px;">₹4L</p>
+              <p style="font-size: 12px; color: rgba(255,255,255,0.6);">Builder pays</p>
+            </div>
+            <div style="border-left: 0.5px solid rgba(255,255,255,0.15); border-right: 0.5px solid rgba(255,255,255,0.15);">
+              <p style="font-size: 24px; font-weight: 500; color: var(--accent); margin-bottom: 4px;">₹2L</p>
+              <p style="font-size: 12px; color: rgba(255,255,255,0.6);">Sachi keeps</p>
+            </div>
+            <div>
+              <p style="font-size: 24px; font-weight: 500; color: #fff; margin-bottom: 4px;">₹2L</p>
+              <p style="font-size: 12px; color: rgba(255,255,255,0.6);">Buyer rebate</p>
             </div>
           </div>
-
-          <!-- Right: Revenue Stack -->
-          <div class="card">
-            <div class="card-label card-label--accent">REVENUE STACK</div>
-
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Core advisory</div>
-                <div style="font-size: 13px; color: var(--text-dim);">₹1L per transaction</div>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Home loan referral</div>
-                <div style="font-size: 13px; color: var(--text-dim);">0.25–0.5% of loan</div>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Legal & DD Pack</div>
-                <div style="font-size: 13px; color: var(--text-dim);">Priced separately</div>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                <div style="font-size: 14px; font-weight: 600; color: var(--text);">Interiors referral</div>
-                <div style="font-size: 13px; color: var(--text-dim);">3–5% of project</div>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        <!-- Bottom tagline with stats -->
-        <div style="text-align: center; padding-top: 8px; position: relative; top: 20px;">
-          <p style="font-size: 17px; font-weight: 600; color: var(--accent); margin-bottom: 12px; letter-spacing: -0.01em;">No commission bias. Aligned by structure.</p>
-          <p style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); line-height: 1.6; letter-spacing: 0.3px;">
-            ~175K txns/yr in top-7 ₹1Cr+ × ₹1L = ~₹1,750Cr advisory pool · ~₹175Cr ARR at 10% share
-          </p>
-        </div>
+        <!-- Adjacent revenue line -->
+        <p style="text-align: center; font-size: 15px; color: #fff; margin-top: 28px;">Adjacent revenue: home loan referral, legal & DD, interiors. Transparent, opt-in, never gated on advice.</p>
 
       </div>
 
