@@ -52,13 +52,15 @@
     left: 0;
     padding: clamp(32px, 5vh, 70px) clamp(48px, 8vw, 140px);
     opacity: 0;
-    transition: opacity 0.4s ease;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
   }
 
   
   .slide.active {
     display: flex;
     opacity: 1;
+    visibility: visible;
   }
 
   .slide--hero {
@@ -119,8 +121,8 @@
     bottom: clamp(24px, 4vh, 48px);
     left: 0;
     right: 0;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 400px 1fr;
     align-items: center;
     padding: 0 clamp(32px, 5vw, 80px);
   }
@@ -129,6 +131,11 @@
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--text-muted);
+    text-align: left;
+  }
+
+  .footer__item:last-child {
+    text-align: right;
   }
 
   /* Navigation dots */
@@ -1555,14 +1562,6 @@
     margin-top: 22px;
   }
 
-  .footer__left, .footer__right {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    color: var(--text-muted);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
 
   /* ---------- UTILITIES ---------- */
   .gap-12 { gap: 12px; }
@@ -1605,6 +1604,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -1684,9 +1684,9 @@
       </div>
 
       <div class="footer">
-        <span class="footer__left">Pre-Seed 2026</span>
-        <div class="footer__dots"></div>
-        <span class="footer__right">sachi.homes</span>
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
+        <span class="footer__item">sachi.homes</span>
       </div>
 
     </div>
@@ -1770,10 +1770,10 @@
           <p style="text-align: center; margin-top: 32px; font-size: clamp(23px, 2.6vw, 31px); font-weight: 700; color: var(--accent);">So buyers DIY their research. And still get it wrong!</p>
         </div>
       </div>
-      </div>
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -1851,6 +1851,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -1994,6 +1995,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -2202,6 +2204,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -2288,6 +2291,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -2495,6 +2499,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
     </div>
@@ -2584,9 +2589,9 @@
       </div>
 
       <div class="footer">
-        <span class="footer__left">Pre-Seed 2026</span>
-        <div class="footer__dots"></div>
-        <span class="footer__right">sachi.homes</span>
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
+        <span class="footer__item">sachi.homes</span>
       </div>
 
     </div>
@@ -2685,6 +2690,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
 
@@ -2749,6 +2755,7 @@
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
         <span class="footer__item">sachi.homes</span>
       </div>
 
@@ -2849,9 +2856,9 @@
       </div>
 
       <div class="footer">
-        <span class="footer__left">Pre-Seed 2026</span>
-        <div class="footer__dots"></div>
-        <span class="footer__right">sachi.homes</span>
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
+        <span class="footer__item">sachi.homes</span>
       </div>
 
     </div>
@@ -2909,9 +2916,9 @@
       </div>
 
       <div class="footer">
-        <span class="footer__left">Pre-Seed 2026</span>
-        <div class="footer__dots"></div>
-        <span class="footer__right">sachi.homes</span>
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
+        <span class="footer__item">sachi.homes</span>
       </div>
 
     </div>
@@ -3009,9 +3016,9 @@
       </div>
 
       <div class="footer">
-        <span class="footer__left">Pre-Seed 2026</span>
-        <div class="footer__dots"></div>
-        <span class="footer__right">sachi.homes</span>
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
+        <span class="footer__item">sachi.homes</span>
       </div>
 
     </div>
@@ -3162,9 +3169,9 @@
       </div>
 
       <div class="footer">
-        <span class="footer__left">Pre-Seed 2026</span>
-        <div class="footer__dots"></div>
-        <span class="footer__right">sachi.homes</span>
+        <span class="footer__item">Pre-Seed 2026</span>
+        <span class="footer__item"></span>
+        <span class="footer__item">sachi.homes</span>
       </div>
 
     </div>
