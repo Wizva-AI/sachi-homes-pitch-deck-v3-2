@@ -89,7 +89,7 @@
     left: clamp(32px, 5vw, 80px);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: clamp(8px, 1vw, 10px);
   }
 
   .company-logo__icon {
@@ -611,7 +611,7 @@
     padding: clamp(22px, 2.8vw, 32px);
     border-top: 3px solid var(--accent);
     background: rgba(255, 255, 255, 0.04);
-    border-radius: 8px;
+    border-radius: clamp(6px, 0.8vw, 8px);
     text-align: center;
   }
 
@@ -704,7 +704,7 @@
     padding: clamp(20px, 2.5vw, 28px);
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border-radius: clamp(8px, 1.2vw, 12px);
     transition: all 0.3s ease;
   }
 
@@ -718,7 +718,7 @@
     width: 48px;
     height: 48px;
     background: rgba(254, 174, 14, 0.15);
-    border-radius: 12px;
+    border-radius: clamp(8px, 1.2vw, 12px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -797,7 +797,7 @@
     display: flex;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
+    border-radius: clamp(6px, 0.8vw, 8px);
     overflow: hidden;
     z-index: 10;
   }
@@ -904,7 +904,7 @@
     border-bottom: 1px solid #e8edf3;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: clamp(8px, 1vw, 10px);
     flex-shrink: 0;
   }
 
@@ -1044,7 +1044,7 @@
 
   .use-case-chip {
     padding: clamp(12px, 1.2vw, 18px) clamp(16px, 1.6vw, 24px);
-    border-radius: 12px;
+    border-radius: clamp(8px, 1.2vw, 12px);
     border: 2px solid rgba(255, 255, 255, 0.18);
     background: rgba(255, 255, 255, 0.06);
     color: rgba(255, 255, 255, 0.7);
@@ -1176,12 +1176,12 @@
   .card {
     background: rgba(255, 255, 255, 0.04);
     border: 0.5px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
+    border-radius: clamp(8px, 1.2vw, 12px);
     padding: 24px 26px;
   }
 
   .card--lg { padding: 28px 32px; border-radius: 14px; }
-  .card--sm { padding: 18px 20px; }
+  .card--sm { padding: clamp(14px, 1.8vh, 18px) clamp(16px, 2vw, 20px); }
 
   .card--accent {
     background: rgba(254, 174, 14, 0.10);
@@ -1206,8 +1206,8 @@
   .milestone-card {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 14px 16px;
+    border-radius: clamp(8px, 1.2vw, 12px);
+    padding: clamp(10px, 1.4vh, 14px) clamp(12px, 1.6vw, 16px);
     display: flex;
     flex-direction: column;
     backdrop-filter: blur(4px);
@@ -1215,10 +1215,10 @@
 
   .moat-row {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: clamp(150px, 20vw, 200px) 1fr;
     align-items: center;
-    gap: 32px;
-    padding: 24px 0;
+    gap: clamp(16px, 3vw, 32px);
+    padding: clamp(16px, 2.5vh, 24px) 0;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
@@ -1250,7 +1250,7 @@
   .stat-sm { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.2; }
 
   .moat-title {
-    font-size: 24px;
+    font-size: clamp(18px, 2.5vw, 24px);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.018em;
@@ -1269,7 +1269,7 @@
 
   .card-label--accent { color: var(--accent); }
 
-  .body-lg { font-size: 18px; line-height: 1.5; color: var(--text-dim); }
+  .body-lg { font-size: clamp(14px, 1.8vw, 18px); line-height: 1.5; color: var(--text-dim); }
   .body-md { font-size: 15px; line-height: 1.5; color: var(--text-dim); }
   .body-sm { font-size: 14px; line-height: 1.5; color: var(--text-dim); }
   .body-xs { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
@@ -1302,7 +1302,7 @@
   .funnel-box {
     background: linear-gradient(180deg, rgba(254, 174, 14, 0.15) 0%, rgba(254, 174, 14, 0.30) 100%);
     border: 1px solid var(--accent);
-    border-radius: 8px;
+    border-radius: clamp(6px, 0.8vw, 8px);
     padding: 14px 24px;
     min-width: 120px;
   }
@@ -1336,8 +1336,8 @@
   /* ---------- FUNDS BAR (Slide 14) ---------- */
   .funds-bar {
     display: flex;
-    height: 38px;
-    border-radius: 8px;
+    height: clamp(30px, 3.8vh, 38px);
+    border-radius: clamp(6px, 0.8vw, 8px);
     overflow: hidden;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     margin-bottom: 16px;
@@ -1361,14 +1361,14 @@
   .legend-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px 22px;
+    gap: clamp(8px, 1vh, 10px) clamp(16px, 2.2vw, 22px);
   }
 
   .legend-item {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
-    font-size: 12.5px;
+    gap: clamp(7px, 0.9vw, 9px);
+    font-size: clamp(11px, 1.25vw, 12.5px);
     line-height: 1.35;
   }
 
@@ -1414,12 +1414,12 @@
   .seed-trigger {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: clamp(8px, 1vw, 10px);
     background: rgba(245, 165, 36, 0.14);
     border: 1px solid rgba(245, 165, 36, 0.4);
     border-radius: 999px;
-    padding: 9px 16px;
-    font-size: 12px;
+    padding: clamp(7px, 0.9vh, 9px) clamp(12px, 1.6vw, 16px);
+    font-size: clamp(10px, 1.2vw, 12px);
     font-weight: 600;
     color: var(--text-dim);
   }
@@ -1431,7 +1431,7 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: clamp(6px, 0.8vw, 8px);
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.15);
     font-size: 16px;
@@ -1529,19 +1529,19 @@
   /* ---------- MILESTONE (Slide 14) ---------- */
   .milestone__num {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: clamp(8px, 1vw, 10px);
     font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.18em;
-    margin-bottom: 6px;
+    margin-bottom: clamp(4px, 0.6vh, 6px);
   }
 
   .milestone__headline {
-    font-size: 22px;
+    font-size: clamp(18px, 2.2vw, 22px);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.05;
-    margin-bottom: 6px;
+    margin-bottom: clamp(4px, 0.6vh, 6px);
     color: var(--text);
   }
 
@@ -1559,7 +1559,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 22px;
+    margin-top: clamp(16px, 2.2vh, 22px);
   }
 
 
@@ -1646,7 +1646,7 @@
 
           <!-- Atul Anand (COO) -->
           <div style="text-align: left; background: rgba(255,255,255,0.03); padding: clamp(20px, 3vw, 32px); border-radius: 16px; border: 1px solid rgba(254, 174, 14, 0.1);">
-            <div style="width: clamp(120px, 15vw, 180px); height: clamp(120px, 15vw, 180px); background: rgba(255,255,255,0.1); border-radius: 12px; margin: 0 auto clamp(12px, 2vh, 20px); overflow: hidden;">
+            <div style="width: clamp(120px, 15vw, 180px); height: clamp(120px, 15vw, 180px); background: rgba(255,255,255,0.1); border-radius: clamp(8px, 1.2vw, 12px); margin: 0 auto clamp(12px, 2vh, 20px); overflow: hidden;">
               <img src="logos/atul.png" alt="Atul Anand" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 300; color: var(--text); margin-bottom: 20px; text-align: center;">Atul Anand (COO)</h3>
@@ -1655,13 +1655,13 @@
               <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>IIT Kharagpur + ISB; 10+ yrs building/scaling B2C products</li>
             </ul>
             <div style="text-align: center; padding-top: clamp(12px, 2vh, 20px);">
-              <img src="logos/atul-companies.png" alt="IIT KGP, ISB, MediBuddy, Bharat Matrimony" style="max-width: 240px; height: auto; border-radius: 8px;">
+              <img src="logos/atul-companies.png" alt="IIT KGP, ISB, MediBuddy, Bharat Matrimony" style="max-width: 240px; height: auto; border-radius: clamp(6px, 0.8vw, 8px);">
             </div>
           </div>
 
           <!-- Sreejith K (CEO) -->
           <div style="text-align: left; background: rgba(255,255,255,0.03); padding: clamp(20px, 3vw, 32px); border-radius: 16px; border: 1px solid rgba(254, 174, 14, 0.1);">
-            <div style="width: clamp(120px, 15vw, 180px); height: clamp(120px, 15vw, 180px); background: rgba(255,255,255,0.1); border-radius: 12px; margin: 0 auto clamp(12px, 2vh, 20px); overflow: hidden;">
+            <div style="width: clamp(120px, 15vw, 180px); height: clamp(120px, 15vw, 180px); background: rgba(255,255,255,0.1); border-radius: clamp(8px, 1.2vw, 12px); margin: 0 auto clamp(12px, 2vh, 20px); overflow: hidden;">
               <img src="logos/sreejith.png" alt="Sreejith K" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 300; color: var(--text); margin-bottom: 20px; text-align: center;">Sreejith K (CEO)</h3>
@@ -1670,13 +1670,13 @@
               <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>10 years expertise leading products @ scaled B2B & deep-tech startups</li>
             </ul>
             <div style="text-align: center; padding-top: clamp(12px, 2vh, 20px);">
-              <img src="logos/sreejith-companies.png" alt="Avataar, Akridata, Scapic, Exotel" style="max-width: 240px; height: auto; border-radius: 8px;">
+              <img src="logos/sreejith-companies.png" alt="Avataar, Akridata, Scapic, Exotel" style="max-width: 240px; height: auto; border-radius: clamp(6px, 0.8vw, 8px);">
             </div>
           </div>
 
           <!-- Siddharth Pai (CTO) -->
           <div style="text-align: left; background: rgba(255,255,255,0.03); padding: clamp(20px, 3vw, 32px); border-radius: 16px; border: 1px solid rgba(254, 174, 14, 0.1);">
-            <div style="width: clamp(120px, 15vw, 180px); height: clamp(120px, 15vw, 180px); background: rgba(255,255,255,0.1); border-radius: 12px; margin: 0 auto clamp(12px, 2vh, 20px); overflow: hidden;">
+            <div style="width: clamp(120px, 15vw, 180px); height: clamp(120px, 15vw, 180px); background: rgba(255,255,255,0.1); border-radius: clamp(8px, 1.2vw, 12px); margin: 0 auto clamp(12px, 2vh, 20px); overflow: hidden;">
               <img src="logos/siddharth.png" alt="Siddharth Pai" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <h3 style="font-size: clamp(18px, 2vw, 24px); font-weight: 300; color: var(--text); margin-bottom: 20px; text-align: center;">Siddharth Pai (CTO)</h3>
@@ -1686,7 +1686,7 @@
               <li style="font-size: 14px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 8px; line-height: 1.5;"><span style="position: absolute; left: 0; color: var(--accent);">•</span>Founding Team at Scapic [Flipkart Acquired 3D Startup]</li>
             </ul>
             <div style="text-align: center; padding-top: clamp(12px, 2vh, 20px);">
-              <img src="logos/siddharth-companies.png" alt="WazirX, Coverfox, Scapic, Exotel" style="max-width: 240px; height: auto; border-radius: 8px;">
+              <img src="logos/siddharth-companies.png" alt="WazirX, Coverfox, Scapic, Exotel" style="max-width: 240px; height: auto; border-radius: clamp(6px, 0.8vw, 8px);">
             </div>
           </div>
 
@@ -1737,19 +1737,19 @@
           <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; font-size: clamp(12px, 1.2vw, 16px);">
 
             <!-- Header Row -->
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
+            <div style="padding: clamp(14px, 1.8vh, 18px) clamp(16px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
               <p style="font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.2;">#2nd most spammed & misleading ads sector</p>
             </div>
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+            <div style="padding: clamp(14px, 1.8vh, 18px) clamp(16px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
               <p style="font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.2;">Buyers already asking strangers online for advice</p>
             </div>
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+            <div style="padding: clamp(14px, 1.8vh, 18px) clamp(16px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
               <p style="font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.2;">Buyers lack expertise to completely verify what they're buying</p>
             </div>
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+            <div style="padding: clamp(14px, 1.8vh, 18px) clamp(16px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
               <p style="font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.2;">54% won't buy from same developer again</p>
             </div>
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+            <div style="padding: clamp(14px, 1.8vh, 18px) clamp(16px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
               <p style="font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.2;">5 Lakh families stuck in stalled projects</p>
             </div>
 
@@ -2027,55 +2027,55 @@
       <!-- Single variant: Evidence Table Style -->
       <div class="variant-content active" data-variant-content="staircase">
         <div class="content content--wide" style="padding-top: 0;">
-          <div class="headline" style="margin-top: 5px; margin-bottom: 56px; text-align: left; position: relative; top: -25px;">
+          <div class="headline" style="margin-top: clamp(3px, 0.5vh, 5px); margin-bottom: clamp(32px, 5vh, 56px); text-align: left; position: relative; top: clamp(-15px, -2vh, -25px);">
             <span class="headline__prefix headline__prefix--accent">Timing</span>
-            <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -1px; color: #fff; margin-top: 20px; max-width: 1400px; text-align: left;">Home buyer persona is shifting and <span style="color: var(--accent);">they trust AI already.</span><br><br>Data and AI make unbiased advice <span style="color: var(--accent);">feasible, scalable, and economical.</span></h1>
+            <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -1px; color: #fff; margin-top: clamp(12px, 2vh, 20px); max-width: 1400px; text-align: left;">Home buyer persona is shifting and <span style="color: var(--accent);">they trust AI already.</span><br><br>Data and AI make unbiased advice <span style="color: var(--accent);">feasible, scalable, and economical.</span></h1>
           </div>
 
           <!-- Evidence Table - 3 columns -->
-          <div style="margin-top: auto; padding-top: 20px;">
-            <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 2.5px; color: rgba(255,255,255,0.7); text-transform: uppercase; margin-bottom: 20px;">WHY THIS IS THE MOMENT</p>
+          <div style="margin-top: auto; padding-top: clamp(12px, 2vh, 20px);">
+            <p style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 11px); letter-spacing: clamp(1.5px, 0.2vw, 2.5px); color: rgba(255,255,255,0.7); text-transform: uppercase; margin-bottom: clamp(12px, 2vh, 20px);">WHY THIS IS THE MOMENT</p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0;">
 
               <!-- Header Row -->
-              <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
-                <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin: 0 0 8px; font-weight: 600;">DATA</p>
-                <p style="font-size: 16px; font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">Primary Residential data is organised.</p>
+              <div style="padding: clamp(12px, 1.8vh, 18px) clamp(14px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
+                <p style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); letter-spacing: clamp(1.5px, 0.2vw, 2px); color: var(--accent); text-transform: uppercase; margin: 0 0 clamp(6px, 0.8vh, 8px); font-weight: 600;">DATA</p>
+                <p style="font-size: clamp(14px, 1.6vw, 16px); font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">Primary Residential data is organised.</p>
               </div>
-              <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
-                <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin: 0 0 8px; font-weight: 600;">BUYER SHIFT</p>
-                <p style="font-size: 16px; font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">The home buyer persona is shifting.</p>
+              <div style="padding: clamp(12px, 1.8vh, 18px) clamp(14px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+                <p style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); letter-spacing: clamp(1.5px, 0.2vw, 2px); color: var(--accent); text-transform: uppercase; margin: 0 0 clamp(6px, 0.8vh, 8px); font-weight: 600;">BUYER SHIFT</p>
+                <p style="font-size: clamp(14px, 1.6vw, 16px); font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">The home buyer persona is shifting.</p>
               </div>
-              <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
-                <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin: 0 0 8px; font-weight: 600;">AI ADOPTION & TRUST</p>
-                <p style="font-size: 16px; font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">Buyers already trust AI.</p>
+              <div style="padding: clamp(12px, 1.8vh, 18px) clamp(14px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+                <p style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); letter-spacing: clamp(1.5px, 0.2vw, 2px); color: var(--accent); text-transform: uppercase; margin: 0 0 clamp(6px, 0.8vh, 8px); font-weight: 600;">AI ADOPTION & TRUST</p>
+                <p style="font-size: clamp(14px, 1.6vw, 16px); font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">Buyers already trust AI.</p>
               </div>
-              <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
-                <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin: 0 0 8px; font-weight: 600;">AI CAPABILITY + ECONOMICS</p>
-                <p style="font-size: 16px; font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">Capability & Economics finally work.</p>
+              <div style="padding: clamp(12px, 1.8vh, 18px) clamp(14px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+                <p style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); letter-spacing: clamp(1.5px, 0.2vw, 2px); color: var(--accent); text-transform: uppercase; margin: 0 0 clamp(6px, 0.8vh, 8px); font-weight: 600;">AI CAPABILITY + ECONOMICS</p>
+                <p style="font-size: clamp(14px, 1.6vw, 16px); font-weight: 300; color: #fff; margin: 0; line-height: 1.2;">Capability & Economics finally work.</p>
               </div>
 
               <!-- Detail Row -->
-              <div style="padding: 24px 20px; background: rgba(255,255,255,0.02);">
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• Unified RERA (Sept 2025): 1.43L+ projects, 35 States/UTs.</p>
-                <p style="font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 10px;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[1]</a></p>
+              <div style="padding: clamp(16px, 2.4vh, 24px) clamp(14px, 2vw, 20px); background: rgba(255,255,255,0.02);">
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• Unified RERA (Sept 2025): 1.43L+ projects, 35 States/UTs.</p>
+                <p style="font-size: clamp(9px, 1vw, 10px); color: rgba(255,255,255,0.4); margin-top: clamp(8px, 1vh, 10px);"><a href="https://rera.mohua.gov.in" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[1]</a></p>
               </div>
-              <div style="padding: 24px 20px; border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• Millennials + Gen Z projected to drive ~60% of new home purchases by 2030.</p>
-                <p style="font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 10px;"><a href="https://www.bignewsnetwork.com/news/274884087/by-2030-60-of-new-home-buyers-will-be-millennials-and-gen-z-in-india-jll-report" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[2]</a></p>
+              <div style="padding: clamp(16px, 2.4vh, 24px) clamp(14px, 2vw, 20px); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• Millennials + Gen Z projected to drive ~60% of new home purchases by 2030.</p>
+                <p style="font-size: clamp(9px, 1vw, 10px); color: rgba(255,255,255,0.4); margin-top: clamp(8px, 1vh, 10px);"><a href="https://www.bignewsnetwork.com/news/274884087/by-2030-60-of-new-home-buyers-will-be-millennials-and-gen-z-in-india-jll-report" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[2]</a></p>
               </div>
-              <div style="padding: 24px 20px; border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0 0 6px; line-height: 1.5;">• India is #1 AI assistant market. 19% of global users.</p>
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0 0 6px; line-height: 1.5;">• 64% already use AI in purchase journey.</p>
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• >60% trust GenAI answers globally.</p>
-                <p style="font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 10px;"><a href="https://techcrunch.com/2026/02/24/india-ai-boom-pushes-firms-to-trade-near-term-revenue-for-users/" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[3]</a> <a href="https://www.bcg.com/publications/2026/consumers-trust-ai-to-buy-better-brands-must-adapt" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[4]</a></p>
+              <div style="padding: clamp(16px, 2.4vh, 24px) clamp(14px, 2vw, 20px); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0 0 clamp(4px, 0.6vh, 6px); line-height: 1.5;">• India is #1 AI assistant market. 19% of global users.</p>
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0 0 clamp(4px, 0.6vh, 6px); line-height: 1.5;">• 64% already use AI in purchase journey.</p>
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• >60% trust GenAI answers globally.</p>
+                <p style="font-size: clamp(9px, 1vw, 10px); color: rgba(255,255,255,0.4); margin-top: clamp(8px, 1vh, 10px);"><a href="https://techcrunch.com/2026/02/24/india-ai-boom-pushes-firms-to-trade-near-term-revenue-for-users/" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[3]</a> <a href="https://www.bcg.com/publications/2026/consumers-trust-ai-to-buy-better-brands-must-adapt" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[4]</a></p>
               </div>
-              <div style="padding: 24px 20px; border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0 0 6px; line-height: 1.5;">• ~280× drop in reasoning costs in 2 years.</p>
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0 0 6px; line-height: 1.5;">• Voice AI at sub-500ms latency in 11 Indian languages.</p>
-                <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• AI agents' autonomous task length is doubling every ~4 months.</p>
-                <p style="font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 10px;"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[5]</a> <a href="https://www.sarvam.ai" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[6]</a> <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[7]</a></p>
+              <div style="padding: clamp(16px, 2.4vh, 24px) clamp(14px, 2vw, 20px); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0 0 clamp(4px, 0.6vh, 6px); line-height: 1.5;">• ~280× drop in reasoning costs in 2 years.</p>
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0 0 clamp(4px, 0.6vh, 6px); line-height: 1.5;">• Voice AI at sub-500ms latency in 11 Indian languages.</p>
+                <p style="font-size: clamp(11px, 1.2vw, 12px); color: rgba(255,255,255,0.6); margin: 0; line-height: 1.5;">• AI agents' autonomous task length is doubling every ~4 months.</p>
+                <p style="font-size: clamp(9px, 1vw, 10px); color: rgba(255,255,255,0.4); margin-top: clamp(8px, 1vh, 10px);"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[5]</a> <a href="https://www.sarvam.ai" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[6]</a> <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" style="color: rgba(255,255,255,0.4); text-decoration: none;">[7]</a></p>
               </div>
 
             </div>
@@ -2090,24 +2090,24 @@
           <!-- LEFT: Hero Number -->
           <div>
             <h1 style="font-size: clamp(72px, 11vw, 140px); font-weight: 800; letter-spacing: -4px; line-height: 0.9; color: var(--accent); text-shadow: 0 0 80px rgba(254, 174, 14, 0.4); margin: 0;">₹1.4 Crore.</h1>
-            <p style="font-size: clamp(16px, 2vw, 22px); font-weight: 500; color: var(--text); line-height: 1.5; margin-top: 24px;">That's the full-year AI cost of giving every under-35 first-home buyer in India a 30-minute voice advisory session in their own language. In 2022, the same service would have been <strong style="color: var(--accent);">structurally impossible at any price.</strong></p>
-            <div style="margin-top: 24px; padding: 16px 20px; background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;">
+            <p style="font-size: clamp(16px, 2vw, 22px); font-weight: 500; color: var(--text); line-height: 1.5; margin-top: clamp(16px, 2.4vh, 24px);">That's the full-year AI cost of giving every under-35 first-home buyer in India a 30-minute voice advisory session in their own language. In 2022, the same service would have been <strong style="color: var(--accent);">structurally impossible at any price.</strong></p>
+            <div style="margin-top: clamp(16px, 2.4vh, 24px); padding: clamp(12px, 1.6vh, 16px) clamp(14px, 2vw, 20px); background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;">
               <p style="font-family: var(--font-mono); font-size: clamp(12px, 1.2vw, 14px); color: var(--text-dim); line-height: 1.6; margin: 0;">~2.5L under-35 first-home buyers × 30-min voice × current prices = <strong style="color: var(--accent);">~₹1.4 cr/year</strong><br>Less than one sales director's compensation. Voice session: ~₹55–60.</p>
-              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">Anarock, JLL, Knight Frank 2025 + Epoch AI</p>
+              <p style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 9px); color: var(--text-muted); margin-top: clamp(8px, 1vh, 10px);">Anarock, JLL, Knight Frank 2025 + Epoch AI</p>
             </div>
           </div>
 
           <!-- RIGHT: Supporting Cards -->
           <div style="display: flex; flex-direction: column; gap: clamp(16px, 2vh, 24px);">
-            <div style="padding: clamp(18px, 2.2vh, 24px); background: rgba(255, 255, 255, 0.04); border-top: 3px solid var(--accent); border-radius: 8px;">
-              <span style="display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;">The Buyer</span>
+            <div style="padding: clamp(18px, 2.2vh, 24px); background: rgba(255, 255, 255, 0.04); border-top: 3px solid var(--accent); border-radius: clamp(6px, 0.8vw, 8px);">
+              <span style="display: inline-block; font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); font-weight: 600; letter-spacing: clamp(0.3px, 0.05vw, 0.5px); text-transform: uppercase; color: var(--bg); background: var(--accent); padding: clamp(3px, 0.4vh, 4px) clamp(8px, 1vw, 10px); border-radius: 4px; margin-bottom: clamp(10px, 1.2vh, 12px);">The Buyer</span>
               <p style="font-size: clamp(14px, 1.5vw, 17px); font-weight: 600; color: var(--text); line-height: 1.4; margin: 0;">90–95% millennial+GenZ; 72% apply online; 81% distrust builder prices</p>
-              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">BASIC × Paytm 2025, ANAROCK H1 2025</p>
+              <p style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 9px); color: var(--text-muted); margin-top: clamp(8px, 1vh, 10px);">BASIC × Paytm 2025, ANAROCK H1 2025</p>
             </div>
-            <div style="padding: clamp(18px, 2.2vh, 24px); background: rgba(255, 255, 255, 0.04); border-top: 3px solid var(--accent); border-radius: 8px;">
-              <span style="display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;">The Data</span>
+            <div style="padding: clamp(18px, 2.2vh, 24px); background: rgba(255, 255, 255, 0.04); border-top: 3px solid var(--accent); border-radius: clamp(6px, 0.8vw, 8px);">
+              <span style="display: inline-block; font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); font-weight: 600; letter-spacing: clamp(0.3px, 0.05vw, 0.5px); text-transform: uppercase; color: var(--bg); background: var(--accent); padding: clamp(3px, 0.4vh, 4px) clamp(8px, 1vw, 10px); border-radius: 4px; margin-bottom: clamp(10px, 1.2vh, 12px);">The Data</span>
               <p style="font-size: clamp(14px, 1.5vw, 17px); font-weight: 600; color: var(--text); line-height: 1.4; margin: 0;">1.43L+ projects, 35 States/UTs unified Sept 4, 2025. SC: machine-readable by end-2026</p>
-              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
+              <p style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 9px); color: var(--text-muted); margin-top: 10px;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
             </div>
           </div>
         </div>
@@ -2116,32 +2116,32 @@
       <!-- VARIANT 05: CONTRARIAN BET -->
       <div class="variant-content" data-variant-content="contrarian">
         <div class="content content--wide" style="padding-top: 0;">
-          <div class="headline" style="margin-bottom: 40px; text-align: center;">
+          <div class="headline" style="margin-bottom: clamp(28px, 4vh, 40px); text-align: center;">
             <span class="headline__prefix headline__prefix--accent">Timing</span>
             <h1 class="headline__main headline__main--smaller">Proptech Is a Graveyard. This Is Why That's the Wrong Read in 2026.</h1>
-            <p style="margin-top: 20px; font-size: clamp(14px, 1.5vw, 17px); color: var(--text-dim); font-weight: 500;">The 2015 playbook - classifieds, leads, broker commissions - deserved to die. What's possible in 2026 is a different species.</p>
+            <p style="margin-top: clamp(14px, 2vh, 20px); font-size: clamp(14px, 1.5vw, 17px); color: var(--text-dim); font-weight: 500;">The 2015 playbook - classifieds, leads, broker commissions - deserved to die. What's possible in 2026 is a different species.</p>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: clamp(20px, 3vh, 28px);">
             <!-- Skeptic 1 -->
-            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: 8px;">
-              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: 12px;">"Indian buyers don't pay for advice."</p>
+            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: clamp(6px, 0.8vw, 8px);">
+              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: clamp(10px, 1.2vh, 12px);">"Indian buyers don't pay for advice."</p>
               <p style="font-size: clamp(14px, 1.5vw, 17px); color: var(--text); font-weight: 600; line-height: 1.5;">They didn't when the product was listings. Adjacent verticals prove they pay for trust: <strong style="color: var(--accent);">Zerodha</strong> (stocks), <strong style="color: var(--accent);">Policybazaar</strong> (insurance), <strong style="color: var(--accent);">Jar</strong> (35M users, profitable FY25)</p>
-              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">TechCrunch, Fi Money 2025</p>
+              <p style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 9px); color: var(--text-muted); margin-top: clamp(8px, 1vh, 10px);">TechCrunch, Fi Money 2025</p>
             </div>
 
             <!-- Skeptic 2 -->
-            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: 8px;">
-              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: 12px;">"Proptech margins are broker-thin."</p>
+            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: clamp(6px, 0.8vw, 8px);">
+              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: clamp(10px, 1.2vh, 12px);">"Proptech margins are broker-thin."</p>
               <p style="font-size: clamp(14px, 1.5vw, 17px); color: var(--text); font-weight: 600; line-height: 1.5;">True when humans gave advice. At <strong style="color: var(--accent);">~₹60/voice session</strong>, advisory = software margins. Full-year cost to serve 1M buyers: <strong style="color: var(--accent);">~₹1.4 cr</strong>. EliseAI (US): $2.2B valuation, >$100M ARR.</p>
-              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;">Epoch AI, SiliconAngle Aug 2025</p>
+              <p style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 9px); color: var(--text-muted); margin-top: clamp(8px, 1vh, 10px);">Epoch AI, SiliconAngle Aug 2025</p>
             </div>
 
             <!-- Skeptic 3 -->
-            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: 8px;">
-              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: 12px;">"RERA data is a mess no one will clean."</p>
+            <div style="padding: clamp(20px, 2.5vw, 28px); background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); border-radius: clamp(6px, 0.8vw, 8px);">
+              <p style="font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted); text-decoration: line-through; opacity: 0.6; margin-bottom: clamp(10px, 1.2vh, 12px);">"RERA data is a mess no one will clean."</p>
               <p style="font-size: clamp(14px, 1.5vw, 17px); color: var(--text); font-weight: 600; line-height: 1.5;">Was. As of Sept 4, 2025 MoHUA consolidated <strong style="color: var(--accent);">1.43L+ projects</strong> into unified portal. SC Nov 2025: machine-readable quarterly reports by end-2026.</p>
-              <p style="font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 10px;"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
+              <p style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 9px); color: var(--text-muted); margin-top: clamp(8px, 1vh, 10px);"><a href="https://rera.mohua.gov.in" target="_blank" style="color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted);">rera.mohua.gov.in</a></p>
             </div>
           </div>
         </div>
@@ -2153,61 +2153,61 @@
           <div class="headline headline--spacing" style="text-align: center;">
             <span class="headline__prefix headline__prefix--accent">Timing</span>
             <h1 class="headline__main headline__main--smaller">India's Trust-Layer Pattern. Homes Are Next.</h1>
-            <p style="margin-top: 20px; font-size: clamp(14px, 1.5vw, 17px); color: var(--text-dim); font-weight: 500;">Every consumer category in India that matters was built when technology made honesty cheaper than deception. <span style="color: var(--accent); font-weight: 700;">Homes are the last big one left.</span></p>
+            <p style="margin-top: clamp(14px, 2vh, 20px); font-size: clamp(14px, 1.5vw, 17px); color: var(--text-dim); font-weight: 500;">Every consumer category in India that matters was built when technology made honesty cheaper than deception. <span style="color: var(--accent); font-weight: 700;">Homes are the last big one left.</span></p>
           </div>
 
           <!-- Timeline -->
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); margin-top: clamp(32px, 5vh, 48px);">
             <!-- Zerodha -->
-            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center;">
-              <div style="width: 48px; height: 48px; margin: 0 auto 14px; background: rgba(19, 100, 252, 0.2); border: 2px solid rgba(19, 100, 252, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;">📈</div>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2010s · STOCKS</span>
-              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: 10px 0; letter-spacing: -0.3px;">Zerodha / Groww</h3>
-              <p style="font-size: 12px; color: var(--text-dim); line-height: 1.4;">Mobile + dematerialization killed the conflicted sub-broker</p>
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.2vw, 24px); text-align: center;">
+              <div style="width: clamp(40px, 4.8vw, 48px); height: clamp(40px, 4.8vw, 48px); margin: 0 auto clamp(10px, 1.4vh, 14px); background: rgba(19, 100, 252, 0.2); border: 2px solid rgba(19, 100, 252, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(18px, 2.2vw, 22px);">📈</div>
+              <span style="font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); font-weight: 600; color: var(--accent);">2010s · STOCKS</span>
+              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: clamp(8px, 1vh, 10px) 0; letter-spacing: -0.3px;">Zerodha / Groww</h3>
+              <p style="font-size: clamp(11px, 1.2vw, 12px); color: var(--text-dim); line-height: 1.4;">Mobile + dematerialization killed the conflicted sub-broker</p>
             </div>
 
             <!-- Policybazaar -->
-            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center;">
-              <div style="width: 48px; height: 48px; margin: 0 auto 14px; background: rgba(71, 14, 253, 0.2); border: 2px solid rgba(71, 14, 253, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;">🛡️</div>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2014 · INSURANCE</span>
-              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: 10px 0; letter-spacing: -0.3px;">Policybazaar</h3>
-              <p style="font-size: 12px; color: var(--text-dim); line-height: 1.4;">Aggregated data exposed policy asymmetries</p>
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.2vw, 24px); text-align: center;">
+              <div style="width: clamp(40px, 4.8vw, 48px); height: clamp(40px, 4.8vw, 48px); margin: 0 auto clamp(10px, 1.4vh, 14px); background: rgba(71, 14, 253, 0.2); border: 2px solid rgba(71, 14, 253, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(18px, 2.2vw, 22px);">🛡️</div>
+              <span style="font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); font-weight: 600; color: var(--accent);">2014 · INSURANCE</span>
+              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: clamp(8px, 1vh, 10px) 0; letter-spacing: -0.3px;">Policybazaar</h3>
+              <p style="font-size: clamp(11px, 1.2vw, 12px); color: var(--text-dim); line-height: 1.4;">Aggregated data exposed policy asymmetries</p>
             </div>
 
             <!-- Jar -->
-            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center;">
-              <div style="width: 48px; height: 48px; margin: 0 auto 14px; background: rgba(254, 174, 14, 0.15); border: 2px solid rgba(254, 174, 14, 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;">💰</div>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2021 · SAVINGS</span>
-              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: 10px 0; letter-spacing: -0.3px;">Jar</h3>
-              <p style="font-size: 12px; color: var(--text-dim); line-height: 1.4;">Digital gold trust through transparency + convenience</p>
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.2vw, 24px); text-align: center;">
+              <div style="width: clamp(40px, 4.8vw, 48px); height: clamp(40px, 4.8vw, 48px); margin: 0 auto clamp(10px, 1.4vh, 14px); background: rgba(254, 174, 14, 0.15); border: 2px solid rgba(254, 174, 14, 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(18px, 2.2vw, 22px);">💰</div>
+              <span style="font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); font-weight: 600; color: var(--accent);">2021 · SAVINGS</span>
+              <h3 style="font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; color: var(--text); margin: clamp(8px, 1vh, 10px) 0; letter-spacing: -0.3px;">Jar</h3>
+              <p style="font-size: clamp(11px, 1.2vw, 12px); color: var(--text-dim); line-height: 1.4;">Digital gold trust through transparency + convenience</p>
             </div>
 
             <!-- Sachi (highlighted) -->
-            <div style="background: rgba(254, 174, 14, 0.08); border: 2px solid rgba(254, 174, 14, 0.4); border-radius: 12px; padding: clamp(18px, 2.2vw, 24px); text-align: center; box-shadow: 0 0 32px rgba(254, 174, 14, 0.15); transform: scale(1.02);">
-              <div style="width: 56px; height: 56px; margin: 0 auto 14px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 0 20px rgba(254, 174, 14, 0.4);">🏡</div>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent);">2026 · HOMES</span>
-              <h3 style="font-size: clamp(16px, 1.8vw, 20px); font-weight: 800; color: var(--accent); margin: 10px 0; letter-spacing: -0.3px;">Sachi</h3>
-              <p style="font-size: 12px; color: var(--text); line-height: 1.4; font-weight: 500;">LLMs + unified RERA kill the conflicted channel partner</p>
+            <div style="background: rgba(254, 174, 14, 0.08); border: 2px solid rgba(254, 174, 14, 0.4); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.2vw, 24px); text-align: center; box-shadow: 0 0 32px rgba(254, 174, 14, 0.15); transform: scale(1.02);">
+              <div style="width: clamp(48px, 5.6vw, 56px); height: clamp(48px, 5.6vw, 56px); margin: 0 auto clamp(10px, 1.4vh, 14px); background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(22px, 2.6vw, 26px); box-shadow: 0 0 20px rgba(254, 174, 14, 0.4);">🏡</div>
+              <span style="font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); font-weight: 600; color: var(--accent);">2026 · HOMES</span>
+              <h3 style="font-size: clamp(16px, 1.8vw, 20px); font-weight: 800; color: var(--accent); margin: clamp(8px, 1vh, 10px) 0; letter-spacing: -0.3px;">Sachi</h3>
+              <p style="font-size: clamp(11px, 1.2vw, 12px); color: var(--text); line-height: 1.4; font-weight: 500;">LLMs + unified RERA kill the conflicted channel partner</p>
             </div>
           </div>
 
           <!-- Bottom proof -->
-          <div style="margin-top: clamp(28px, 4vh, 40px); padding: clamp(18px, 2.5vh, 24px); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;">
+          <div style="margin-top: clamp(28px, 4vh, 40px); padding: clamp(18px, 2.5vh, 24px); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: clamp(8px, 1.2vw, 12px);">
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 32px); text-align: left;">
               <div>
-                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Disclosure</span>
-                <p style="font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.5;">MoHUA unified portal (Sept 2025)</p>
+                <span style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); color: var(--text-muted); text-transform: uppercase; letter-spacing: clamp(0.3px, 0.05vw, 0.5px);">Disclosure</span>
+                <p style="font-size: clamp(12px, 1.3vw, 13px); color: var(--text); margin-top: clamp(5px, 0.6vh, 6px); line-height: 1.5;">MoHUA unified portal (Sept 2025)</p>
               </div>
               <div>
-                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Advisory</span>
-                <p style="font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.5;">LLM inference ~200×/year cost decline</p>
+                <span style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); color: var(--text-muted); text-transform: uppercase; letter-spacing: clamp(0.3px, 0.05vw, 0.5px);">Advisory</span>
+                <p style="font-size: clamp(12px, 1.3vw, 13px); color: var(--text); margin-top: clamp(5px, 0.6vh, 6px); line-height: 1.5;">LLM inference ~200×/year cost decline</p>
               </div>
               <div>
-                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Behavioral</span>
-                <p style="font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.5;">90–95% millennial+GenZ buyers</p>
+                <span style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 10px); color: var(--text-muted); text-transform: uppercase; letter-spacing: clamp(0.3px, 0.05vw, 0.5px);">Behavioral</span>
+                <p style="font-size: clamp(12px, 1.3vw, 13px); color: var(--text); margin-top: clamp(5px, 0.6vh, 6px); line-height: 1.5;">90–95% millennial+GenZ buyers</p>
               </div>
             </div>
-            <p style="font-size: 13px; color: var(--text-dim); margin-top: 16px; text-align: center;"><strong style="color: var(--text);">Category comp:</strong> EliseAI (US) at <span style="color: var(--accent); font-weight: 700;">$2.2B</span>, 10% US apartment market</p>
+            <p style="font-size: clamp(12px, 1.3vw, 13px); color: var(--text-dim); margin-top: clamp(12px, 1.6vh, 16px); text-align: center;"><strong style="color: var(--text);">Category comp:</strong> EliseAI (US) at <span style="color: var(--accent); font-weight: 700;">$2.2B</span>, 10% US apartment market</p>
           </div>
         </div>
       </div>
@@ -2233,62 +2233,62 @@
       <div class="slide-number">07</div>
 
       <div class="content content--wide" style="padding-top: 0;">
-        <div class="headline" style="margin-bottom: 56px; text-align: left;">
+        <div class="headline" style="margin-bottom: clamp(32px, 5vh, 56px); text-align: left;">
           <!-- Prefix -->
           <span class="headline__prefix headline__prefix--accent">Introducing Sachi</span>
 
           <!-- Block 1: Primary headline -->
-          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -1px; color: #fff; margin-top: 20px; margin-bottom: 40px; max-width: 1400px; text-align: left;">
+          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -1px; color: #fff; margin-top: clamp(12px, 2vh, 20px); margin-bottom: clamp(24px, 4vh, 40px); max-width: 1400px; text-align: left;">
             For the first time, every Indian new home buyer has <span style="color: var(--accent);">personalized, unbiased, data-backed, reliably high-quality advice for each decision</span>.
           </h1>
         </div>
 
         <!-- Solution - 3 Column Grid -->
-        <div style="margin-top: auto; padding-top: 60px;">
-          <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 2.5px; color: rgba(255,255,255,0.7); text-transform: uppercase; margin-bottom: 20px;">SOLUTION</p>
+        <div style="margin-top: auto; padding-top: clamp(30px, 6vh, 60px);">
+          <p style="font-family: var(--font-mono); font-size: clamp(9px, 1vw, 11px); letter-spacing: 2.5px; color: rgba(255,255,255,0.7); text-transform: uppercase; margin-bottom: clamp(12px, 2vh, 20px);">SOLUTION</p>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;">
 
             <!-- Header Row -->
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
-              <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 600;">Reach</span>
-              <div style="display: flex; gap: 10px; align-items: center; margin: 12px 0 8px;">
-                <span style="font-size: 20px; color: #fff; font-weight: 600; margin-right: 4px;">AI Advisor on</span>
+            <div style="padding: clamp(12px, 2vh, 18px) clamp(12px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
+              <span style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 600;">Reach</span>
+              <div style="display: flex; gap: clamp(6px, 1vw, 10px); align-items: center; margin: clamp(8px, 1.2vh, 12px) 0 clamp(6px, 1vh, 8px);">
+                <span style="font-size: clamp(16px, 2vw, 20px); color: #fff; font-weight: 600; margin-right: clamp(2px, 0.5vw, 4px);">AI Advisor on</span>
                 <!-- WhatsApp -->
-                <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.35); border-radius: 6px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: clamp(24px, 3vw, 32px); height: clamp(24px, 3vw, 32px); background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.35); border-radius: clamp(4px, 0.6vw, 6px);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="#FEAE0E"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 </div>
                 <!-- Phone -->
-                <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.35); border-radius: 6px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: clamp(24px, 3vw, 32px); height: clamp(24px, 3vw, 32px); background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.35); border-radius: clamp(4px, 0.6vw, 6px);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FEAE0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 </div>
                 <!-- Web -->
-                <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.35); border-radius: 6px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: clamp(24px, 3vw, 32px); height: clamp(24px, 3vw, 32px); background: rgba(254, 174, 14, 0.15); border: 1px solid rgba(254, 174, 14, 0.35); border-radius: clamp(4px, 0.6vw, 6px);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FEAE0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                 </div>
               </div>
             </div>
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
-              <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 600;">Intelligence</span>
-              <p style="font-size: 20px; font-weight: 600; color: #fff; margin: 12px 0 0; line-height: 1.3;">~100+ verified data points per project</p>
+            <div style="padding: clamp(12px, 2vh, 18px) clamp(12px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+              <span style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 600;">Intelligence</span>
+              <p style="font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: #fff; margin: clamp(8px, 1.2vh, 12px) 0 0; line-height: 1.3;">~100+ verified data points per project</p>
             </div>
-            <div style="padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
-              <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 600;">Human Layer</span>
-              <p style="font-size: 20px; font-weight: 600; color: #fff; margin: 12px 0 0; line-height: 1.3;">Trained human advisors when AI can't handle</p>
+            <div style="padding: clamp(12px, 2vh, 18px) clamp(12px, 2vw, 20px); border-bottom: 1px solid rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
+              <span style="font-family: var(--font-mono); font-size: clamp(8px, 0.9vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 600;">Human Layer</span>
+              <p style="font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: #fff; margin: clamp(8px, 1.2vh, 12px) 0 0; line-height: 1.3;">Trained human advisors when AI can't handle</p>
             </div>
 
             <!-- Detail Row -->
-            <div style="padding: 24px 20px; background: rgba(255,255,255,0.02);">
-              <p style="font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 10px;">Everywhere buyers are</p>
-              <p style="font-size: 14px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6;">Guidance like a human advisor who's done the research for buyers. Speaks 11 Indian languages.</p>
+            <div style="padding: clamp(16px, 2.4vh, 24px) clamp(12px, 2vw, 20px); background: rgba(255,255,255,0.02);">
+              <p style="font-size: clamp(13px, 1.5vw, 15px); font-weight: 600; color: #fff; margin: 0 0 clamp(6px, 1vh, 10px);">Everywhere buyers are</p>
+              <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6;">Guidance like a human advisor who's done the research for buyers. Speaks 11 Indian languages.</p>
             </div>
-            <div style="padding: 24px 20px; border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-              <p style="font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 10px;">Data & Insights</p>
-              <p style="font-size: 14px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6;">Trained on every project, every builder, every location in India.</p>
+            <div style="padding: clamp(16px, 2.4vh, 24px) clamp(12px, 2vw, 20px); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
+              <p style="font-size: clamp(13px, 1.5vw, 15px); font-weight: 600; color: #fff; margin: 0 0 clamp(6px, 1vh, 10px);">Data & Insights</p>
+              <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6;">Trained on every project, every builder, every location in India.</p>
             </div>
-            <div style="padding: 24px 20px; border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-              <p style="font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 10px;">Seamless handoff: AI ↔ Human</p>
-              <p style="font-size: 14px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6;">During site visits, negotiation & paperwork, human advisor takes over with full context.</p>
+            <div style="padding: clamp(16px, 2.4vh, 24px) clamp(12px, 2vw, 20px); border-left: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
+              <p style="font-size: clamp(13px, 1.5vw, 15px); font-weight: 600; color: #fff; margin: 0 0 clamp(6px, 1vh, 10px);">Seamless handoff: AI ↔ Human</p>
+              <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.75); margin: 0; line-height: 1.6;">During site visits, negotiation & paperwork, human advisor takes over with full context.</p>
             </div>
 
           </div>
@@ -2297,7 +2297,7 @@
       </div>
 
       <!-- Fiduciary tagline - positioned above footer -->
-      <p style="text-align: center; font-size: clamp(23px, 2.6vw, 31px); font-weight: 700; color: var(--accent); position: absolute; bottom: 160px; left: 0; right: 0;">Fiduciary in spirit, AI-led, human assisted.</p>
+      <p style="text-align: center; font-size: clamp(23px, 2.6vw, 31px); font-weight: 700; color: var(--accent); position: absolute; bottom: clamp(100px, 16vh, 160px); left: 0; right: 0;">Fiduciary in spirit, AI-led, human assisted.</p>
 
       <div class="footer">
         <span class="footer__item">Pre-Seed 2026</span>
@@ -2431,7 +2431,7 @@
           </div>
 
           <!-- Headline (full-width, centered) -->
-          <div style="text-align: center; margin: -20px 0 clamp(32px, 5vh, 48px) 0; position: relative; z-index: 10;">
+          <div style="text-align: center; margin: clamp(-12px, -2vh, -20px) 0 clamp(32px, 5vh, 48px) 0; position: relative; z-index: 10;">
             <span class="headline__prefix headline__prefix--accent">Product</span>
             <h1 style="font-size: clamp(32px, 4vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -1px; color: #fff; margin: 0;">
               Unbiased, data-backed advice for the biggest<br/>purchase decision
@@ -2460,50 +2460,50 @@
       </div>
 
       <!-- Data Graph Overlay -->
-      <div id="data-graph-overlay" style="display: none; position: fixed; inset: 0; background: rgba(10, 15, 31, 0.95); z-index: 1000; align-items: center; justify-content: center; padding: 40px;">
-        <div style="max-width: 1000px; width: 100%; background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: clamp(32px, 4vw, 48px); position: relative;">
+      <div id="data-graph-overlay" style="display: none; position: fixed; inset: 0; background: rgba(10, 15, 31, 0.95); z-index: 1000; align-items: center; justify-content: center; padding: clamp(24px, 4vw, 40px);">
+        <div style="max-width: 1000px; width: 100%; background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: clamp(12px, 2vw, 20px); padding: clamp(32px, 4vw, 48px); position: relative;">
           <!-- Close button -->
-          <button id="overlay-close" style="position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; color: var(--text); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
+          <button id="overlay-close" style="position: absolute; top: clamp(10px, 1.5vw, 16px); right: clamp(10px, 1.5vw, 16px); width: clamp(28px, 3vw, 32px); height: clamp(28px, 3vw, 32px); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; color: var(--text); font-size: clamp(16px, 1.8vw, 18px); cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
 
           <!-- Overlay content -->
-          <h2 style="font-size: clamp(22px, 2.5vw, 32px); font-weight: 700; color: var(--text); text-align: center; margin: 0 0 8px 0;">The data foundation under every Sachi answer.</h2>
-          <p style="font-size: clamp(13px, 1.2vw, 16px); color: var(--text-dim); text-align: center; margin: 0 0 32px 0;">Sachi reads the entire Indian property graph and turns it into advice.</p>
+          <h2 style="font-size: clamp(22px, 2.5vw, 32px); font-weight: 700; color: var(--text); text-align: center; margin: 0 0 clamp(6px, 0.8vh, 8px) 0;">The data foundation under every Sachi answer.</h2>
+          <p style="font-size: clamp(13px, 1.2vw, 16px); color: var(--text-dim); text-align: center; margin: 0 0 clamp(20px, 3vh, 32px) 0;">Sachi reads the entire Indian property graph and turns it into advice.</p>
 
           <!-- Two columns: Sources and Signals -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);">
             <!-- Sources -->
             <div>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 16px;">SOURCES</span>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">RERA</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">BBMP</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Namma Metro</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Google Maps</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">OpenStreetMap</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Web Listings</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 20px;">Builder Filings</span>
+              <span style="font-family: var(--font-mono); font-size: clamp(10px, 1vw, 11px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: clamp(10px, 1.5vh, 16px);">SOURCES</span>
+              <div style="display: flex; flex-wrap: wrap; gap: clamp(6px, 1vw, 10px);">
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">RERA</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">BBMP</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Namma Metro</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Google Maps</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">OpenStreetMap</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Web Listings</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(30, 60, 114, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Builder Filings</span>
               </div>
             </div>
             <!-- Signals -->
             <div>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 16px;">DERIVED SIGNALS</span>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Builder track record</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Construction quality</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Real possession date</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Hidden costs</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Price vs market</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Water & legal risk</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Commute & schools</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Resale potential</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Vastu compliance</span>
-                <span style="font-size: 12px; font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: 8px 16px; border-radius: 20px;">Project density</span>
+              <span style="font-family: var(--font-mono); font-size: clamp(10px, 1vw, 11px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: clamp(10px, 1.5vh, 16px);">DERIVED SIGNALS</span>
+              <div style="display: flex; flex-wrap: wrap; gap: clamp(6px, 1vw, 10px);">
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Builder track record</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Construction quality</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Real possession date</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Hidden costs</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Price vs market</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Water & legal risk</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Commute & schools</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Resale potential</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Vastu compliance</span>
+                <span style="font-size: clamp(11px, 1.1vw, 12px); font-weight: 500; color: var(--text); background: rgba(50, 80, 130, 0.9); border: 1px solid rgba(100, 180, 255, 0.3); padding: clamp(6px, 0.8vh, 8px) clamp(12px, 1.5vw, 16px); border-radius: clamp(16px, 2vw, 20px);">Project density</span>
               </div>
             </div>
           </div>
 
           <!-- Caption -->
-          <p style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 32px;">150+ signals on every project. Updated continuously.</p>
+          <p style="font-family: var(--font-mono); font-size: clamp(11px, 1.1vw, 12px); color: var(--text-muted); text-align: center; margin-top: clamp(20px, 3vh, 32px);">150+ signals on every project. Updated continuously.</p>
         </div>
       </div>
 
@@ -2575,7 +2575,7 @@
         <p style="text-align: center; font-size: clamp(13px, 1.5vw, 15px); color: var(--accent); font-weight: 500; margin: 0 0 clamp(16px, 3vh, 36px);">Fee invariant within tier. Zero upsell incentive, by structure.</p>
 
         <!-- Single worked example with 3-column grid -->
-        <div style="background: rgba(0,0,0,0.18); border: 0.5px solid rgba(255,255,255,0.12); border-radius: 12px; padding: clamp(16px, 2vh, 24px) clamp(16px, 3vw, 32px); max-width: 620px; width: 100%; margin: 0 auto;">
+        <div style="background: rgba(0,0,0,0.18); border: 0.5px solid rgba(255,255,255,0.12); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(16px, 2vh, 24px) clamp(16px, 3vw, 32px); max-width: 620px; width: 100%; margin: 0 auto;">
           <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 16px; text-align: center;">Example: ₹2Cr Close</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; text-align: center;">
             <div>
@@ -2620,77 +2620,77 @@
 
       <div class="slide-number">10</div>
 
-      <div class="content content--wide" style="display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 65px 80px 50px 80px;">
+      <div class="content content--wide" style="display: flex; flex-direction: column; justify-content: center; height: 100%; padding: clamp(40px, 6.5vh, 65px) clamp(50px, 8vw, 80px) clamp(30px, 5vh, 50px) clamp(50px, 8vw, 80px);">
 
         <!-- Header -->
-        <div style="margin-bottom: 46px;">
+        <div style="margin-bottom: clamp(30px, 4.5vh, 46px);">
           <span class="headline__prefix headline__prefix--accent">Traction · Live since April 4, 2026</span>
-          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.5px; color: #fff; margin-top: 16px;">Buyers have started trusting Sachi like a human advisor.</h1>
+          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.5px; color: #fff; margin-top: clamp(12px, 1.6vh, 16px);">Buyers have started trusting Sachi like a human advisor.</h1>
         </div>
 
         <!-- Buyer Quote 1 -->
-        <div style="background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 24px 32px; margin-bottom: 26px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: center;">
+        <div style="background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255,255,255,0.15); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.4vh, 24px) clamp(20px, 3.2vw, 32px); margin-bottom: clamp(18px, 2.6vh, 26px); display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(20px, 3.2vw, 32px); align-items: center;">
           <div>
-            <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 12px;">Buyer Quote · Adugodi</p>
-            <p style="font-size: 18px; font-style: italic; font-weight: 500; color: #fff; line-height: 1.4;">"I am confused. Because I have a daughter for marriage and a son who is studying."</p>
+            <p style="font-family: var(--font-mono); font-size: clamp(8px, 1vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: clamp(8px, 1.2vh, 12px);">Buyer Quote · Adugodi</p>
+            <p style="font-size: clamp(15px, 1.8vw, 18px); font-style: italic; font-weight: 500; color: #fff; line-height: 1.4;">"I am confused. Because I have a daughter for marriage and a son who is studying."</p>
           </div>
           <div>
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6;">53-yr-old salaried buyer trusted Sachi across multiple sessions. Sachi advised on whether to proceed and structured payment from PF + loan + savings based on family constraints.</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.6;">53-yr-old salaried buyer trusted Sachi across multiple sessions. Sachi advised on whether to proceed and structured payment from PF + loan + savings based on family constraints.</p>
           </div>
         </div>
 
         <!-- Buyer Quote 2 -->
-        <div style="background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 24px 32px; margin-bottom: 24px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: center;">
+        <div style="background: linear-gradient(135deg, rgba(19, 100, 252, 0.3) 0%, rgba(71, 14, 253, 0.3) 100%); border: 1px solid rgba(255,255,255,0.15); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.4vh, 24px) clamp(20px, 3.2vw, 32px); margin-bottom: clamp(18px, 2.4vh, 24px); display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(20px, 3.2vw, 32px); align-items: center;">
           <div>
-            <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 12px;">Site Visit Scheduled · No Human Involved</p>
-            <p style="font-size: 18px; font-weight: 500; color: #fff; line-height: 1.4;">Tired of renting, started home search to site visit booked in one session via Sachi AI on WhatsApp. No human involvement.</p>
+            <p style="font-family: var(--font-mono); font-size: clamp(8px, 1vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: clamp(8px, 1.2vh, 12px);">Site Visit Scheduled · No Human Involved</p>
+            <p style="font-size: clamp(15px, 1.8vw, 18px); font-weight: 500; color: #fff; line-height: 1.4;">Tired of renting, started home search to site visit booked in one session via Sachi AI on WhatsApp. No human involvement.</p>
           </div>
           <div>
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6;">3BHK in Malleswaram under ₹1.5 Cr, explored multiple properties, selected Renaissance Reserva at ₹1.25 Cr, reviewed details and booked site visit.</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.6;">3BHK in Malleswaram under ₹1.5 Cr, explored multiple properties, selected Renaissance Reserva at ₹1.25 Cr, reviewed details and booked site visit.</p>
           </div>
         </div>
 
         <!-- 3 Cards -->
-        <div style="display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 24px; margin-top: 30px; margin-bottom: 32px;">
+        <div style="display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: clamp(16px, 2.4vw, 24px); margin-top: clamp(20px, 3vh, 30px); margin-bottom: clamp(24px, 3.2vh, 32px);">
 
           <!-- Card 1: Supply -->
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; min-height: 200px; display: flex; flex-direction: column;">
-            <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px;">Supply</p>
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.4vw, 24px); min-height: clamp(160px, 20vh, 200px); display: flex; flex-direction: column;">
+            <p style="font-family: var(--font-mono); font-size: clamp(8px, 1vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: clamp(10px, 1.4vh, 14px);">Supply</p>
             <!-- Primary stats -->
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 8px;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">300+</span> projects indexed</p>
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 0;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">17</span> builders signed</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: clamp(6px, 0.8vh, 8px);"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">300+</span> projects indexed</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 0;"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">17</span> builders signed</p>
             <!-- Context -->
-            <p style="font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.4; margin-top: 20px;">Bengaluru · adding 1–2 builders per week.</p>
+            <p style="font-size: clamp(10px, 1.2vw, 12px); color: rgba(255,255,255,0.55); line-height: 1.4; margin-top: clamp(16px, 2vh, 20px);">Bengaluru · adding 1–2 builders per week.</p>
           </div>
 
           <!-- Card 2: Early Product Traction (40% wider) -->
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; min-height: 200px; display: flex; flex-direction: column;">
-            <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px;">Early Product Traction</p>
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.4vw, 24px); min-height: clamp(160px, 20vh, 200px); display: flex; flex-direction: column;">
+            <p style="font-family: var(--font-mono); font-size: clamp(8px, 1vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: clamp(10px, 1.4vh, 14px);">Early Product Traction</p>
             <!-- Paid sessions -->
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 10px;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">403</span> WhatsApp paid sessions</p>
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 14px;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">142</span> Web paid sessions</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: clamp(8px, 1vh, 10px);"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">403</span> WhatsApp paid sessions</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: clamp(10px, 1.4vh, 14px);"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">142</span> Web paid sessions</p>
             <!-- Divider -->
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 12px 0;"></div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: clamp(10px, 1.2vh, 12px) 0;"></div>
             <!-- Engagement stats -->
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 10px;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">11</span> median msgs / WhatsApp session</p>
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">46%</span> invoke property deep-dive</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: clamp(8px, 1vh, 10px);"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">11</span> median msgs / WhatsApp session</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5;"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">46%</span> invoke property deep-dive</p>
           </div>
 
           <!-- Card 3: Revenue -->
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; min-height: 200px; display: flex; flex-direction: column;">
-            <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px;">Revenue</p>
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: clamp(8px, 1.2vw, 12px); padding: clamp(18px, 2.4vw, 24px); min-height: clamp(160px, 20vh, 200px); display: flex; flex-direction: column;">
+            <p style="font-family: var(--font-mono); font-size: clamp(8px, 1vw, 10px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: clamp(10px, 1.4vh, 14px);">Revenue</p>
             <!-- Primary stats -->
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 4px;"><span style="font-size: 24px; font-weight: 600; color: var(--accent);">4 homes sold</span></p>
-            <p style="font-size: 14px; color: var(--accent); line-height: 1.5; margin-bottom: 10px;">₹9.53Cr GMV</p>
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 14px; white-space: nowrap;"><span style="font-size: 20px; font-weight: 600; color: var(--accent);">~₹19L booked revenue</span> <span style="font-size: 11px; color: rgba(255,255,255,0.55);">(Jan-Mar '26)</span></p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: clamp(3px, 0.4vh, 4px);"><span style="font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; color: var(--accent);">4 homes sold</span></p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: var(--accent); line-height: 1.5; margin-bottom: clamp(8px, 1vh, 10px);">₹9.53Cr GMV</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: clamp(10px, 1.4vh, 14px); white-space: nowrap;"><span style="font-size: clamp(17px, 2vw, 20px); font-weight: 600; color: var(--accent);">~₹19L booked revenue</span> <span style="font-size: clamp(9px, 1.1vw, 11px); color: rgba(255,255,255,0.55);">(Jan-Mar '26)</span></p>
             <!-- Divider -->
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 12px 0;"></div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: clamp(10px, 1.2vh, 12px) 0;"></div>
             <!-- Forward signal -->
-            <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5;"><span style="font-size: 20px; font-weight: 600; color: var(--accent);">4</span> EOIs collected · 2 potential sales</p>
+            <p style="font-size: clamp(12px, 1.4vw, 14px); color: rgba(255,255,255,0.85); line-height: 1.5;"><span style="font-size: clamp(17px, 2vw, 20px); font-weight: 600; color: var(--accent);">4</span> EOIs collected · 2 potential sales</p>
             <!-- Divider -->
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 12px 0;"></div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: clamp(10px, 1.2vh, 12px) 0;"></div>
             <!-- Disclosure -->
-            <p style="font-size: 11px; color: rgba(255,255,255,0.5); font-style: italic; line-height: 1.4;">Closed via broker ops. Advisor-attributed revenue is next milestone.</p>
+            <p style="font-size: clamp(9px, 1.1vw, 11px); color: rgba(255,255,255,0.5); font-style: italic; line-height: 1.4;">Closed via broker ops. Advisor-attributed revenue is next milestone.</p>
           </div>
 
         </div>
@@ -2718,30 +2718,30 @@
 
       <div class="slide-number">13</div>
 
-      <div class="content content--wide" style="display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 50px 80px;">
+      <div class="content content--wide" style="display: flex; flex-direction: column; justify-content: center; height: 100%; padding: clamp(30px, 5vh, 50px) clamp(40px, 6vw, 80px);">
 
         <!-- Header -->
-        <div style="margin-bottom: 56px; margin-top: 30px;">
+        <div style="margin-bottom: clamp(32px, 5vh, 56px); margin-top: clamp(20px, 3vh, 30px);">
           <span class="headline__prefix headline__prefix--accent">Go-To-Market</span>
-          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.5px; color: #fff; margin-top: 16px;">Paid acquisition to the <span style="color: var(--accent); font-style: italic;">organic content engine.</span></h1>
+          <h1 style="font-size: clamp(28px, 3.5vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.5px; color: #fff; margin-top: clamp(12px, 1.5vh, 16px);">Paid acquisition to the <span style="color: var(--accent); font-style: italic;">organic content engine.</span></h1>
         </div>
 
         <!-- Two Cards with Arrow -->
-        <div style="display: grid; grid-template-columns: 0.8fr auto 1.2fr; gap: 48px; align-items: center; margin-bottom: 56px; margin-top: 60px;">
+        <div style="display: grid; grid-template-columns: 0.8fr auto 1.2fr; gap: clamp(24px, 4vw, 48px); align-items: center; margin-bottom: clamp(32px, 5vh, 56px); margin-top: clamp(36px, 5vh, 60px);">
 
           <!-- Card 1: Today - Paid -->
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 36px; min-height: 240px; display: flex; flex-direction: column;">
-            <p style="font-family: var(--font-mono); font-size: 16px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 24px; text-align: center; font-weight: 600;">Now</p>
-            <p style="font-size: 22px; font-weight: 600; color: #fff; line-height: 1.4; margin-bottom: 20px;">Click-to-WhatsApp on Meta.</p>
-            <ul style="display: flex; flex-direction: column; gap: 10px; margin: 0; padding-left: 20px; list-style: disc; margin-top: auto;">
-              <li style="font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.5;">Improve the product with home buyers</li>
-              <li style="font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.5;">Refine the advisory playbook</li>
-              <li style="font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.5;">₹300-400 CAC to advisory sales revenue</li>
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: clamp(10px, 1.2vw, 14px); padding: clamp(24px, 3vw, 36px); min-height: clamp(200px, 25vh, 240px); display: flex; flex-direction: column;">
+            <p style="font-family: var(--font-mono); font-size: clamp(14px, 1.4vw, 16px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: clamp(16px, 2vh, 24px); text-align: center; font-weight: 600;">Now</p>
+            <p style="font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: #fff; line-height: 1.4; margin-bottom: clamp(14px, 2vh, 20px);">Click-to-WhatsApp on Meta.</p>
+            <ul style="display: flex; flex-direction: column; gap: clamp(8px, 1vh, 10px); margin: 0; padding-left: clamp(16px, 1.8vw, 20px); list-style: disc; margin-top: auto;">
+              <li style="font-size: clamp(13px, 1.3vw, 15px); color: rgba(255,255,255,0.7); line-height: 1.5;">Improve the product with home buyers</li>
+              <li style="font-size: clamp(13px, 1.3vw, 15px); color: rgba(255,255,255,0.7); line-height: 1.5;">Refine the advisory playbook</li>
+              <li style="font-size: clamp(13px, 1.3vw, 15px); color: rgba(255,255,255,0.7); line-height: 1.5;">₹300-400 CAC to advisory sales revenue</li>
             </ul>
           </div>
 
           <!-- Arrow -->
-          <div style="display: flex; align-items: center; padding: 0 16px;">
+          <div style="display: flex; align-items: center; padding: 0 clamp(8px, 1.2vw, 16px);">
             <svg width="80" height="24" viewBox="0 0 80 24" fill="none">
               <line x1="0" y1="12" x2="65" y2="12" stroke="#FEAE0E" stroke-width="3"/>
               <polygon points="65,6 80,12 65,18" fill="#FEAE0E"/>
@@ -2749,12 +2749,12 @@
           </div>
 
           <!-- Card 2: Long-term - Organic -->
-          <div style="background: rgba(255,255,255,0.04); border: 2px solid var(--accent); border-radius: 14px; padding: 60px; min-height: 425px; display: flex; flex-direction: column; justify-content: space-between;">
-            <p style="font-family: var(--font-mono); font-size: 16px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; text-align: center; font-weight: 600;">Long-term</p>
-            <p style="font-size: 26px; font-weight: 600; color: var(--accent); line-height: 1.4;">Organic content engine.</p>
-            <ul style="display: flex; flex-direction: column; gap: 22px; margin: 0; padding-left: 20px; list-style: disc;">
-              <li style="font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.6;"><strong style="color: #fff;">Trust before contact.</strong> Buyers arrive with trust built. Competitors spam to reach them.</li>
-              <li style="font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.6;"><strong style="color: #fff;">Compounding distribution.</strong> Every piece of content is a permanent asset to reduce CAC.</li>
+          <div style="background: rgba(255,255,255,0.04); border: 2px solid var(--accent); border-radius: clamp(10px, 1.2vw, 14px); padding: clamp(36px, 4vw, 60px); min-height: clamp(320px, 40vh, 425px); display: flex; flex-direction: column; justify-content: space-between;">
+            <p style="font-family: var(--font-mono); font-size: clamp(14px, 1.4vw, 16px); letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; text-align: center; font-weight: 600;">Long-term</p>
+            <p style="font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; color: var(--accent); line-height: 1.4;">Organic content engine.</p>
+            <ul style="display: flex; flex-direction: column; gap: clamp(14px, 2vh, 22px); margin: 0; padding-left: clamp(16px, 1.8vw, 20px); list-style: disc;">
+              <li style="font-size: clamp(14px, 1.4vw, 16px); color: rgba(255,255,255,0.85); line-height: 1.6;"><strong style="color: #fff;">Trust before contact.</strong> Buyers arrive with trust built. Competitors spam to reach them.</li>
+              <li style="font-size: clamp(14px, 1.4vw, 16px); color: rgba(255,255,255,0.85); line-height: 1.6;"><strong style="color: #fff;">Compounding distribution.</strong> Every piece of content is a permanent asset to reduce CAC.</li>
             </ul>
           </div>
 
@@ -2785,18 +2785,18 @@
 
       <div class="slide-number">11</div>
 
-      <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: calc(100vh - 120px); padding: 80px 60px 40px;">
+      <div class="content content--wide" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: calc(100vh - 120px); padding: clamp(50px, 8vh, 80px) clamp(30px, 5vw, 60px) clamp(24px, 4vh, 40px);">
         <!-- Title -->
-        <h1 class="section-title--md" style="margin-bottom: 32px; text-align: center;">Competitive Landscape</h1>
+        <h1 class="section-title--md" style="margin-bottom: clamp(20px, 3vh, 32px); text-align: center;">Competitive Landscape</h1>
 
         <!-- Quadrant Container -->
         <div style="position: relative; width: 100%; max-width: 1000px; height: 65vh; margin: 0 auto; margin-left: 80px;">
 
           <!-- Y-Axis (vertical line - centered at 50%) -->
-          <div style="position: absolute; left: 50%; top: 0; bottom: 40px; width: 2px; background: rgba(255,255,255,0.5); transform: translateX(-50%);"></div>
+          <div style="position: absolute; left: 50%; top: 0; bottom: clamp(20px, 3vh, 40px); width: clamp(1px, 0.2vw, 2px); background: rgba(255,255,255,0.5); transform: translateX(-50%);"></div>
 
           <!-- X-Axis (horizontal line - centered at 50%) -->
-          <div style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.5); transform: translateY(-50%);"></div>
+          <div style="position: absolute; left: 0; right: 0; top: 50%; height: clamp(1px, 0.2vw, 2px); background: rgba(255,255,255,0.5); transform: translateY(-50%);"></div>
 
           <!-- Y-Axis Label (single, rotated, with connecting arrow) -->
           <div style="position: absolute; left: -280px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; white-space: nowrap;">
@@ -2813,38 +2813,38 @@
           <!-- Note: CSS top is from top, so top = 100 - y%. CSS left = x% -->
 
           <!-- PropSoch: left end, top: 20% -->
-          <div class="competitor-chip" style="position: absolute; left: 5%; top: 20%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/propsoch.png" alt="PropSoch" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 5%; top: 20%; background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/propsoch.png" alt="PropSoch" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           <!-- Brickfi: just above X-axis -->
-          <div class="competitor-chip" style="position: absolute; left: 20%; top: 40%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/brickfi.png" alt="Brickfi" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 20%; top: 40%; background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/brickfi.png" alt="Brickfi" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           <!-- NoBroker: right of center, same level as Square Yards -->
-          <div class="competitor-chip" style="position: absolute; left: 58%; top: 75%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/nobroker.png" alt="NoBroker" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 58%; top: 75%; background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/nobroker.png" alt="NoBroker" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           <!-- Square Yards: centered on Y-axis, same level as NoBroker -->
-          <div class="competitor-chip" style="position: absolute; left: 50%; top: 75%; transform: translateX(-50%); background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/squareyards.png" alt="Square Yards" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 50%; top: 75%; transform: translateX(-50%); background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/squareyards.png" alt="Square Yards" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           <!-- Blox: (35, 28) → left: 35%, top: 72% -->
-          <div class="competitor-chip" style="position: absolute; left: 35%; top: 72%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/blox.png" alt="Blox" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 35%; top: 72%; background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/blox.png" alt="Blox" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           <!-- PropTiger: left end -->
-          <div class="competitor-chip" style="position: absolute; left: 5%; top: 82%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/proptiger.png" alt="PropTiger" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 5%; top: 82%; background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/proptiger.png" alt="PropTiger" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           <!-- Housiey: moved up closer to X axis -->
-          <div class="competitor-chip" style="position: absolute; left: 25%; top: 55%; background: #ffffff; padding: 8px 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <img src="logos/housiey.png" alt="Housiey" style="height: 22px; width: auto;">
+          <div class="competitor-chip" style="position: absolute; left: 25%; top: 55%; background: #ffffff; padding: clamp(6px, 0.8vh, 8px) clamp(10px, 1.2vw, 14px); border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <img src="logos/housiey.png" alt="Housiey" style="height: clamp(16px, 2vw, 22px); width: auto;">
           </div>
 
           
@@ -2887,16 +2887,16 @@
 
       <div class="slide-number">14</div>
 
-      <div class="content content--wide content--pad-96" style="display: flex; flex-direction: column; gap: 32px;">
+      <div class="content content--wide content--pad-96" style="display: flex; flex-direction: column; gap: clamp(20px, 3vh, 32px);">
 
         <!-- Header -->
-        <div class="headline" style="margin-bottom: 32px; text-align: left;">
+        <div class="headline" style="margin-bottom: clamp(20px, 3vh, 32px); text-align: left;">
           <span class="headline__prefix headline__prefix--accent">Moats We Are Building</span>
-          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -1px; color: #fff; margin-top: 20px; max-width: 1400px; text-align: left;">Incumbents can't follow without breaking their P&L.</h1>
+          <h1 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -1px; color: #fff; margin-top: clamp(12px, 2vh, 20px); max-width: 1400px; text-align: left;">Incumbents can't follow without breaking their P&L.</h1>
         </div>
 
         <!-- Moats List -->
-        <div style="display: flex; flex-direction: column; margin-top: 16px;">
+        <div style="display: flex; flex-direction: column; margin-top: clamp(8px, 1.5vh, 16px);">
 
           <!-- Buyer-Fiduciary Brand -->
           <div class="moat-row">
@@ -2947,51 +2947,51 @@
 
       <div class="slide-number">12</div>
 
-      <div class="content content--wide" style="padding-top: 40px;">
+      <div class="content content--wide" style="padding-top: clamp(24px, 4vh, 40px);">
 
         <!-- Header -->
-        <div style="margin-bottom: 32px;">
+        <div style="margin-bottom: clamp(20px, 3.2vh, 32px);">
           <span class="headline__prefix headline__prefix--accent">Market</span>
-          <h1 class="headline" style="font-size: clamp(32px, 4vw, 40px);">₹18,000 Cr/yr flows to brokers in primary home sales alone.<a href="https://www.crematrix.com/blog/pan-india-real-estate-2025-trends-sales-data-city-insights/" target="_blank" style="font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 400; vertical-align: super;">[1]</a></h1>
-          <p style="font-size: 18px; color: var(--text-dim); margin-top: 12px;">India's housing market is ~64% primary (GMV). <a href="https://www.mordorintelligence.com/industry-reports/residential-real-estate-market-in-india" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 12px;">[1]</a></p>
+          <h1 class="headline" style="font-size: clamp(32px, 4vw, 40px);">₹18,000 Cr/yr flows to brokers in primary home sales alone.<a href="https://www.crematrix.com/blog/pan-india-real-estate-2025-trends-sales-data-city-insights/" target="_blank" style="font-size: clamp(12px, 1.4vw, 14px); color: var(--accent); text-decoration: none; font-weight: 400; vertical-align: super;">[1]</a></h1>
+          <p style="font-size: clamp(14px, 1.8vw, 18px); color: var(--text-dim); margin-top: clamp(8px, 1.2vh, 12px);">India's housing market is ~64% primary (GMV). <a href="https://www.mordorintelligence.com/industry-reports/residential-real-estate-market-in-india" target="_blank" style="color: var(--accent); text-decoration: none; font-size: clamp(10px, 1.2vw, 12px);">[1]</a></p>
         </div>
 
         <!-- Main grid: 50/50 split -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; margin-top: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3.6vw, 36px); align-items: stretch; margin-top: clamp(12px, 2vh, 20px);">
 
           <!-- Beachhead card -->
-          <aside class="card card--accent-light" style="border-radius: 14px; padding: 36px 36px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 2px; color: var(--accent); margin-bottom: 28px;">
+          <aside class="card card--accent-light" style="border-radius: clamp(10px, 1.4vw, 14px); padding: clamp(24px, 3.6vw, 36px) clamp(24px, 3.6vw, 36px); display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-family: var(--font-mono); font-size: clamp(12px, 1.4vw, 14px); font-weight: 600; letter-spacing: 2px; color: var(--accent); margin-bottom: clamp(18px, 2.8vh, 28px);">
               BEACHHEAD · <span style="color: var(--text);">Bengaluru</span>
             </div>
 
             <!-- Buyer profile -->
-            <div style="font-size: 24px; color: var(--text); line-height: 1.5; margin-bottom: 32px;">
+            <div style="font-size: clamp(18px, 2.4vw, 24px); color: var(--text); line-height: 1.5; margin-bottom: clamp(20px, 3.2vh, 32px);">
               First-time buyers spending ₹1Cr+.<br><br>
               Informed decision makers who are tech-first, but need guidance.
             </div>
 
             <!-- Expansion path -->
-            <div style="border-top: 0.5px solid rgba(255,255,255,0.18); padding-top: 18px; font-family: var(--font-mono); color: rgba(255, 255, 255, 0.75); font-size: 12px; letter-spacing: 0.8px;">
+            <div style="border-top: 0.5px solid rgba(255,255,255,0.18); padding-top: clamp(12px, 1.8vh, 18px); font-family: var(--font-mono); color: rgba(255, 255, 255, 0.75); font-size: clamp(10px, 1.2vw, 12px); letter-spacing: 0.8px;">
               Bengaluru &rarr; Top 7 &rarr; National
             </div>
           </aside>
 
           <!-- Market Size Chart -->
-          <div style="background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 28px 32px;">
-            <div style="margin-bottom: 24px;">
-              <div style="font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px;">India Residential Real Estate Market</div>
-              <div style="font-size: 12px; color: var(--text-muted);">Primary market size <a href="https://www.mordorintelligence.com/industry-reports/residential-real-estate-market-in-india" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 10px;">[2]</a></div>
+          <div style="background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.15); border-radius: clamp(10px, 1.4vw, 14px); padding: clamp(18px, 2.8vh, 28px) clamp(20px, 3.2vw, 32px);">
+            <div style="margin-bottom: clamp(16px, 2.4vh, 24px);">
+              <div style="font-size: clamp(14px, 1.6vw, 16px); font-weight: 600; color: var(--text); margin-bottom: clamp(2px, 0.4vh, 4px);">India Residential Real Estate Market</div>
+              <div style="font-size: clamp(10px, 1.2vw, 12px); color: var(--text-muted);">Primary market size <a href="https://www.mordorintelligence.com/industry-reports/residential-real-estate-market-in-india" target="_blank" style="color: var(--accent); text-decoration: none; font-size: clamp(8px, 1vw, 10px);">[2]</a></div>
             </div>
 
             <!-- Bar Chart -->
-            <div style="display: flex; justify-content: center; align-items: flex-end; gap: 80px; height: 280px; position: relative; padding: 0 30px;">
+            <div style="display: flex; justify-content: center; align-items: flex-end; gap: clamp(40px, 8vw, 80px); height: clamp(200px, 28vh, 280px); position: relative; padding: 0 clamp(15px, 3vw, 30px);">
 
               <!-- 2026 Bar -->
-              <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                <span style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--text);">$438B</span>
-                <div style="width: 80px; height: 140px; background: linear-gradient(180deg, var(--accent) 0%, rgba(254, 174, 14, 0.6) 100%); border-radius: 8px 8px 0 0;"></div>
-                <span style="font-family: var(--font-mono); font-size: 14px; color: var(--text-dim);">2026</span>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1vh, 10px);">
+                <span style="font-family: var(--font-mono); font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; color: var(--text);">$438B</span>
+                <div style="width: clamp(50px, 8vw, 80px); height: clamp(100px, 14vh, 140px); background: linear-gradient(180deg, var(--accent) 0%, rgba(254, 174, 14, 0.6) 100%); border-radius: clamp(6px, 0.8vw, 8px) clamp(6px, 0.8vw, 8px) 0 0;"></div>
+                <span style="font-family: var(--font-mono); font-size: clamp(12px, 1.4vw, 14px); color: var(--text-dim);">2026</span>
               </div>
 
               <!-- Arrow connecting the two labels -->
@@ -3005,15 +3005,15 @@
               </svg>
 
               <!-- 2031 Bar -->
-              <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative;">
-                <span style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--text);">$702B</span>
-                <div style="width: 80px; height: 224px; background: linear-gradient(180deg, var(--accent) 0%, rgba(254, 174, 14, 0.6) 100%); border-radius: 8px 8px 0 0;"></div>
-                <span style="font-family: var(--font-mono); font-size: 14px; color: var(--text-dim);">2031</span>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1vh, 10px); position: relative;">
+                <span style="font-family: var(--font-mono); font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; color: var(--text);">$702B</span>
+                <div style="width: clamp(50px, 8vw, 80px); height: clamp(160px, 22.4vh, 224px); background: linear-gradient(180deg, var(--accent) 0%, rgba(254, 174, 14, 0.6) 100%); border-radius: clamp(6px, 0.8vw, 8px) clamp(6px, 0.8vw, 8px) 0 0;"></div>
+                <span style="font-family: var(--font-mono); font-size: clamp(12px, 1.4vw, 14px); color: var(--text-dim);">2031</span>
 
                 <!-- CAGR label -->
-                <div style="position: absolute; left: 100px; top: 5px; text-align: left;">
-                  <div style="font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px;">CAGR</div>
-                  <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--accent);">9.88%</div>
+                <div style="position: absolute; left: clamp(60px, 10vw, 100px); top: clamp(3px, 0.5vh, 5px); text-align: left;">
+                  <div style="font-size: clamp(9px, 1.1vw, 11px); color: rgba(255,255,255,0.5); letter-spacing: 1px;">CAGR</div>
+                  <div style="font-family: var(--font-mono); font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; color: var(--accent);">9.88%</div>
                 </div>
               </div>
 
@@ -3047,7 +3047,7 @@
 
       <div class="slide-number">15</div>
 
-      <div class="content content--wide" style="padding: 50px 80px 40px; display: flex; flex-direction: column; gap: 32px;">
+      <div class="content content--wide" style="padding: clamp(30px, 6vh, 50px) clamp(40px, 8vw, 80px) clamp(24px, 4vh, 40px); display: flex; flex-direction: column; gap: clamp(20px, 3vh, 32px);">
 
         <!-- Header -->
         <div class="section-header">
@@ -3057,12 +3057,12 @@
         </div>
 
         <!-- Two-column layout -->
-        <div class="grid-2-col--wide" style="margin-top: 12px;">
+        <div class="grid-2-col--wide" style="margin-top: clamp(8px, 1.2vh, 12px);">
 
           <!-- LEFT: Use of Funds -->
-          <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: clamp(12px, 1.6vh, 16px);">
             <div class="eyebrow eyebrow--sm eyebrow--muted">Use of Funds</div>
-            <div class="body-sm" style="margin-bottom: 4px;">
+            <div class="body-sm" style="margin-bottom: clamp(2px, 0.4vh, 4px);">
               <span style="font-weight: 700; color: var(--text);">$1.0M</span> over 18 months · ~$55K/mo blended burn
             </div>
 
@@ -3081,50 +3081,50 @@
               <div class="legend-item">
                 <div class="legend-dot legend-dot--1"></div>
                 <div>
-                  <span style="font-weight: 700; color: var(--text);">AI Advisor Build</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$350K</span>
-                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">Eng team, LLM/voice infra, RERA data</span>
+                  <span style="font-weight: 700; color: var(--text);">AI Advisor Build</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$350K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Eng team, LLM/voice infra, RERA data</span>
                 </div>
               </div>
               <div class="legend-item">
                 <div class="legend-dot legend-dot--2"></div>
                 <div>
-                  <span style="font-weight: 700; color: var(--text);">Content Engine</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$250K</span>
-                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">Editorial pod of 4, production, creators</span>
+                  <span style="font-weight: 700; color: var(--text);">Content Engine</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$250K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Editorial pod of 4, production, creators</span>
                 </div>
               </div>
               <div class="legend-item">
                 <div class="legend-dot legend-dot--3"></div>
                 <div>
-                  <span style="font-weight: 700; color: var(--text);">Human Advisors</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$120K</span>
-                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">3 ex-RM hires + advisory ops</span>
+                  <span style="font-weight: 700; color: var(--text);">Human Advisors</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$120K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">3 ex-RM hires + advisory ops</span>
                 </div>
               </div>
               <div class="legend-item">
                 <div class="legend-dot legend-dot--4"></div>
                 <div>
-                  <span style="font-weight: 700; color: var(--text);">Buyer Acquisition</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$100K</span>
-                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">Paid amplification, on-ground events</span>
+                  <span style="font-weight: 700; color: var(--text);">Buyer Acquisition</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$100K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Paid amplification, on-ground events</span>
                 </div>
               </div>
               <div class="legend-item">
                 <div class="legend-dot legend-dot--5"></div>
                 <div>
-                  <span style="font-weight: 700; color: var(--text);">Ops & Compliance</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$80K</span>
-                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">RERA, legal</span>
+                  <span style="font-weight: 700; color: var(--text);">Ops & Compliance</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$80K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">RERA, legal</span>
                 </div>
               </div>
               <div class="legend-item">
                 <div class="legend-dot legend-dot--6"></div>
                 <div>
-                  <span style="font-weight: 700; color: var(--text);">Reserve</span><span style="font-weight: 700; color: var(--accent); margin-left: 4px;">$100K</span>
-                  <span style="color: var(--text-muted); font-weight: 500; font-size: 11.5px; display: block; margin-top: 1px;">2-month extension cushion</span>
+                  <span style="font-weight: 700; color: var(--text);">Reserve</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$100K</span>
+                  <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">2-month extension cushion</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- RIGHT: Milestones -->
-          <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: clamp(12px, 1.6vh, 16px);">
             <div class="eyebrow eyebrow--sm eyebrow--muted">18-Month Milestones</div>
 
             <div class="grid-2x2" style="flex: 1;">
@@ -3169,10 +3169,10 @@
         </div>
 
         <!-- Footer with Seed Trigger -->
-        <div class="footer--spaced" style="margin-top: 40px; display: flex; justify-content: center;">
-          <div class="seed-trigger" style="transform: scale(1.2);">
-            <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase;">Seed Trigger · M15</span>
-            <span style="color: rgba(245,165,36,0.5); margin: 0 4px;">|</span>
+        <div class="footer--spaced" style="margin-top: clamp(24px, 4vh, 40px); display: flex; justify-content: center;">
+          <div class="seed-trigger" style="transform: scale(clamp(1.0, 1.1, 1.2));">
+            <span style="font-family: var(--font-mono); font-size: clamp(8px, 1vw, 10px); font-weight: 700; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase;">Seed Trigger · M15</span>
+            <span style="color: rgba(245,165,36,0.5); margin: 0 clamp(3px, 0.4vw, 4px);">|</span>
             <span>100+ transactions · 800K reach → $4–6M Seed</span>
           </div>
         </div>
