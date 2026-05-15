@@ -1351,12 +1351,12 @@
     font-weight: 700;
   }
 
-  /* New weights for $150K round: 20 / 30 / 30 / 10 / 10 */
-  .funds-segment--1 { background: var(--accent); color: var(--bg); flex: 20; }
-  .funds-segment--2 { background: #ffb547; color: var(--bg); flex: 30; opacity: 0.9; }
-  .funds-segment--3 { background: #6b9bff; color: var(--text); flex: 30; }
+  .funds-segment--1 { background: var(--accent); color: var(--bg); flex: 35; }
+  .funds-segment--2 { background: #ffb547; color: var(--bg); flex: 25; opacity: 0.85; }
+  .funds-segment--3 { background: #6b9bff; color: var(--text); flex: 12; }
   .funds-segment--4 { background: #3b6bff; color: var(--text); flex: 10; }
-  .funds-segment--5 { background: rgba(255, 255, 255, 0.18); color: var(--text); flex: 10; }
+  .funds-segment--5 { background: #2a4ad9; color: var(--text); flex: 8; }
+  .funds-segment--6 { background: rgba(255, 255, 255, 0.18); color: var(--text); flex: 10; }
 
   .legend-grid {
     display: grid;
@@ -2654,11 +2654,11 @@
         <div style="margin: 24px 0;">
           <div style="background: rgba(255,255,255,0.08); border-radius: 6px; height: 28px; position: relative; overflow: hidden; display: flex;">
             <!-- Already automated: 15% -->
-            <div style="background: linear-gradient(90deg, var(--accent) 0%, #FF6B35 100%); height: 100%; width: 15%; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px;">
+            <div style="background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%); height: 100%; width: 15%; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px;">
               <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #1a1a2e;">15%</span>
             </div>
             <!-- AI advisory (room to grow): ~65% -->
-            <div style="flex: 1; height: 100%; border-left: 2px dashed rgba(255,255,255,0.2);"></div>
+            <div style="flex: 1; height: 100%; background: linear-gradient(90deg, #FEAE0E 0%, #FF6B35 100%); border-left: 2px dashed rgba(255,255,255,0.2);"></div>
             <!-- Human required: 20% -->
             <div style="background: rgba(255,255,255,0.15); height: 100%; width: 20%; border-radius: 0 6px 6px 0; display: flex; align-items: center; justify-content: center; border-left: 2px dashed rgba(255,255,255,0.2);">
               <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.7);">20%</span>
@@ -3091,45 +3091,45 @@
 
             <!-- Stacked horizontal bar -->
             <div class="funds-bar">
-              <div class="funds-segment funds-segment--1">20%</div>
-              <div class="funds-segment funds-segment--2">30%</div>
-              <div class="funds-segment funds-segment--3">30%</div>
-              <div class="funds-segment funds-segment--4">10%</div>
-              <div class="funds-segment funds-segment--5">10%</div>
+              <div class="funds-segment" style="background: var(--accent); color: var(--bg); flex: 20;">20%</div>
+              <div class="funds-segment" style="background: #ffb547; color: var(--bg); flex: 30; opacity: 0.9;">30%</div>
+              <div class="funds-segment" style="background: #6b9bff; color: var(--text); flex: 30;">30%</div>
+              <div class="funds-segment" style="background: #3b6bff; color: var(--text); flex: 10;">10%</div>
+              <div class="funds-segment" style="background: rgba(255,255,255,0.18); color: var(--text); flex: 10;">10%</div>
             </div>
 
             <!-- Legend -->
             <div class="legend-grid">
               <div class="legend-item">
-                <div class="legend-dot legend-dot--1"></div>
+                <div class="legend-dot" style="background: var(--accent);"></div>
                 <div>
                   <span style="font-weight: 700; color: var(--text);">AI Advisor Build</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$30K</span>
                   <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Eng + advisor product + property intelligence</span>
                 </div>
               </div>
               <div class="legend-item">
-                <div class="legend-dot legend-dot--2"></div>
+                <div class="legend-dot" style="background: #ffb547; opacity: 0.9;"></div>
                 <div>
                   <span style="font-weight: 700; color: var(--text);">Transaction Engine</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$45K</span>
                   <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">2-3 advisors + builder partnerships</span>
                 </div>
               </div>
               <div class="legend-item">
-                <div class="legend-dot legend-dot--3"></div>
+                <div class="legend-dot" style="background: #6b9bff;"></div>
                 <div>
                   <span style="font-weight: 700; color: var(--text);">Marketing</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$45K</span>
                   <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Paid acquisition + Influencer led marketing</span>
                 </div>
               </div>
               <div class="legend-item">
-                <div class="legend-dot legend-dot--4"></div>
+                <div class="legend-dot" style="background: #3b6bff;"></div>
                 <div>
                   <span style="font-weight: 700; color: var(--text);">Ops &amp; Compliance</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$15K</span>
                   <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Admin, regulatory + ops</span>
                 </div>
               </div>
               <div class="legend-item">
-                <div class="legend-dot legend-dot--5"></div>
+                <div class="legend-dot" style="background: rgba(255,255,255,0.32);"></div>
                 <div>
                   <span style="font-weight: 700; color: var(--text);">Reserve</span><span style="font-weight: 700; color: var(--accent); margin-left: clamp(3px, 0.4vw, 4px);">$15K</span>
                   <span style="color: var(--text-muted); font-weight: 500; font-size: clamp(10px, 1.2vw, 11.5px); display: block; margin-top: clamp(0.5px, 0.1vh, 1px);">Seed-close timing cushion</span>
